@@ -225,6 +225,6 @@ NEMSCompsetRun runs same tests as rt.sh. The two share the same baseline results
 % cd ufs-weather-model
         %./NEMS/NEMSCompsetRun “{test_name}”
 ```
-You can see the test name in compsets/all.input.
+The test name can be found in compsets/all.input.
 
 ***
