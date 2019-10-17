@@ -223,7 +223,7 @@ If there are compile errors, please check file: compile_${BUILD_NR}.log under ab
 NEMSCompsetRun runs same tests as rt.sh. The two share the same baseline results. To run a single test using NEMSCompsetRun:
 ```
 % cd ufs-weather-model
-        %./NEMS/NEMSCompsetRun “{test_name}”
+% ./NEMS/NEMSCompsetRun “{test_name}”
 ```
 The test name can be found in compsets/all.input.
 
