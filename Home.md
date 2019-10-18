@@ -80,7 +80,7 @@ origin  https://github.com/FirstLast-NOAA/ufs-weather-model (push)
 upstream        https://github.com/ufs-community/ufs-weather-model (fetch)
 upstream        https://github.com/ufs-community/ufs-weather-model (push)
 % git remote update
-% git checkout develop
+% git checkout upstream/develop
 % git checkout -b ufs-weather-model_branch
 ```
 Now developers have a ufs-weather-model branch created from the latest developer branch. If they have checked out their NEMSfv3gfs branch and merged it with the latest master. They can find a file list that were modified and they copy those files to their github ufs-weather-model_branch.
@@ -93,16 +93,16 @@ Commit the code changes:
 ```
 % cd ufs-weather-model
 % git branch (should show your ufs-weather-model_branch)
-%git commit -a -m”transition changes in NEMSfv3gfs branch to ufs-weather-model_branch”
+% git commit -a -m”transition changes in NEMSfv3gfs branch to ufs-weather-model_branch”
 % git push origin ufs-weather-model_branch
 ```
 Now the ufs-weather-model_branch will be equivalent to the NEMSfv3gfs branch. If developers have an fv3 branch on vlab gerrit repository and would like to transition to github fv3atm branch, they need to do the same commands in fv3atm/FV3 directory.
 
 ## 4. Making code changes using forking workflow
 
-If developers would like to make code changes, they need to make a personal fork, set up upstream remote (for merging with the original ufs-weather-model), and create a branch for ufs-weather-model and each of the subcomponent repository. They can then make code changes, do testing and commit the changes to the branch in their personal fork. It is suggested that they merge their branch with the develop branch of original repository periodically to get the latest updates and bug fixes. To merge with develop branch fro upstream (original repository), they can do:
+If developers would like to make code changes, they need to make a personal fork, set up upstream remote (for merging with the original ufs-weather-model), and create a branch for ufs-weather-model and each of the sub component repository. They can then make code changes, do testing and commit the changes to the branch in their personal fork. It is suggested that they merge their branch with the develop branch of original repository periodically to get the latest updates and bug fixes. To merge with develop branch from upstream (original repository), they can do:
 ```
-% cd githud_branch (branch of ufs_weather_model or sub-component repository)
+% cd github_branch (branch of ufs_weather_model or sub-component repository)
 % git pull upstream develop
 ```
 If developers would like to get the code committed back to the original repository, it is suggested to follow the steps below:
@@ -171,13 +171,16 @@ Developers can compile the ufs-weather-model same as NEMSfv3gfs. The compile scr
 Where:
 ```
 PATHTR: the full path of FV3 directory under ufs-weather-model
-MACHINE_ID: machine ID, e.g: wcoss_cray, hera
+MACHINE_ID: machine ID, e.g: wcoss_cray, hera.intel
 MAKE_OPT: compile options, default (‘’, empty string) is for 64-bit OpenMP non-hydrostatic build using AVX2, other options are:
 -       ‘DEBUG=Y’: turn on debug option
 -       ‘VERBOSE=Y’: turn on VERBOSE mode to get additional details on compile
 -       ‘OPENMP=Y’: use openmp
 -       ‘AVX2=Y’: use AVX2 in Intel Haswell for better performance.
 -       ‘HYDRO=Y’: hydrostatic mode
+-       ‘CCPP=Y’: using ccpp framework and physics
+-       ‘STATIC=Y’: when CCPP=Y, using static build instead of dynamic build
+-       ‘SUITE=xxx”: CCPP physics suite, e.g. “FV3_GFS_2017_gfdlmp”
 BUILD_NR: the number of build (there might be several copies of the executable). The final executable would be fv3_${BUILD_NR}.exe
 ```
 Example:
