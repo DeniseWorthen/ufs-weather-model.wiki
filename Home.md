@@ -24,7 +24,7 @@ This document includes the following sections:
 
 ## 1. The ufs-weather-model hierarchical repository structure
 
-Ufs-weather-model supports several Unified Forecast System(UFS) weather applications. It contains atmosphere and wave earth components and some infrastructure components. Each of these components has its own repository. All the repositories are currently located in github with public access to the broad community. Below is the ufs-weather-model hierarchy repository structure:
+The ufs-weather-model repository supports several Unified Forecast System (UFS) weather applications. It contains atmosphere and wave earth components and some infrastructure components. Each of these components has its own repository. All the repositories are currently located in GitHub with public access to the broad community. Below is the ufs-weather-model hierarchical repository structure:
 
 
 | Hierarchy of repositories        |      Authoritative repo URL      |                           
@@ -40,16 +40,16 @@ Ufs-weather-model supports several Unified Forecast System(UFS) weather applicat
 |\|── stochastic_physics          |      github.com/noaa-psd/stochastic_physics|
 |\|── WW3                        |       github.com/NOAA-EMC/WW3|
 
-In the figure, the left column is the component name, the right column is the component repositories which are pointing to (or will point to) the authoritative repositories. The ufs-weather-model is currently using git submodule to manage the sub-components. Developers may need to work with several components at the same time and need to get their changes committed to the component repositories and then to ufs-weather-model repository.    
+In the figure, the left column are the component names and the right column are the component repositories which are pointing to (or will point to) the authoritative repositories. The ufs-weather-model currently uses git submodule to manage the sub-components. Developers may need to work with several components at the same time and need to get their changes committed to the components' authoritative repositories. To do that, developers need to follow the code management practices of the authoritative repositories. Once the component authoritative repositories have been updated, the changes will be brought into the ufs-weather-model repository by its code managers.    
 
-Users who only need to check the latest code or certain tags can clone the repository and check out the latest model code without permission:
+Users who only need to check the latest code or certain tags can clone the repository and check out the latest model code without having a GitHub account:
 ```
 % git clone https://github.com/ufs-community/ufs-weather-model  
 % cd ufs-weather-model  
 % git checkout develop (or tags)  
 % git submodule update --init --recursive  
 ```
-For developers who are making code changes, please read section 2-8.
+For developers who are making code changes, Sections 2-8 are important.
 
 ## 2. Creating a GitHub account for development work
 
@@ -167,7 +167,7 @@ The value of ${PLATFORM} can be found in ufs-weather-model/compsets/platforms.in
 Developers need to commit the regression test log files to their branch before making pull request.  
 
 
-## 7.7. Compiling the code and running a test
+## 7. Compiling the code and running a test
 
 Developers can compile and run tests using the ufs-weather-model same way as NEMSfv3gfs. In the document below, ufs-weather-model directory points to a branch in the developer’s personal fork.
 
