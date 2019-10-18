@@ -1,4 +1,14 @@
-The ufs-weather-model was transitioned from VLAB gerrit NEMSfv3gfs repository on Oct 16, 2019. The development activities on the VLAB repository has been suspended since then, all the developers are expected to move their work to the GitHub repository. The VLAB gerrit git repository will keep gold copy of the implementation code. This document provides a general description to help developers transition from vlab gerrit repository to ufs-weather-model github repository and to start their development work with the new repository. Currently there are some discussions within UFS community on how to manage the ufs-weather-model github repository and to efficiently integrate changes from community into the ufs-weather-model repository. The document is subject to change at any time.  
+# Welcome to the UFS Weather Model wiki!
+
+The ufs-weather-model repository contains the model code and external links needed to build the atmosphere model and associated components, including the WaveWatch III model. This model is used in many of the UFS applications, including the medium-range weather application, the short-range weather application, and the sub-seasonal to seasonal application.
+
+**The ufs-weather-model is not yet set up for general community use!** It has not been tested for use outside of NOAA, and documentation and user support still need to be established. The information on this wiki is for NOAA developers already familiar with the code.
+
+## Recent Updates
+
+The ufs-weather-model was transitioned from VLAB gerrit NEMSfv3gfs repository on Oct 16, 2019. The development activities on the VLAB repository have been suspended since then, all the developers are expected to move their work to the GitHub repository. The VLAB gerrit git repository will keep gold copy of the implementation code. This document provides a general description to help developers transition from vlab gerrit repository to ufs-weather-model github repository and to start their development work with the new repository. Currently there are some discussions within UFS community on how to manage the ufs-weather-model github repository and to efficiently integrate changes from community into the ufs-weather-model repository. The document is subject to change at any time.  
+
+# Structure and Development Processes
 
 The document includes the following sections:
 
