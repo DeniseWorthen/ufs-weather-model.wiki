@@ -180,7 +180,7 @@ MAKE_OPT: compile options, default (‘’, empty string) is for 64-bit OpenMP n
 -       ‘HYDRO=Y’: hydrostatic mode
 -       ‘CCPP=Y’: using ccpp framework and physics
 -       ‘STATIC=Y’: when CCPP=Y, using static build instead of dynamic build
--       ‘SUITE=xxx”: CCPP physics suite, e.g. “FV3_GFS_2017_gfdlmp”
+-       ‘SUITE=xxx': CCPP physics suite, e.g. “FV3_GFS_2017_gfdlmp”
 BUILD_NR: the number of build (there might be several copies of the executable). The final executable would be fv3_${BUILD_NR}.exe
 ```
 Example:
