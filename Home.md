@@ -6,7 +6,7 @@ The ufs-weather-model repository contains the model code and external links need
 
 ## Recent Updates
 
-The ufs-weather-model was moved from the VLAB gerrit NEMSfv3gfs repository to this GitHub repository on Oct 16, 2019. The development activities on the VLAB repository have been suspended since then, and all the developers are expected to move their work to the GitHub repository. The VLAB gerrit git repository will keep a gold copy of the implementation code. 
+The ufs-weather-model was moved from the VLAB gerrit NEMSfv3gfs repository to this GitHub repository on Oct 16, 2019. The development activities on the VLAB repository have been suspended since then, and all developers are expected to move their work to this GitHub repository. The VLAB gerrit git repository will keep a gold copy of the implementation code. 
 
 # Structure and Development Processes
 
