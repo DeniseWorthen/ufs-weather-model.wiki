@@ -41,9 +41,7 @@ For developers who are making code changes, please  read section 2-8.
 
 ## 2. Creating github account for development work
 
-Developers who are going to make code changes in ufs-weather-model and its sub components need to have a GitHub account. A document prepared by Kate Friedman has detailed information at:
-
-https://docs.google.com/document/d/1FpoMOPZnVSzGq3E5yr1oYufbw9eCnhbJEaN6lPcnk2I/edit  
+Developers who are going to make code changes in ufs-weather-model and its sub components need to have a GitHub account. 
 
 Basic steps are:
 
