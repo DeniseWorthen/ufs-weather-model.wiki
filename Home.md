@@ -53,30 +53,30 @@ For developers who are making code changes, Sections 2-8 are important.
 
 ## 2. Creating a GitHub account for development work
 
-Developers who are going to make code changes in ufs-weather-model and its sub components need to have a GitHub account. 
+Developers who are going to make code changes in ufs-weather-model and its subcomponents need to have a GitHub account. 
 
 Basic steps are:
 
 - Create an account: Go to https://github.com
-After putting in username, email and password, developer's github account will be created. It is recommended that NOAA developers use their NOAA email and FirstLast-NOAA as username, but this is not required.
+After putting in username, email and password, the developer's GitHub account will be created. It is recommended that NOAA developers use their NOAA email and FirstLast-NOAA as username, but this is not required.
 
-- It’s suggested to set up two-factor authentication for developer's account. Go to the Security section of your GitHub account Settings to enable and set up. Click [here](https://help.github.com/en/articles/securing-your-account-with-two-factor-authentication-2fa) to read more. 
+- Set up two-factor authentication
+It is suggested to set up two-factor authentication for developer's account. Go to the Security section of your GitHub account Settings to enable and set up. Click [here](https://help.github.com/en/articles/securing-your-account-with-two-factor-authentication-2fa) to read more. 
 
-- add your SSH keys to your GitHub account
+- Add your SSH keys to your GitHub account
 Go to [https://github.com/settings/keys](https://github.com/settings/keys) and enter your public SSH keys from the platforms you will be working from. This is similar to adding your SSH keys into Gerrit in VLab.
 
-
 - Set up your credentials
-When pushing changes back to a GitHub repo that was cloned via the “https” command, developers need to provide their username and password. By setting up the credentials, they don’t need to enter their username/password when clone the code.<br/>
+When pushing changes back to a GitHub repository that was cloned via the “https” command, developers need to provide their username and password. By setting up the credentials, they don’t need to enter their username/password when clone the code.<br/>
 
 
 ## 3. Transitioning branches from gerrit to GitHub
 
-If developers would like to transition their NEMSfv3gfs/FV3 branches to github, please read the section below.
+If developers would like to transition their NEMSfv3gfs/FV3 branches to GitHub, please read the section below.
 
-The ufs-weather-model repository follows forking workflow. A develop branch is created to integrate all the development work (equivalent to the master branch in vlab). Besides that only production and release branches will be maintained in the repository. All the development work will be at developers' personal forks and pull requests need to be made to commit the code changes into the repository. Therefore no personal branches in NEMSfv3gfs vlab repository are moved to GitHub. If developers want to continue their development work and commit code to the ufs-weather-model GitHub repository, they need to  transition their NEMSfv3gfs/FV3 branches to their personal fork of the ufs-weather-model/fv3atm on github. 
+The ufs-weather-model repository follows the forking workflow. A develop branch is used to integrate all the development work (equivalent to the master branch in VLab). Besides that only production and release branches will be maintained in the repository. All the development work will be at developers' personal forks and pull requests need to be made to commit the code changes into the authoritative ufs-weather-model repository. Therefore no personal branches in NEMSfv3gfs VLab repository have been moved to GitHub. If developers want to continue their development work and commit code to the ufs-weather-model authoritative GitHub repository, they need to  transition their NEMSfv3gfs/FV3 branches to their personal fork of the ufs-weather-model/fv3atm on GitHub. 
 
-1. login to github using personal account (e.g.: FirstLast-NOAA). Then go to: https://github.com/ufs-community/ufs-weather-model, click on the "fork" button. It may ask for a GitHub account, choose developer’s personal account. If an fv3 branch is associated with the NEMSfv3gfs branch, please go to: https://github.com/NOAA-EMC/fv3atm, click on the “fork” button to make a personal fork for fv3atm repository.
+1. Login to GitHub using a personal account (e.g.: FirstLast-NOAA). Then go to: https://github.com/ufs-community/ufs-weather-model, click on the "fork" button. If it asks for a GitHub account, choose the developer’s personal account. If an fv3 branch is associated with the NEMSfv3gfs branch, please go to: https://github.com/NOAA-EMC/fv3atm, click on the “fork” button to make a personal fork for fv3atm repository.
 
 2. Go to a machine that the development work is conducted on, checkout ufs-weather-model from developer’s personal account and set up git remote repository. 
 ```
@@ -95,12 +95,13 @@ upstream        https://github.com/ufs-community/ufs-weather-model (push)
 % git checkout upstream/develop
 % git checkout -b ufs-weather-model_branch
 ```
-Now developers have a ufs-weather-model branch created from the latest developer branch. If they have checked out their NEMSfv3gfs branch and merged it with the latest master. They can find a file list that were modified and they copy those files to their github ufs-weather-model_branch.
+Now developers have a ufs-weather-model branch created from the latest developer branch. If they have checked out their NEMSfv3gfs branch and merged it with the latest master. They can find a file list that were modified and they copy those files to their GitHub ufs-weather-model_branch.
 ```
 % cd NEMSfv3gfs
 % git diff master --name-only
-% copy the file from the list above to the ufs-weather-model_branch.
 ```
+Copy the file from the list above to the ufs-weather-model_branch.
+
 Commit the code changes:
 ```
 % cd ufs-weather-model
@@ -108,20 +109,20 @@ Commit the code changes:
 % git commit -a -m”transition changes in NEMSfv3gfs branch to ufs-weather-model_branch”
 % git push origin ufs-weather-model_branch
 ```
-Now the ufs-weather-model_branch will be equivalent to the NEMSfv3gfs branch. If developers have an fv3 branch on vlab gerrit repository and would like to transition to github fv3atm branch, they need to do the same commands in fv3atm/FV3 directory.
+Now the ufs-weather-model_branch will be equivalent to the NEMSfv3gfs branch. If developers have an fv3 branch on the VLab gerrit repository and would like to transition it to the GitHub fv3atm branch, they need to do the same commands in fv3atm/FV3 directory.
 
 ## 4. Making code changes using a forking workflow
 
-If developers would like to make code changes, they need to make a personal fork, set up upstream remote (for merging with the original ufs-weather-model), and create a branch for ufs-weather-model and each of the sub component repository. They can then make code changes, do testing and commit the changes to the branch in their personal fork. It is suggested that they merge their branch with the develop branch of original repository periodically to get the latest updates and bug fixes. To merge with develop branch from upstream (original repository), they can do:
+If developers would like to make code changes, they need to make a personal fork, set up upstream remote (for merging with the original ufs-weather-model), and create a branch for ufs-weather-model and each of the sub component repositories they want to change. They can then make code changes, do testing and commit the changes to the branch in their personal fork. It is suggested that they merge their branch with the develop branch of the original repositories periodically to get the latest updates and bug fixes. To merge with the develop branch from upstream (original repository), they can do:
 ```
 % cd github_branch (branch of ufs_weather_model or sub-component repository)
 % git pull upstream develop
 ```
 If developers would like to get the code committed back to the original repository, it is suggested to follow the steps below:
 
-1. Create an issue in the original repository. For example to commit code changes to fv3atm, please go to https://github.com/NOAA-EMC/fv3atm, under NOAA-EMC/fv3atm, there is an “issue” button besides “code”. Click on “issue”, a new page will come out. On the right side of the page, there is a green “new issue” button, clicking on that will lead to a new issue page. Fill out the title, comments to describe the code changes, also please provide personal fork and branch information. Lastly, click on “submit new issue” button, an issue is created.<br/>
-2. Make pull request to commit the code changes. When the tests are conducted and developers are satisfied with the results. They can start the commit process. 
-- Merge developer’s branch to the latest ufs-weather-model develop branch in original repository. If changes are made in model sub-components, developers need to merge their branches to ranches with the corresponding authoritative repository (or original repository for some components).
+1. Create an issue in the authoritative repository. For example to commit code changes to fv3atm, please go to https://github.com/NOAA-EMC/fv3atm, under NOAA-EMC/fv3atm and find the “issue” button next to “code” button. Click on “issue” and a new page will come out. On the right side of the page, there is a green “new issue” button, clicking on that will lead to a new issue page. Fill out the title, comments to describe the code changes, also please provide personal fork and branch information. Lastly, click on “submit new issue” button, an issue is created.<br/>
+2. When the development is mature, tests have been conducted, and the developer is satisfied with the results, create a pull request to commit the code changes.  
+- Merge developer’s branch to the latest ufs-weather-model develop branch in authoritative repository. If changes are made in model sub-components, developers need to merge their branches to branches with the corresponding authoritative repository (or original repository for some components). For this, code management practices of the subcomponents need to be followed. 
 - Regression test needs to pass on at least one supported platform. 
 - For each component branch where developers make changes, developers need to go to their personal fork on GitHub and click on the “new pull request” button. When a new page “compare changes” shows up, Developers will choose the branch in their fork with code changes to commit and the branch in upstream repository that the changes will be committed to. The code differences between the two branches will be displayed. Developers can review the differences and click on “submit pull request” to make pull request.  After code changes are committed to component repository, developers will make pull requests to ufs-weather-model repository.  
  
@@ -131,8 +132,7 @@ It is suggested that the developers inform all the related code managers as the 
 
 When code managers receive a pull request to commit the code changes, it is recommended that they add at least two code reviewers to review the code. The reviewers will write comments about the code changes and give recommendation if the code changes can be committed.  What kind of code changes will be accepted in the repository is beyond the scope of this document, future ufs-weather-model code management may have detailed answer for that.
 
-Reviewers may suggest some code changes during the review process, developers need to respond to these comments in order to get code changes committed. If developers make further changes to their branch, reviewers need to check the code changes again. When both reviewers give recommendation to commit the code, code managers will merge the changes into the repository. 
-  
+Reviewers may suggest some code changes during the review process, developers need to respond to these comments in order to get code changes committed. If developers make further changes to their branch, reviewers need to check the code changes again. When both reviewers give recommendation to commit the code, code managers will merge the changes into the repository.   
 
 ## 6. Conducting regression tests
 
