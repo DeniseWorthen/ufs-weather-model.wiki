@@ -6,9 +6,11 @@ The ufs-weather-model repository contains the model code and external links need
 
 ## Recent Updates
 
-The ufs-weather-model was transitioned from VLAB gerrit NEMSfv3gfs repository on Oct 16, 2019. The development activities on the VLAB repository have been suspended since then, all the developers are expected to move their work to the GitHub repository. The VLAB gerrit git repository will keep gold copy of the implementation code. This document provides a general description to help developers transition from vlab gerrit repository to ufs-weather-model github repository and to start their development work with the new repository. Currently there are some discussions within UFS community on how to manage the ufs-weather-model github repository and to efficiently integrate changes from community into the ufs-weather-model repository. The document is subject to change at any time.  
+The ufs-weather-model was moved from the VLAB gerrit NEMSfv3gfs repository to this GitHub repository on Oct 16, 2019. The development activities on the VLAB repository have been suspended since then, and all the developers are expected to move their work to the GitHub repository. The VLAB gerrit git repository will keep a gold copy of the implementation code. 
 
 # Structure and Development Processes
+
+The following sections describe how NOAA developers can transition from the vlab gerrit repository to this ufs-weather-model github repository, and to start their development work with the new repository. It is subject to change at any time.  
 
 The document includes the following sections:
 
@@ -29,14 +31,14 @@ Ufs-weather-model supports several Unified Forecast System(UFS) weather applicat
 | :--- | :--- |                                                      
 |ufs-weather-model        |              github.com/ufs-community/ufs-weather-model|
 |\|── FMS                 |              github.com/NOAA-EMC/FMS |
-|\|── NEMS                |               github.com/NOAA-EMC/NEMS |
+|\|── NEMS                |              github.com/NOAA-EMC/NEMS |
 |      └── NCEPLIBS-pyprodutil   |       github.com/NOAA-EMC/NCEPLIBS-pyprodutil|
-|\|──  ccpp-framework             |       github.com/NCAR/ccpp-framework|
+|\|──  ccpp-framework             |      github.com/NCAR/ccpp-framework|
 |\|── ccpp-physics              |        github.com/NCAR/ccpp-physics|
 |\|── fv3atm                    |        github.com/NOAA-EMC/fv3atm|
 |      └── GFDL_atmos_cubed_sphere |     github.com/NOAA-EMC/GFDL_atmos_cubed_sphere|
-|\|── stochastic_physics          |       github.com/noaa-psd/stochastic_physics|
-|\|── WW3                        |        github.com/NOAA-EMC/WW3|
+|\|── stochastic_physics          |      github.com/noaa-psd/stochastic_physics|
+|\|── WW3                        |       github.com/NOAA-EMC/WW3|
 
 In the figure, the left column is the component name, the right column is the component repositories which are pointing to (or will point to) the authoritative repositories. The ufs-weather-model is currently using git submodule to manage the sub-components. Developers may need to work with several components at the same time and need to get their changes committed to the component repositories and then to ufs-weather-model repository.    
 
@@ -47,7 +49,7 @@ Users who only need to check the latest code or certain tags can clone the repos
 % git checkout develop (or tags)  
 % git submodule update --init --recursive  
 ```
-For developers who are making code changes, please  read section 2-8.
+For developers who are making code changes, please read section 2-8.
 
 ## 2. Creating github account for development work
 
