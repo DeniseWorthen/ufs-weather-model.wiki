@@ -2,7 +2,7 @@
 
 The ufs-weather-model repository contains the model code and external links needed to build the atmosphere model and associated components, including the WaveWatch III model. This model is used in many of the UFS applications, including the medium-range weather application, the short-range weather application, and the sub-seasonal to seasonal application.
 
-**The ufs-weather-model is not yet set up for general community use!** It has not been tested for use outside of NOAA, and documentation and user support still need to be established. The information on this wiki is for NOAA developers already familiar with the code.
+**The ufs-weather-model is not yet set up for general community use!** It has only been tested for use inside of NOAA, and documentation and user support still need to be established. The information on this wiki is for NOAA developers already familiar with the code.
 
 ## Recent Updates
 
