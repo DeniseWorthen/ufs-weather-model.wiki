@@ -1,6 +1,6 @@
 **[[Home]]**
 
-**[[Development Processes]]**
+**Development Processes**
 
 * [[Creating a GitHub Account for Development Work|https://github.com/ufs-community/ufs/wiki/Creating-a-GitHub-Account-for-Development-Work]]
 
@@ -15,7 +15,5 @@
 **Wiki Quick Links**
 
 * [[UFS|https://github.com/ufs-community/ufs/wiki]]
-
 * [[UFS Weather Model|https://github.com/ufs-community/ufs-weather-model]]
-
 * [[UFS Medium Range Weather Application|https://github.com/ufs-community/ufs-mrweather-app/wiki]]
