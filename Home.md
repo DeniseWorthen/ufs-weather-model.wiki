@@ -6,7 +6,7 @@ Documentation for the ufs-weather-model is under development and user support st
 
 ## The UFS Weather Model Hierarchical Repository Structure
 
-The ufs-weather-model repository supports several Unified Forecast System (UFS) weather applications. It contains atmosphere and wave earth components and some infrastructure components. Each of these components has its own repository. All the repositories are currently located in GitHub with public access to the broad community. Below is the ufs-weather-model hierarchical repository structure:
+The ufs-weather-model repository supports several Unified Forecast System (UFS) applications. It contains atmosphere and wave earth components and some infrastructure components. Each of these components has its own repository. All the repositories are currently located in GitHub with public access to the broad community. Below is the ufs-weather-model hierarchical repository structure:
 
 
 | Hierarchy of repositories        |      Authoritative repo URL      |                           
