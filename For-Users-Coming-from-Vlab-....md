@@ -1,4 +1,11 @@
-This page is for developers that previously used the Vlab development environment, and would like to transition their NEMSfv3gfs/FV3 branches to GitHub.
+This page is focused on issues and procedures that are specific to developers who previously used the code now in ufs-weather-model when it was in the Vlab (Virtual Lab) development and collaboration environment.
+
+## Recent Updates
+
+
+## Transitioning Branches from Gerrit to GitHub
+
+This section is for developers that would like to transition their NEMSfv3gfs/FV3 branches to GitHub.
 
 The ufs-weather-model repository follows the forking workflow. A develop branch is used to integrate all the development work (equivalent to the master branch in VLab). Besides that only production and release branches will be maintained in the repository. All the development work will be at developers' personal forks and pull requests need to be made to commit the code changes into the authoritative ufs-weather-model repository. Therefore no personal branches in NEMSfv3gfs VLab repository have been moved to GitHub. If developers want to continue their development work and commit code to the ufs-weather-model authoritative GitHub repository, they need to  transition their NEMSfv3gfs/FV3 branches to their personal fork of the ufs-weather-model/fv3atm on GitHub. 
 
