@@ -4,7 +4,7 @@ The ufs-weather-model repository contains the model code and external links need
 
 Documentation for the ufs-weather-model is under development and user support still needs to be established. The information on this wiki targets Vlab developers already familiar with the code. Vlab (Virtual Lab) is a NOAA development and collaboration environment.
 
-## The UFS Weather Model Hierarchical Repository Structure
+## The ufs-weather-model Hierarchical Repository Structure
 
 The ufs-weather-model repository supports several Unified Forecast System (UFS) applications. It contains atmosphere and wave earth components and some infrastructure components. Each of these components has its own repository. All the repositories are currently located in GitHub with public access to the broad community. Below is the ufs-weather-model hierarchical repository structure:
 
