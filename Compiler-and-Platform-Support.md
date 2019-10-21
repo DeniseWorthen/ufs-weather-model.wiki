@@ -1,3 +1,5 @@
+The compiler and platform support policy for the UFS weather model follows the general principles outlined in the [UFS platform and compiler support policy](https://github.com/ufs-community/ufs/wiki/UFS-Platform-and-Compiler-Support) and the specific principles outlined in the [UFS Medium-Range Weather app platform and compiler support policy](https://github.com/ufs-community/ufs-weather-app/wiki/MR-Weather-App-Compiler-and-Platform-Support) . The details for the UFS weather model are outlined below.
+
 # Tier-1 platforms
 
 Tier 1 platforms and compilers have been identified and the policy is partially implemented. Portability for systems marked "in progress" are expected to be completed by the first public release of the UFS medium range weather application. In addition, the NCAR Cheyenne with the GNU compiler currently marked as Tier 2 will migrate to Tier 1 by Dec 2019 for UFS release.
