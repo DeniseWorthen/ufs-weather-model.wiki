@@ -31,5 +31,5 @@ Users who only need to check the latest code or certain tags can clone the repos
 % git checkout develop (or tags)  
 % git submodule update --init --recursive  
 ```
-Developers who are making code changes should see the Developing Code page.
+Developers who are making code changes should see the [Developing Code page](https://github.com/ufs-community/ufs-weather-model/wiki/Developing-Code).
 
