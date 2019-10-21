@@ -22,19 +22,9 @@ Tier 2 platforms and compilers have been identified but the Tier 2 policy has no
 | NCAR CISL Cheyenne with GNU 8.3.0 | DTC (proposed) | GMTB-DEV tests (rt_gmtb.conf) | In progress |
 | NCAR CISL Cheyenne with Intel19/SGI MPI software stack | DTC (proposed) | GMTB-DEV tests (rt_gmtb.conf) | In progress |
 | NOAA RDHPCS Hera with GNU 9.1.0 software stack | TBD | GMTB-DEV tests (rt_gmtb.conf) | In progress |
-| Linux platforms with GNU 9.1.0 compiler and MPICH 3.3.1 MPI library (cloud platforms?) | In progress |
-
-
-tbd
-Linux platforms with Intel 19 compiler and MVAPICH2 2.3.2 MPI library (cloud platforms?)
-
-
-tbd / same as generic Linux with GNU
-macOS platforms with LLVM clang 8.0.1 + GNU gfortran 8.3.0 compiler and mpich 3.3.1 MPI library
-DTC (proposed)
-tbd
-macOS platforms with GNU gcc+gfortran 8.3.0 and mpich 3.3.1 MPI library
-DTC (proposed)
-tbd / same as generic Linux with GNU
+| Linux platforms with GNU 9.1.0 compiler and MPICH 3.3.1 MPI library (cloud platforms?) | TBD | TBD | In progress |
+| Linux platforms with Intel 19 compiler and MVAPICH2 2.3.2 MPI library (cloud platforms?) | TBD | GMTB-DEV tests (rt_gmtb.conf) | In progress |
+| macOS platforms with LLVM clang 8.0.1 + GNU gfortran 8.3.0 compiler and mpich 3.3.1 MPI library | DTC (proposed) | TBD | In progress |
+| macOS platforms with GNU gcc+gfortran 8.3.0 and mpich 3.3.1 MPI library | DTC (proposed) | TBD  | In progress |
 
 
