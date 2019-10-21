@@ -2,7 +2,7 @@
 
 The ufs-weather-model repository contains the model code and external links needed to build the atmosphere model and associated components, including the WaveWatch III model. This model is used in many of the UFS applications, including the medium-range weather application, the short-range weather application, and the sub-seasonal to seasonal application.
 
-**The ufs-weather-model is not yet set up for general community use!** It has only been tested for use inside of NOAA. Documentation is under development and user support still needs to be established. The information on this wiki targets NOAA developers already familiar with the code.
+Documentation for the ufs-weather-model is under development and user support still needs to be established. Users who need complete documentation and user support may have to wait until those capabilities are set up. The information on this wiki targets VLAB developers already familiar with the code.
 
 ## Recent Updates
 
@@ -128,7 +128,7 @@ If developers would like to get the code committed back to the original reposito
  
 It is suggested that the developers inform all the related code managers as the hierarchy structure of the  ufs-weather-model repository may require the collaboration among the code managers.
 
-5. Engaging in the code review process
+## 5. Engaging in the code review process
 
 When code managers receive a pull request to commit the code changes, it is recommended that they add at least two code reviewers to review the code. The reviewers will write comments about the code changes and give recommendation if the code changes can be committed.  What kind of code changes will be accepted in the repository is beyond the scope of this document, future ufs-weather-model code management may have detailed answer for that.
 
