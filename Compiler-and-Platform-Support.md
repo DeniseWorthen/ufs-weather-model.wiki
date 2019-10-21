@@ -1,7 +1,6 @@
 # Tier-1 platforms
 
-Tier 1 platforms and compilers have been identified and the policy is partially implemented. Note that NCAR Cheyenne with the GNU compiler will migrate to Tier 1 by Dec 2019 for UFS release.
-DTC (proposed)
+Tier 1 platforms and compilers have been identified and the policy is partially implemented. Portability for systems marked "in progress" are expected to be completed by the first public release of the UFS medium range weather application. In addition, the NCAR Cheyenne with the GNU compiler currently marked as Tier 2 will migrate to Tier 1 by Dec 2019 for UFS release.
 
 | Platform  | Responsibility for tests | Test coverage | Status |
 | ----------| ------------------------ | ------------- | ------ |
