@@ -6,7 +6,7 @@ Documentation for the ufs-weather-model is under development and user support st
 
 # Structure and Development Processes
 
-The following sections describe how VLAB developers can transition from the VLab gerrit repository to this ufs-weather-model GitHub repository and start their development work with the new repository. The procedure described here is subject to change at any time.  
+The following sections describe how developers can start their development work with the new repository. The procedure described here is subject to change at any time.  
 
 This document includes the following sections:
 
