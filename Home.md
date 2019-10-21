@@ -16,11 +16,10 @@ This document includes the following sections:
 
 1. The ufs-weather-model hierarchical repository structure
 2. Creating a GitHub account for development work
-3. Transitioning branches from gerrit to GitHub
-4. Making code changes using a forking workflow
-5. Engaging in the code review process
-6. Conducting regression tests
-7. Compiling the code and running a test
+3. Making code changes using a forking workflow
+4. Engaging in the code review process
+5. Conducting regression tests
+6. Compiling the code and running a test
 
 ## 1. The ufs-weather-model hierarchical repository structure
 
@@ -69,49 +68,7 @@ Go to [https://github.com/settings/keys](https://github.com/settings/keys) and e
 - Set up your credentials
 When pushing changes back to a GitHub repository that was cloned via the “https” command, developers need to provide their username and password. By setting up the credentials, they don’t need to enter their username/password when clone the code.<br/>
 
-
-## 3. Transitioning branches from gerrit to GitHub
-
-If developers would like to transition their NEMSfv3gfs/FV3 branches to GitHub, please read the section below.
-
-The ufs-weather-model repository follows the forking workflow. A develop branch is used to integrate all the development work (equivalent to the master branch in VLab). Besides that only production and release branches will be maintained in the repository. All the development work will be at developers' personal forks and pull requests need to be made to commit the code changes into the authoritative ufs-weather-model repository. Therefore no personal branches in NEMSfv3gfs VLab repository have been moved to GitHub. If developers want to continue their development work and commit code to the ufs-weather-model authoritative GitHub repository, they need to  transition their NEMSfv3gfs/FV3 branches to their personal fork of the ufs-weather-model/fv3atm on GitHub. 
-
-1. Login to GitHub using a personal account (e.g.: FirstLast-NOAA). Then go to: https://github.com/ufs-community/ufs-weather-model, click on the "fork" button. If it asks for a GitHub account, choose the developer’s personal account. If an fv3 branch is associated with the NEMSfv3gfs branch, please go to: https://github.com/NOAA-EMC/fv3atm, click on the “fork” button to make a personal fork for fv3atm repository.
-
-2. Go to a machine that the development work is conducted on, checkout ufs-weather-model from developer’s personal account and set up git remote repository. 
-```
-% git clone  https://github.com/FirstLast-NOAA/ufs-weather-model
-% cd ufs-weather-model
-% git remote -v
-origin  https://github.com/FirstLast-NOAA/ufs-weather-model (fetch)
-origin  https://github.com/FirstLast-NOAA/ufs-weather-model (push)
-% git remote add upstream https://github.com/ufs-community/ufs-weather-model
-% git remote -v
-origin  https://github.com/FirstLast-NOAA/ufs-weather-model (fetch)
-origin  https://github.com/FirstLast-NOAA/ufs-weather-model (push)
-upstream        https://github.com/ufs-community/ufs-weather-model (fetch)
-upstream        https://github.com/ufs-community/ufs-weather-model (push)
-% git remote update
-% git checkout upstream/develop
-% git checkout -b ufs-weather-model_branch
-```
-Now developers have a ufs-weather-model branch created from the latest developer branch. If they have checked out their NEMSfv3gfs branch and merged it with the latest master. They can find a file list that were modified and they copy those files to their GitHub ufs-weather-model_branch.
-```
-% cd NEMSfv3gfs
-% git diff master --name-only
-```
-Copy the file from the list above to the ufs-weather-model_branch.
-
-Commit the code changes:
-```
-% cd ufs-weather-model
-% git branch (should show your ufs-weather-model_branch)
-% git commit -a -m”transition changes in NEMSfv3gfs branch to ufs-weather-model_branch”
-% git push origin ufs-weather-model_branch
-```
-Now the ufs-weather-model_branch will be equivalent to the NEMSfv3gfs branch. If developers have an fv3 branch on the VLab gerrit repository and would like to transition it to the GitHub fv3atm branch, they need to do the same commands in fv3atm/FV3 directory.
-
-## 4. Making code changes using a forking workflow
+## 3. Making code changes using a forking workflow
 
 If developers would like to make code changes, they need to make a personal fork, set up upstream remote (for merging with the original ufs-weather-model), and create a branch for ufs-weather-model and each of the sub component repositories they want to change. They can then make code changes, do testing and commit the changes to the branch in their personal fork. It is suggested that they merge their branch with the develop branch of the original repositories periodically to get the latest updates and bug fixes. To merge with the develop branch from upstream (original repository), they can do:
 ```
@@ -128,13 +85,13 @@ If developers would like to get the code committed back to the original reposito
  
 It is suggested that the developers inform all the related code managers as the hierarchy structure of the  ufs-weather-model repository may require the collaboration among the code managers.
 
-## 5. Engaging in the code review process
+## 4. Engaging in the code review process
 
 When code managers receive a pull request to commit the code changes, it is recommended that they add at least two code reviewers to review the code. The reviewers will write comments about the code changes and give recommendation if the code changes can be committed.  What kind of code changes will be accepted in the repository is beyond the scope of this document, future ufs-weather-model code management may have detailed answer for that.
 
 Reviewers may suggest some code changes during the review process, developers need to respond to these comments in order to get code changes committed. If developers make further changes to their branch, reviewers need to check the code changes again. When both reviewers give recommendation to commit the code, code managers will merge the changes into the repository.   
 
-## 6. Conducting regression tests
+## 5. Conducting regression tests
 
 Developers can compile and run tests using the ufs-weather-model same way as NEMSfv3gfs.  
 
@@ -167,7 +124,7 @@ The value of ${PLATFORM} can be found in ufs-weather-model/compsets/platforms.in
 Developers need to commit the regression test log files to their branch before making pull request.  
 
 
-## 7. Compiling the code and running a test
+## 6. Compiling the code and running a test
 
 Developers can compile and run tests using the ufs-weather-model same way as NEMSfv3gfs. In the document below, ufs-weather-model directory points to a branch in the developer’s personal fork.
 
