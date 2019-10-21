@@ -27,4 +27,17 @@ Tier 2 platforms and compilers have been identified but the Tier 2 policy has no
 | macOS platforms with LLVM clang 8.0.1 + GNU gfortran 8.3.0 compiler and mpich 3.3.1 MPI library | DTC (proposed) | TBD | In progress |
 | macOS platforms with GNU gcc+gfortran 8.3.0 and mpich 3.3.1 MPI library | DTC (proposed) | TBD  | In progress |
 
+# Tier-3 platforms
+
+| Platform  | 
+| ----------| 
+| PGI       |
+
+**Note about the PGI compiler:** even though a compiler template is provided, the code managers may decide to remove workarounds specifically for the PGI compiler from the codebase; in this case the code compiler may decide to provide notes (e.g. in the form of a README) on the modifications that were removed from the code.
+
+A few other platforms and compilers have been identified for possible addition to Tier 3 in the future
+
+* Linux platforms with other combinations and/or other versions of the Intel or GNU compiler and MPI libraries than listed above.
+* NAG compiler.
+* clang/flang compiler: currently an open source development, the flang compiler is designed as a Fortran front-end for the LLVM clang compiler and may provide an interesting alternative in the future if/once matured (see [this link](https://github.com/flang-compiler/flang/wiki/Roadmap) for more information)
 
