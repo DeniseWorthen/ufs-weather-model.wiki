@@ -10,7 +10,7 @@ The ufs-weather-model was moved from the Vlab gerrit NEMSfv3gfs repository to th
 
 # Structure and Development Processes
 
-The following sections describe how NOAA developers can transition from the VLab gerrit repository to this ufs-weather-model GitHub repository and start their development work with the new repository. The procedure described here is subject to change at any time.  
+The following sections describe how VLAB developers can transition from the VLab gerrit repository to this ufs-weather-model GitHub repository and start their development work with the new repository. The procedure described here is subject to change at any time.  
 
 This document includes the following sections:
 
