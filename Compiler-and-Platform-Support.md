@@ -1,1 +1,40 @@
-Test
+# Tier-1 platforms
+
+Tier 1 platforms and compilers have been identified and the policy is partially implemented. Note that NCAR Cheyenne with the GNU compiler will migrate to Tier 1 by Dec 2019 for UFS release.
+DTC (proposed)
+
+| Platform  | Responsibility for tests | Test coverage | Status |
+| ----------| ------------------------ | ------------- | ------ |
+| NOAA RDHPC WCOSS Dell P3 with default Intel 18 software stack  | EMC | ECM-PROD tests (rt.conf) | Implemented |
+| NOAA RDHPC WCOSS Cray with default Intel 16 software stack  | EMC | ECM-PROD tests (rt.conf) | Implemented |
+| NOAA RDHPC Hera with default Intel 18 software stack| EMC | ECM-PROD tests (rt.conf) | Implemented |
+| NOAA RDHPC Gaea with default Intel 16 software stack (bcs of WCOSS Cray Intel 16) | EMC (or GFDL?)| ECM-PROD tests (rt.conf) | In progress |
+| NOAA RDHPC Gaea with default Intel18 software stack | EMC (or GFDL?) | ECM-PROD tests (rt.conf) | In progress |
+| NOAA RDHPC Jet with default Intel 18 software stack | EMC (or DTC?) | ECM-PROD tests (rt.conf) | In progress |
+
+# Tier-2 platforms
+
+Tier 2 platforms and compilers have been identified but the Tier 2 policy has not been implemented yet.
+
+| Platform  | Responsibility for tests | Test coverage | Status |
+| ----------| ------------------------ | ------------- | ------ |
+| Orion (Mississippi) with default Intel XYZ software stack | EMC | GMTB-DEV tests (rt_gmtb.conf) | In progress |
+| NCAR CISL Cheyenne with GNU 8.3.0 | DTC (proposed) | GMTB-DEV tests (rt_gmtb.conf) | In progress |
+| NCAR CISL Cheyenne with Intel19/SGI MPI software stack | DTC (proposed) | GMTB-DEV tests (rt_gmtb.conf) | In progress |
+| NOAA RDHPCS Hera with GNU 9.1.0 software stack | TBD | GMTB-DEV tests (rt_gmtb.conf) | In progress |
+| Linux platforms with GNU 9.1.0 compiler and MPICH 3.3.1 MPI library (cloud platforms?) | In progress |
+
+
+tbd
+Linux platforms with Intel 19 compiler and MVAPICH2 2.3.2 MPI library (cloud platforms?)
+
+
+tbd / same as generic Linux with GNU
+macOS platforms with LLVM clang 8.0.1 + GNU gfortran 8.3.0 compiler and mpich 3.3.1 MPI library
+DTC (proposed)
+tbd
+macOS platforms with GNU gcc+gfortran 8.3.0 and mpich 3.3.1 MPI library
+DTC (proposed)
+tbd / same as generic Linux with GNU
+
+
