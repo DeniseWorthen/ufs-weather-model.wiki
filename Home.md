@@ -22,7 +22,7 @@ The ufs-weather-model repository supports several Unified Forecast System (UFS) 
 |\|── stochastic_physics          |      github.com/noaa-psd/stochastic_physics|
 |\|── WW3                        |       github.com/NOAA-EMC/WW3|
 
-In the figure, the left column are the component names and the right column are the component repositories which are pointing to (or will point to) the authoritative repositories. The ufs-weather-model currently uses git submodule to manage the sub-components. Developers may need to work with several components at the same time and need to get their changes committed to the components' authoritative repositories. To do that, developers need to follow the code management practices of the authoritative repositories. Once the component authoritative repositories have been updated, the changes will be brought into the ufs-weather-model repository by its code managers.    
+In the figure, the left column shows the component names and the right column shows the component repositories which are pointing to (or will point to) the authoritative repositories. The ufs-weather-model currently uses git submodule to manage the sub-components. Developers may need to work with several components at the same time and need to get their changes committed to the components' authoritative repositories. To do that, developers need to follow the code management practices of the authoritative repositories. Once the component authoritative repositories have been updated, the changes will be brought into the ufs-weather-model repository by its code managers.    
 
 ### Users who only need to check the latest code or certain tags can clone the repository and check out the latest model code without having a GitHub account:
 ```
