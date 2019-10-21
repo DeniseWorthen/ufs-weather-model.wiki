@@ -24,12 +24,12 @@ The ufs-weather-model repository supports several Unified Forecast System (UFS) 
 
 In the figure, the left column are the component names and the right column are the component repositories which are pointing to (or will point to) the authoritative repositories. The ufs-weather-model currently uses git submodule to manage the sub-components. Developers may need to work with several components at the same time and need to get their changes committed to the components' authoritative repositories. To do that, developers need to follow the code management practices of the authoritative repositories. Once the component authoritative repositories have been updated, the changes will be brought into the ufs-weather-model repository by its code managers.    
 
-Users who only need to check the latest code or certain tags can clone the repository and check out the latest model code without having a GitHub account:
+### Users who only need to check the latest code or certain tags can clone the repository and check out the latest model code without having a GitHub account:
 ```
 % git clone https://github.com/ufs-community/ufs-weather-model  
 % cd ufs-weather-model  
 % git checkout develop (or tags)  
 % git submodule update --init --recursive  
 ```
-Developers who are making code changes should see the [Developing Code page](https://github.com/ufs-community/ufs-weather-model/wiki/Developing-Code).
+Developers who are making code changes should see the [Developing Code](https://github.com/ufs-community/ufs-weather-model/wiki/Developing-Code) page.
 
