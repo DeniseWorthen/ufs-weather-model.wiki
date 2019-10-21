@@ -6,6 +6,7 @@
 * [[Making Code Changes Using a Forking Workflow|Development-Processes#making-code-changes-using-a-forking-workflow]]
 * [[Engaging in the Code Review Process|Development-Processes#engaging-in-the-code-review-process]]
 * [[Conducting Regression Tests|Development-Processes#conducting-regression-tests]]
+* [[Compiling the Code and Running a Test|Development-Processes#compiling-the-code-and-running-a-test]]
 
 **[[Transitioning from Vlab]]**
 
