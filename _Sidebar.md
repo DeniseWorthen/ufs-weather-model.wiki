@@ -1,5 +1,5 @@
 **[[Home]]**
 
-**[[For Users Coming from Vlab ...]]**
+**[[Transitioning-from-Vlab-...]]**
 
-**[[Platform and Compiler Support]]**
+**[[Platform-and-Compiler-Support]]**
