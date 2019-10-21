@@ -2,7 +2,7 @@
 
 The ufs-weather-model repository contains the model code and external links needed to build the atmosphere model and associated components, including the WaveWatch III model. This model is used in many of the UFS applications, including the medium-range weather application, the short-range weather application, and the sub-seasonal to seasonal application.
 
-Documentation for the ufs-weather-model is under development and user support still needs to be established. The information on this wiki targets VLAB developers already familiar with this code.
+Documentation for the ufs-weather-model is under development and user support still needs to be established. The information on this wiki targets Vlab developers already familiar with this code. Virtual Lab or Vlab is a NOAA development environment.
 
 ## Recent Updates
 
