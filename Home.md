@@ -11,11 +11,10 @@ The following sections describe how VLAB developers can transition from the VLab
 This document includes the following sections:
 
 1. The ufs-weather-model hierarchical repository structure
-2. Creating a GitHub account for development work
-3. Making code changes using a forking workflow
-4. Engaging in the code review process
-5. Conducting regression tests
-6. Compiling the code and running a test
+2. Making code changes using a forking workflow
+3. Engaging in the code review process
+4. Conducting regression tests
+5. Compiling the code and running a test
 
 ## 1. The ufs-weather-model hierarchical repository structure
 
@@ -46,25 +45,7 @@ Users who only need to check the latest code or certain tags can clone the repos
 ```
 For developers who are making code changes, Sections 2-6 are important.
 
-## 2. Creating a GitHub account for development work
-
-Developers who are going to make code changes in ufs-weather-model and its subcomponents need to have a GitHub account. 
-
-Basic steps are:
-
-- Create an account: Go to https://github.com
-After putting in username, email and password, the developer's GitHub account will be created. It is recommended that NOAA developers use their NOAA email and FirstLast-NOAA as username, but this is not required.
-
-- Set up two-factor authentication
-It is suggested to set up two-factor authentication for developer's account. Go to the Security section of your GitHub account Settings to enable and set up. Click [here](https://help.github.com/en/articles/securing-your-account-with-two-factor-authentication-2fa) to read more. 
-
-- Add your SSH keys to your GitHub account
-Go to [https://github.com/settings/keys](https://github.com/settings/keys) and enter your public SSH keys from the platforms you will be working from. This is similar to adding your SSH keys into Gerrit in VLab.
-
-- Set up your credentials
-When pushing changes back to a GitHub repository that was cloned via the “https” command, developers need to provide their username and password. By setting up the credentials, they don’t need to enter their username/password when clone the code.<br/>
-
-## 3. Making code changes using a forking workflow
+## 2. Making code changes using a forking workflow
 
 If developers would like to make code changes, they need to make a personal fork, set up upstream remote (for merging with the original ufs-weather-model), and create a branch for ufs-weather-model and each of the sub component repositories they want to change. They can then make code changes, do testing and commit the changes to the branch in their personal fork. It is suggested that they merge their branch with the develop branch of the original repositories periodically to get the latest updates and bug fixes. To merge with the develop branch from upstream (original repository), they can do:
 ```
@@ -81,13 +62,13 @@ If developers would like to get the code committed back to the original reposito
  
 It is suggested that the developers inform all the related code managers as the hierarchy structure of the  ufs-weather-model repository may require the collaboration among the code managers.
 
-## 4. Engaging in the code review process
+## 3. Engaging in the code review process
 
 When code managers receive a pull request to commit the code changes, it is recommended that they add at least two code reviewers to review the code. The reviewers will write comments about the code changes and give recommendation if the code changes can be committed.  What kind of code changes will be accepted in the repository is beyond the scope of this document, future ufs-weather-model code management may have detailed answer for that.
 
 Reviewers may suggest some code changes during the review process, developers need to respond to these comments in order to get code changes committed. If developers make further changes to their branch, reviewers need to check the code changes again. When both reviewers give recommendation to commit the code, code managers will merge the changes into the repository.   
 
-## 5. Conducting regression tests
+## 4. Conducting regression tests
 
 Developers can compile and run tests using the ufs-weather-model same way as NEMSfv3gfs.  
 
@@ -120,7 +101,7 @@ The value of ${PLATFORM} can be found in ufs-weather-model/compsets/platforms.in
 Developers need to commit the regression test log files to their branch before making pull request.  
 
 
-## 6. Compiling the code and running a test
+## 5. Compiling the code and running a test
 
 Developers can compile and run tests using the ufs-weather-model same way as NEMSfv3gfs. In the document below, ufs-weather-model directory points to a branch in the developer’s personal fork.
 
