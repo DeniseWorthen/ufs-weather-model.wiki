@@ -1,3 +1,25 @@
+## Pre-required libraries:
+
+Below is the list of libraries that are required to compile the model and run regression tests:
+
+NetCDF  
+jasper  
+zlib  
+libpng  
+bacio  
+ip  
+sp  
+w3nco  
+w3emc  
+nemsio  
+g2  
+esmf  
+
+Those libraries are required to run inline POST:  
+g2tmpl  
+crtm  
+post  
+
 ## Making code changes using a forking workflow
 
 If developers would like to make code changes, they need to make a personal fork, set up upstream remote (for merging with the original ufs-weather-model), and create a branch for ufs-weather-model and each of the sub component repositories they want to change. They can then make code changes, do testing and commit the changes to the branch in their personal fork. It is suggested that they merge their branch with the develop branch of the original repositories periodically to get the latest updates and bug fixes. To merge with the develop branch from upstream (original repository), they can do:
