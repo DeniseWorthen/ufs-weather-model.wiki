@@ -19,8 +19,8 @@ The ufs-weather-model repository supports several UFS applications. It contains 
 |\|── ccpp-physics              |        [https://github.com/NCAR/ccpp-physics](https://github.com/NCAR/ccpp-physics)|
 |\|── fv3atm                    |        [https://github.com/NOAA-EMC/fv3atm](https://github.com/NOAA-EMC/fv3atm)|
 |      └── GFDL_atmos_cubed_sphere |     [https://github.com/NOAA-EMC/GFDL_atmos_cubed_sphere](https://github.com/NOAA-EMC/GFDL_atmos_cubed_sphere)|
-|\|── stochastic_physics          |      [github.com/noaa-psd/stochastic_physics](github.com/noaa-psd/stochastic_physics)|
-|\|── WW3                        |       [github.com/NOAA-EMC/WW3](github.com/NOAA-EMC/WW3)|
+|\|── stochastic_physics          |      [https://github.com/noaa-psd/stochastic_physics](https://github.com/noaa-psd/stochastic_physics)|
+|\|── WW3                        |       [https://github.com/NOAA-EMC/WW3](https://github.com/NOAA-EMC/WW3)|
 
 In the figure, the left column shows the component names and the right column shows the component repositories which are pointing to (or will point to) the authoritative repositories. The ufs-weather-model currently uses git submodule to manage the sub-components. Developers may need to work with several components at the same time and need to get their changes committed to the components' authoritative repositories. To do that, developers need to follow the code management practices of the authoritative repositories. Once the component authoritative repositories have been updated, the changes will be brought into the ufs-weather-model repository by its code managers.    
 
