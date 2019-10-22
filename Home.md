@@ -1,12 +1,12 @@
 # Welcome to the UFS Weather Model wiki!
 
-The ufs-weather-model repository contains the model code and external links needed to build the atmosphere model and associated components, including the WaveWatch III model. This model is used in many of the UFS applications, including the medium-range weather application, the short-range weather application, and the sub-seasonal to seasonal application.
+The ufs-weather-model repository contains the model code and external links needed to build the Unified Forecast System (UFS) atmosphere model and associated components, including the WaveWatch III model. This weather model is used in several of the UFS applications, including the medium-range weather application, the short-range weather application, and the sub-seasonal to seasonal application.
 
 Documentation for the ufs-weather-model is under development and user support still needs to be established. The information on this wiki targets Vlab developers already familiar with the code. Vlab (Virtual Lab) is a NOAA development and collaboration environment.
 
 ## The ufs-weather-model Hierarchical Repository Structure
 
-The ufs-weather-model repository supports several Unified Forecast System (UFS) applications. It contains atmosphere and wave earth components and some infrastructure components. Each of these components has its own repository. All the repositories are currently located in GitHub with public access to the broad community. Below is the ufs-weather-model hierarchical repository structure:
+The ufs-weather-model repository supports several UFS applications. It contains atmosphere and wave components and some infrastructure components. Each of these components has its own repository. All the repositories are currently located in GitHub with public access to the broad community. Below is the ufs-weather-model hierarchical repository structure:
 
 
 | Hierarchy of repositories        |      Authoritative repo URL      |                           
