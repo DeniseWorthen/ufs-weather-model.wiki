@@ -11,8 +11,8 @@ The ufs-weather-model repository supports several UFS applications. It contains 
 
 | Hierarchy of repositories        |      Authoritative repo URL      |                           
 | :--- | :--- |                                                      
-|ufs-weather-model        |              github.com/ufs-community/ufs-weather-model|
-|\|── FMS                 |              github.com/NOAA-EMC/FMS |
+|ufs-weather-model        |              [github.com/ufs-community/ufs-weather-model](github.com/ufs-community/ufs-weather-model)|
+|\|── FMS                 |              [github.com/NOAA-EMC/FMS](github.com/NOAA-EMC/FMS) |
 |\|── NEMS                |              github.com/NOAA-EMC/NEMS |
 |      └── NCEPLIBS-pyprodutil   |       github.com/NOAA-EMC/NCEPLIBS-pyprodutil|
 |\|──  ccpp-framework             |      github.com/NCAR/ccpp-framework|
