@@ -12,13 +12,13 @@ The ufs-weather-model repository supports several UFS applications. It contains 
 | Hierarchy of repositories        |      Authoritative repo URL      |                           
 | :--- | :--- |                                                      
 |ufs-weather-model        |              [https://github.com/ufs-community/ufs-weather-model](https://github.com/ufs-community/ufs-weather-model)|
-|\|── FMS                 |              [github.com/NOAA-EMC/FMS](github.com/NOAA-EMC/FMS) |
-|\|── NEMS                |              [github.com/NOAA-EMC/NEMS](github.com/NOAA-EMC/NEMS) |
-|      └── NCEPLIBS-pyprodutil   |       [github.com/NOAA-EMC/NCEPLIBS-pyprodutil](github.com/NOAA-EMC/NCEPLIBS-pyprodutil)|
-|\|──  ccpp-framework             |      [github.com/NCAR/ccpp-framework](github.com/NCAR/ccpp-framework)|
-|\|── ccpp-physics              |        [github.com/NCAR/ccpp-physics](github.com/NCAR/ccpp-physics)|
-|\|── fv3atm                    |        [github.com/NOAA-EMC/fv3atm](github.com/NOAA-EMC/fv3atm)|
-|      └── GFDL_atmos_cubed_sphere |     [github.com/NOAA-EMC/GFDL_atmos_cubed_sphere](github.com/NOAA-EMC/GFDL_atmos_cubed_sphere)|
+|\|── FMS                 |              [https://github.com/NOAA-EMC/FMS](https://github.com/NOAA-EMC/FMS) |
+|\|── NEMS                |              [https://github.com/NOAA-EMC/NEMS](https://github.com/NOAA-EMC/NEMS) |
+|      └── NCEPLIBS-pyprodutil   |       [https://github.com/NOAA-EMC/NCEPLIBS-pyprodutil](https://github.com/NOAA-EMC/NCEPLIBS-pyprodutil)|
+|\|──  ccpp-framework             |      [https://github.com/NCAR/ccpp-framework](https://github.com/NCAR/ccpp-framework)|
+|\|── ccpp-physics              |        [https://github.com/NCAR/ccpp-physics](https://github.com/NCAR/ccpp-physics)|
+|\|── fv3atm                    |        [https://github.com/NOAA-EMC/fv3atm](https://github.com/NOAA-EMC/fv3atm)|
+|      └── GFDL_atmos_cubed_sphere |     [https://github.com/NOAA-EMC/GFDL_atmos_cubed_sphere](https://github.com/NOAA-EMC/GFDL_atmos_cubed_sphere)|
 |\|── stochastic_physics          |      [github.com/noaa-psd/stochastic_physics](github.com/noaa-psd/stochastic_physics)|
 |\|── WW3                        |       [github.com/NOAA-EMC/WW3](github.com/NOAA-EMC/WW3)|
 
