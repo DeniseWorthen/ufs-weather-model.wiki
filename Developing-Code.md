@@ -1,24 +1,25 @@
 ## Pre-required libraries:
 
-Below is the list of libraries that are required to compile the model and run regression tests:
+Below is the list of libraries that are required to compile the model and run regression tests:  
 
-NetCDF  
-jasper  
-zlib  
-libpng  
-bacio  
-ip  
-sp  
-w3nco  
-w3emc  
-nemsio  
-g2  
-esmf  
 
-Those libraries are required to run inline POST:  
-g2tmpl  
-crtm  
-post  
+|Library name| source |  
+| :--- | :--- |  
+|NetCDF |   |    
+|jasper  | |    
+| zlib  | |   
+|libpng | |   
+|bacio | https://github.com/NOAA-EMC/NCEPLIBS-bacio |    
+|ip |  https://github.com/NOAA-EMC/NCEPLIBS-ip|      
+|sp | https://github.com/NOAA-EMC/NCEPLIBS-sp  |    
+|w3nco| https://github.com/NOAA-EMC/NCEPLIBS-w3nco|
+|w3emc | https://github.com/NOAA-EMC/NCEPLIBS-w3emc| 
+|nemsio | https://github.com/NOAA-EMC/NCEPLIBS-nemsio| 
+|g2  |https://github.com/NOAA-EMC/NCEPLIBS-g2|)
+|esmf|  |
+|g2tmpl | https://github.com/NOAA-EMC/NCEPLIBS-g2tmpl (required for inlin post)|   
+|crtm  |  (required for inlin post)|  
+|post  |http://github.com/NOAA-EMC/EMC_post  (required for inlin post)|  
 
 ## Making code changes using a forking workflow
 
