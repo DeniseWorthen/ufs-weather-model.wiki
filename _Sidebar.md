@@ -16,7 +16,7 @@
 **[[Platform and Compiler Support]]**
 
 ---
-**Wiki Quick Links**
+**Wiki Links**
 
 * [[UFS|https://github.com/ufs-community/ufs/wiki]]
 * [[UFS Weather Model|https://github.com/ufs-community/ufs-weather-model/wiki]]
