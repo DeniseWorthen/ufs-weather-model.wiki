@@ -31,5 +31,5 @@ In the figure, the left column shows the component names and the right column sh
 % git checkout develop (or tags)  
 % git submodule update --init --recursive  
 ```
-Developers who are making code changes should see the [Developing Code](https://github.com/ufs-community/ufs-weather-model/wiki/Developing-Code) page.
+Developers who are making code changes should see the [Developing Code](https://github.com/ufs-community/ufs-weather-model/wiki/Developing-Code) page. They will need to [create a GitHub account](https://github.com/ufs-community/ufs/wiki/Creating-a-GitHub-Account-for-Development-Work) if they do not already have one.
 
