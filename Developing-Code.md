@@ -48,7 +48,7 @@ Reviewers may suggest some code changes during the review process, developers ne
 
 Only developers that are running on a limited set of platforms (Hera, Cheyenne, WCOSS) can compile and run tests using the ufs-weather-model.  
 
-- To run regression test using rt.sh 
+To run regression test using rt.sh 
 ```
 % cd ufs-weather-model/tests
 % ./rt.sh -f
