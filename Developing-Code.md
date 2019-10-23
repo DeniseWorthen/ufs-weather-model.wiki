@@ -1,4 +1,4 @@
-## Pre-required libraries:
+## Prerequisite libraries:
 
 Below is the list of libraries that are required to compile the model and run regression tests:  
 
