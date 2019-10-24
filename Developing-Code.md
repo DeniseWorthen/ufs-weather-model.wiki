@@ -2,7 +2,6 @@
 
 Below is the list of libraries that are required to compile the model and run regression tests:  
 
-
 |Library name| source |  
 | :--- | :--- |  
 |NetCDF |   |    
@@ -17,17 +16,18 @@ Below is the list of libraries that are required to compile the model and run re
 |nemsio | https://github.com/NOAA-EMC/NCEPLIBS-nemsio| 
 |g2  |https://github.com/NOAA-EMC/NCEPLIBS-g2|)
 |esmf|  |
-|g2tmpl | https://github.com/NOAA-EMC/NCEPLIBS-g2tmpl (required for inlin post)|   
-|crtm  |  (required for inlin post)|  
-|post  |http://github.com/NOAA-EMC/EMC_post  (required for inlin post)|  
+|g2tmpl | https://github.com/NOAA-EMC/NCEPLIBS-g2tmpl (required for inline post)|   
+|crtm  |  (required for inline post)|  
+|post  |http://github.com/NOAA-EMC/EMC_post  (required for inline post)|  
+
+These libraries are available on several platforms including  Hera, Cheyenne and WCOSS. Installing these libraries on jet and gaea is a work in progress.
+
+Besides these libraries, several other software such as compiler (Intel or GNU), MPI library (impi), HDF5, cmake, Python, Perl and Ruby are also required in order to compile the model and run regression test.
 
 ## Making code changes using a forking workflow
 
-If developers would like to make code changes, they need to make a personal fork, set up upstream remote (for merging with the original ufs-weather-model), and create a branch for ufs-weather-model and each of the sub component repositories they want to change. They can then make code changes, do testing and commit the changes to the branch in their personal fork. It is suggested that they merge their branch with the develop branch of the original repositories periodically to get the latest updates and bug fixes. To merge with the develop branch from upstream (original repository), they can do:
-```
-% cd github_branch (branch of ufs_weather_model or sub-component repository)
-% git pull upstream develop
-```
+If developers would like to make code changes, they need to make a personal fork, set up upstream remote (for merging with the original ufs-weather-model), and create a branch for ufs-weather-model and each of the sub component repositories they want to change. They can then make code changes, do testing and commit the changes to the branch in their personal fork. It is suggested that they merge their branch with the develop branch of the original repositories periodically to get the latest updates and bug fixes. 
+
 If developers would like to get the code committed back to the original repository, it is suggested to follow the steps below:
 
 1. Create an issue in the authoritative repository. For example to commit code changes to fv3atm, please go to https://github.com/NOAA-EMC/fv3atm, under NOAA-EMC/fv3atm and find the “issue” button next to “code” button. Click on “issue” and a new page will come out. On the right side of the page, there is a green “new issue” button, clicking on that will lead to a new issue page. Fill out the title, comments to describe the code changes, also please provide personal fork and branch information. Lastly, click on “submit new issue” button, an issue is created.<br/>
@@ -79,13 +79,13 @@ Developers need to commit the regression test log files to their branch before m
 
 ## Compiling the code and running a test
 
-Developers can compile and run tests using the ufs-weather-model same way as NEMSfv3gfs. In the document below, ufs-weather-model directory points to a branch in the developer’s personal fork.
+Developers can compile and run tests using the ufs-weather-model. In the document below, ufs-weather-model directory points to a branch in the developer’s personal fork.
 
 - Compile and run a test using rt.sh
 
    i) compile the code
 
-Developers can compile the ufs-weather-model same as NEMSfv3gfs. The compile script is ufs_weather_model/tests/compile.sh. To compile the code:
+Developers can compile the ufs-weather-model using the compile script ufs_weather_model/tests/compile.sh. To compile the code:
 ```
  % cd ufs-weather-model/tests
  % ./compile.sh PATHTR MACHINE_ID MAKE_OPT BUILD_NR
