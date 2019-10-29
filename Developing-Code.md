@@ -22,27 +22,27 @@ Below is the list of libraries that are required to compile the model and run re
 
 These libraries are available on several platforms including  Hera, Cheyenne and WCOSS. Installing these libraries on jet and gaea is a work in progress.
 
-Besides these libraries, several other software such as compiler (Intel or GNU), MPI library (impi), HDF5, cmake, Python, Perl and Ruby are also required in order to compile the model and run regression test.
+In addition to these libraries, other software is required such as a compiler (Intel or GNU), MPI library (impi), HDF5, cmake, Python, Perl and Ruby to compile the model and run regression tests.
 
 ## Making code changes using a forking workflow
 
-If developers would like to make code changes, they need to make a personal fork, set up upstream remote (for merging with the original ufs-weather-model), and create a branch for ufs-weather-model and each of the sub component repositories they want to change. They can then make code changes, do testing and commit the changes to the branch in their personal fork. It is suggested that they merge their branch with the develop branch of the original repositories periodically to get the latest updates and bug fixes. 
+If developers would like to make code changes, they need to make a personal fork, set up upstream remote (for merging with the original ufs-weather-model), and create a branch for ufs-weather-model and each of the subcomponent repositories they want to change. They can then make code changes, perform testing and commit the changes to the branch in their personal fork. It is suggested that they merge their branch with the develop branch of the original repositories periodically to get the latest updates and bug fixes. 
 
-If developers would like to get the code committed back to the original repository, it is suggested to follow the steps below:
+If developers would like to get their code committed back to the original repository, it is suggested to follow the steps below:
 
-1. Create an issue in the authoritative repository. For example to commit code changes to fv3atm, please go to https://github.com/NOAA-EMC/fv3atm, under NOAA-EMC/fv3atm and find the “issue” button next to “code” button. Click on “issue” and a new page will come out. On the right side of the page, there is a green “new issue” button, clicking on that will lead to a new issue page. Fill out the title, comments to describe the code changes, also please provide personal fork and branch information. Lastly, click on “submit new issue” button, an issue is created.<br/>
+1. Create an issue in the authoritative repository. For example to commit code changes to fv3atm, please go to https://github.com/NOAA-EMC/fv3atm, under NOAA-EMC/fv3atm and find the “Issues” tab next to the “Code” tab. Click on “Issues” and a new page will appear. On the right side of the page, there is a green “New issue” button. Clicking on that will lead to a new issue page. Fill out the title, comments to describe the code changes, and also please provide personal fork and branch information. Lastly, click on the “Submit new issue” button, so that the new issue is created.<br/>
 2. When the development is mature, tests have been conducted, and the developer is satisfied with the results, create a pull request to commit the code changes.  
 - Merge developer’s branch to the latest ufs-weather-model develop branch in authoritative repository. If changes are made in model sub-components, developers need to merge their branches to branches with the corresponding authoritative repository (or original repository for some components). For this, code management practices of the subcomponents need to be followed. 
-- Regression test needs to pass on at least one supported platform. 
-- For each component branch where developers make changes, developers need to go to their personal fork on GitHub and click on the “new pull request” button. When a new page “compare changes” shows up, Developers will choose the branch in their fork with code changes to commit and the branch in upstream repository that the changes will be committed to. The code differences between the two branches will be displayed. Developers can review the differences and click on “submit pull request” to make pull request.  After code changes are committed to component repository, developers will make pull requests to ufs-weather-model repository.  
+- Regression tests need to pass on at least one supported platform. 
+- For each component branch where developers make changes, developers need to go to their personal fork on GitHub and click on the “New pull request” button. When a new page “Compare changes” appears, developers will choose the branch in their fork with code changes to commit and the branch in upstream repository that the changes will be committed to. The code differences between the two branches will be displayed. Developers can review the differences and click on “submit pull request” to make the pull request.  After code changes are committed to the component repository, developers will make pull requests to ufs-weather-model repository.  
  
-It is suggested that the developers inform all the related code managers as the hierarchy structure of the  ufs-weather-model repository may require the collaboration among the code managers.
+It is suggested that the developers inform all the related code managers as the hierarchy structure of the ufs-weather-model repository may require collaboration among the code managers.
 
 ## Engaging in the code review process
 
-When code managers receive a pull request to commit the code changes, it is recommended that they add at least two code reviewers to review the code. The reviewers will write comments about the code changes and give recommendation if the code changes can be committed.  What kind of code changes will be accepted in the repository is beyond the scope of this document, future ufs-weather-model code management may have detailed answer for that.
+When code managers receive a pull request to commit the code changes, it is recommended that they add at least two code reviewers to review the code. The reviewers will write comments about the code changes and give a recommendation as to whether the code changes can be committed.  What kinds of code changes will be accepted in the repository is beyond the scope of this document; future ufs-weather-model code management may have detailed answer for that.
 
-Reviewers may suggest some code changes during the review process, developers need to respond to these comments in order to get code changes committed. If developers make further changes to their branch, reviewers need to check the code changes again. When both reviewers give recommendation to commit the code, code managers will merge the changes into the repository.   
+Reviewers may suggest some code changes during the review process. Developers need to respond to these comments in order to get code changes committed. If developers make further changes to their branch, reviewers need to check the code changes again. When both reviewers give recommendation to commit the code, code managers will merge the changes into the repository.   
 
 ## Conducting regression tests
 
@@ -79,7 +79,7 @@ Developers need to commit the regression test log files to their branch before m
 
 ## Compiling the code and running a test
 
-Developers can compile and run tests using the ufs-weather-model. In the document below, ufs-weather-model directory points to a branch in the developer’s personal fork.
+Currently developers running on Hera, Cheyenne or WCOSS can compile and run tests using the ufs-weather-model. In the document below, ufs-weather-model directory points to a branch in the developer’s personal fork.
 
 - Compile and run a test using rt.sh
 
@@ -113,7 +113,7 @@ The executable generated from the compile.sh can be used in global workflow to r
 
    ii) run a regression test
 
-Developer can run a single regression test from the regression test suite. The full list of the regression tests can be found at:
+Developers can run a single regression test from the regression test suite. The full list of the regression tests can be found at:
 ```
 us-weather-model/tests/fv3_conf
 ```
@@ -143,7 +143,7 @@ If there are compile errors, please check file: compile_${BUILD_NR}.log under ab
 ```
    ii) Run a regression test
 
-NEMSCompsetRun runs same tests as rt.sh. The two share the same baseline results. To run a single test using NEMSCompsetRun:
+NEMSCompsetRun runs the same tests as rt.sh. The two share the same baseline results. To run a single test using NEMSCompsetRun:
 ```
 % cd ufs-weather-model
 % ./NEMS/NEMSCompsetRun “{test_name}”
