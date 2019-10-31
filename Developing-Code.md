@@ -87,6 +87,7 @@ Currently developers running on Hera, Cheyenne or WCOSS can compile and run test
 
 Developers can compile the ufs-weather-model using the compile script ufs_weather_model/tests/compile.sh. To compile the code:
 ```
+ % git clone --recursive https://github.com/ufs-community/ufs-weather-model
  % cd ufs-weather-model/tests
  % ./compile.sh PATHTR MACHINE_ID MAKE_OPT BUILD_NR
 ```
