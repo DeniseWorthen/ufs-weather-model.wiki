@@ -1,24 +1,40 @@
 ## Prerequisite libraries:
 
-Below is the list of libraries that are required to compile the model and run regression tests:  
+Below is the list of libraries that are required to compile the model and run regression tests:    
 
-|Library name| source |  
-| :--- | :--- |  
-|NetCDF |   |    
-|jasper  | |    
-| zlib  | |   
-|libpng | |   
-|bacio | https://github.com/NOAA-EMC/NCEPLIBS-bacio |    
-|ip |  https://github.com/NOAA-EMC/NCEPLIBS-ip|      
-|sp | https://github.com/NOAA-EMC/NCEPLIBS-sp  |    
-|w3nco| https://github.com/NOAA-EMC/NCEPLIBS-w3nco|
-|w3emc | https://github.com/NOAA-EMC/NCEPLIBS-w3emc| 
-|nemsio | https://github.com/NOAA-EMC/NCEPLIBS-nemsio| 
-|g2  |https://github.com/NOAA-EMC/NCEPLIBS-g2|)
-|esmf|  |
-|g2tmpl | https://github.com/NOAA-EMC/NCEPLIBS-g2tmpl (required for inline post)|   
-|crtm  |  (required for inline post)|  
-|post  |http://github.com/NOAA-EMC/EMC_post  (required for inline post)|  
+
+|Library name| source |  version | env variables |  
+| :--- | :--- |  :--- | :--- |
+|bacio | https://github.com/NOAA-EMC/NCEPLIBS-bacio |  2.0.3 | $BACIO_LIB4  |   
+|sp | https://github.com/NOAA-EMC/NCEPLIBS-sp  |  2.0.3 | $SP_LIBd   |  
+|w3nco| https://github.com/NOAA-EMC/NCEPLIBS-w3nco| 2.0.7 |  $W3NCO_LIBd |  
+|w3emc | https://github.com/NOAA-EMC/NCEPLIBS-w3emc|2.3.1 | $W3EMC_LIBd |   
+|nemsio | https://github.com/NOAA-EMC/NCEPLIBS-nemsio| 2.2.4 | $NEMSIO_INC, $NEMSIO_LIB |  
+|g2  |https://github.com/NOAA-EMC/NCEPLIBS-g2| 3.1.1| $G2_LIB4  |  
+|g2tmpl | https://github.com/NOAA-EMC/NCEPLIBS-g2tmpl (required for inline post)| 1.5.1 | $G2TMPL_LIB |  
+|crtm  |  (required for inline post)|  2.2.6 | $CRTM_LIB |  
+|post  |http://github.com/NOAA-EMC/EMC_post  (required for inline post)| 8.0.0 | $POST_INC, $POST_LIB |  
+  
+External libraries:  
+
+
+|Library name| source |  version | env variables |  
+| :--- | :--- |  :--- | :--- |
+|esmf | https://www.earthsystemcog.org/projects/esmf/download_800 | 8.0.0 | $ESMFMKFILE, $ESMF_F90COMPILEPATHS, $ESMF_F90ESMFLINKPATHS,  $(ESMF_F90ESMFLINKRPATHS) $(ESMF_F90ESMFLINKLIBS) |  
+|NetCDF |  https://www.unidata.ucar.edu/downloads/netcdf/index.jsp | 4.5.0, 4.6.1, 4.6.3, 4.7.0 | $NETCDF or($NETCDF_DIR) |  
+|HDF5 |https://www.hdfgroup.org/downloads/hdf5/ | 1.8.14, 1.8.16, 1.10.1, 1.10.4 | $HDF5 |
+|jasper  | https://github.com/mdadams/jasper |   1.900.1 | $JASPER_LIB |   
+|zlib  | https://github.com/madler/zlib |1.2.11 | $Z_LIB |  
+|libpng |http://www.libpng.org/pub/png/libpng.html |  1.2.44 | $PNG_LIB |      
+
+Compiler:    
+
+
+|Compiler name|  version |   
+| :--- | :--- |   
+|Intel |16.0.3.210,16.3.210,18.0.1.163, 18.0.3.222,18.0.5.274, 19.0.2 |   
+|impi | 2018.0.4, 2018.4.274,18.0.1, 2019.2.187|  
+ 
 
 These libraries are available on several platforms including  Hera, Cheyenne and WCOSS. Installing these libraries on jet and gaea is a work in progress.
 
