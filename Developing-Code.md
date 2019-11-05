@@ -12,7 +12,7 @@ Below is the list of libraries that are required to compile the model and run re
 |nemsio | https://github.com/NOAA-EMC/NCEPLIBS-nemsio| 2.2.4 | $NEMSIO_INC, $NEMSIO_LIB |  
 |g2  |https://github.com/NOAA-EMC/NCEPLIBS-g2| 3.1.1| $G2_LIB4  |  
 |g2tmpl | https://github.com/NOAA-EMC/NCEPLIBS-g2tmpl (required for inline post)| 1.5.1 | $G2TMPL_LIB |  
-|crtm  |  (required for inline post)|  2.2.6 | $CRTM_LIB |  
+|crtm  |  https://github.com/NOAA-EMC/EMC_crtm (required for inline post)|  2.2.6 | $CRTM_LIB |  
 |post  |http://github.com/NOAA-EMC/EMC_post  (required for inline post)| 8.0.0 | $POST_INC, $POST_LIB |  
   
 External libraries:  
