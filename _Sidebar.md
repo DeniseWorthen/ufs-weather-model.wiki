@@ -1,5 +1,12 @@
 **[[Home]]**
 
+**[[Getting started ]]**  
+* [[Downloading model source code and tools|Getting started#Downloading-model-source-code-and-tools]]  
+* [[Downloading input data|Getting started#downloading-input-data]]  
+* [[Compiling the models|Getting started#compiling-the-models]]  
+* [[Running a test case |Getting started#running-a-test-case]]  
+* [[Checking your results|Getting started#checking-and-examining-your-results]]  
+
 **[[Creating a GitHub Account for Development Work|https://github.com/ufs-community/ufs/wiki/Creating-a-GitHub-Account-for-Development-Work]]**
 
 **[[Developing Code]]**
