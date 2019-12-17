@@ -15,11 +15,6 @@
 * [[Conducting Regression Tests|Developing-Code#conducting-regression-tests]]
 * [[Compiling the Code and Running a Test|Developing-Code#compiling-the-code-and-running-a-test]]
 
-**[[Transitioning from Vlab]]**
-
-* [[About the Transition|Transitioning-from-Vlab#about-the-transition]]
-* [[Transitioning Branches from Gerrit to GitHub|Transitioning-from-Vlab#transitioning-branches-from-gerrit-to-github]]
-
 **[[Platform and Compiler Support]]**
 
 ---
