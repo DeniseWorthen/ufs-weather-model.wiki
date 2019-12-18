@@ -110,6 +110,8 @@ https://ftp.emc.ncep.noaa.gov/EIB/UFS/RT/fv3_gfdlmprad.tar
 
 Please download the tar file to your run directory and untar it under your working directory. Here is [[the list of files in the tarball|the-list-of-files-in-the-tarball]].   
 
+This will run global C96 grid configuration. 
+
 ## Compiling the models
 
 Please follow the steps below to compile the model code:  
@@ -122,9 +124,12 @@ gmake -j 8 -k COMPONENTS="FMS,FV3" TEST_BUILD_NAME="fv3" BUILD_ENV=YourPlatform.
 
 ## Running a test case
 
+To run the global C96 test configuration:
 
+mpiexec -np 8 <path>/simple-ufs/bin/ufs_model
 
-## Checking your results
+This will run global C96 grid configuration. If the run is successful you'll find a number of output files named dynf???.nc (dynamics variables) and phyf???.nc (physics variables) in the run directory.
+
 
 
  
