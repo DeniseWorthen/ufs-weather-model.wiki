@@ -37,7 +37,9 @@ From here on, all commands will take place within the ufs-weather-model/ directo
 
 ### Download and build libraries required by the model
 
-If you are not on one of the supported platforms for the weather model, you will need to download a set of software pacakages and build them as libraries before compiling the model.
+If you are on one of the supported platforms for the weather model, the prerequisite libraries that you need sould be available.
+
+If not, you will need to download a set of software pacakages and build them as libraries before compiling the model.
 
 There is a script that will build all the necessary libraries located here: git@github.com:NOAA-EMC/NCEPLIBS.git
 
