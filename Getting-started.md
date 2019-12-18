@@ -41,25 +41,25 @@ If you are not on one of the supported platforms for the weather model, you need
 
 First, make sure all the submodules are synched and populated
 
-cd NCEPLIBS
-git checkout full-stack
-git submodule init
-git submodule sync
-git submodule update
-git submodule foreach git submodule init
-git submodule foreach git submodule sync
-git submodule foreach git submodule update
+% cd NCEPLIBS
+% git checkout full-stack
+% git submodule init
+% git submodule sync
+% git submodule update
+% git submodule foreach git submodule init
+% git submodule foreach git submodule sync
+% git submodule foreach git submodule update
 
 After that, create a build directory under NCEPLIBS and cd into it.
 
-mkdir build
-cd build
+% mkdir build
+% cd build
 
 You will need a compiler (intel only for the moment) and a version of
 MPI in your path as well as a recent version of CMake. To configure the
 build, run the following from the build directory--
 
-cmake -DCMAKE_INSTALL_PREFIX=$PWD/install ..
+% cmake -DCMAKE_INSTALL_PREFIX=$PWD/install ..
 
 After that, "make -j 10" should build everything needed to build the model.
 
