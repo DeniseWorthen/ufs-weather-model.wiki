@@ -1,4 +1,10 @@
-This page will help you to get to the point of running a basic test case using the ufs-weather-model. If you have any problems, please check the issues pages. 
+This page will help you to get to the point of running a basic test case using the ufs-weather-model. 
+
+If you would like to engage in development or run a full set of regression tests, you will need to refer to the UFS Weather Model User's Guide, which is not yet available.
+
+This weather model repository does not include a workflow, pre-processing, or post-processing. To run an application that includes those elements, you should be using the Medium-Range Weather Application. This application is expected to be available in early 2020.
+
+If you have problems, please check the issues pages. 
 
 ## Downloading the model source code and tools
 
