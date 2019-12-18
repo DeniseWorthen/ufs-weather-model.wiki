@@ -7,11 +7,10 @@
 * [[Downloading input data|Getting Started#downloading-input-data]]  
 * [[Compiling the models|Getting Started#compiling-the-models]]  
 * [[Running a test case |Getting Started#running-a-test-case]]  
-* [[Checking your results|Getting Started#checking-and-examining-your-results]]  
+* [[Checking your results|Getting Started#checking-and-examining-your-results]] 
+* [[Graduate Student Test: Changing the Physics Package]]
 
 **[[Weather Model Platform and Compiler Support]]**
-
-**[[Graduate Student Test Usability Evaluation: Changing the Physics Package]]**
 
 ---
 **Wiki Links**
