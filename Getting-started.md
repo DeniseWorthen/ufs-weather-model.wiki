@@ -29,15 +29,17 @@ You can now clone the ufs-weather-model repository:
 % git checkout develop (or tags)  
 % git submodule update --init --recursive  
 ```
-The above command does not require a github account. But it is strongly recommended to  have a GitHub account so you can version control your own modifications and contribute to the ufs-weather-model.  
+The above command does not require a GitHub account. But it is strongly recommended to  have a GitHub account so you can version control your own modifications and contribute to the ufs-weather-model.  
 
 The above commands will clone (download) the ufs-weather-model repository and all its sub-modules into a directory called ufs-weather-model/.  
 
 From here on, all commands will take place within the ufs-weather-model/ directory you just created.  
 
-### Download libraries required to compile the model
+### Download and build libraries required to build the model
 
-If you are not on one of the supported platforms for the weather model, you need to download extra software and build them as libraries before compile the model.
+If you are not on one of the supported platforms for the weather model, you will need to download a set of software pacakages and build them as libraries before compiling the model.
+
+There is a script that will build all the necessary libraries located here: git@github.com:NOAA-EMC/NCEPLIBS.git
 
 First, make sure all the submodules are synched and populated
 
