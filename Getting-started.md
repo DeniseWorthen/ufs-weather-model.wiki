@@ -1,6 +1,6 @@
 This page will help you to get to the point of running a basic test case using the ufs-weather-model. If you have any problems, please check the issues pages. 
 
-## Downloading the source code and tools
+## Downloading the model source code and tools
 
 ### Check that `git` is configured
 
