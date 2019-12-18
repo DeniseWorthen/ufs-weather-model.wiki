@@ -134,7 +134,7 @@ gmake -j 8 -k COMPONENTS="FMS,FV3" TEST_BUILD_NAME="fv3" BUILD_ENV=YourPlatform.
 To run the global C96 test configuration:
 
 ```
-% mpiexec -np 8 <path>/simple-ufs/bin/ufs_model
+mpiexec -np 8 <path>/simple-ufs/bin/ufs_model
 ```
 
 If the run is successful you'll find a number of output files named dynf***.nc (dynamics variables) and phyf***.nc (physics variables) in the run directory.
