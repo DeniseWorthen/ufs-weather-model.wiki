@@ -104,7 +104,7 @@ After that, "make -j 10" should build everything needed to build the model.
 
 ## Downloading input data
 
-An canned case can be downloaded from EMC ftp server at:
+A canned case can be downloaded from EMC ftp server at:
 
 https://ftp.emc.ncep.noaa.gov/EIB/UFS/RT/fv3_gfdlmprad.tar
 
