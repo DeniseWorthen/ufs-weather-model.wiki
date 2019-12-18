@@ -9,12 +9,6 @@
 * [[Running a test case |Getting started#running-a-test-case]]  
 * [[Checking your results|Getting started#checking-and-examining-your-results]]  
 
-**[[Developing Code]]**
-* [[Making Code Changes Using a Forking Workflow|Developing-Code#making-code-changes-using-a-forking-workflow]]
-* [[Engaging in the Code Review Process|Developing-Code#engaging-in-the-code-review-process]]
-* [[Conducting Regression Tests|Developing-Code#conducting-regression-tests]]
-* [[Compiling the Code and Running a Test|Developing-Code#compiling-the-code-and-running-a-test]]
-
 **[[Weather Model Platform and Compiler Support]]**
 
 ---
