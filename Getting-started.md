@@ -41,6 +41,7 @@ If you are not on one of the supported platforms for the weather model, you need
 
 First, make sure all the submodules are synched and populated
 
+```
 % cd NCEPLIBS
 % git checkout full-stack
 % git submodule init
@@ -49,17 +50,22 @@ First, make sure all the submodules are synched and populated
 % git submodule foreach git submodule init
 % git submodule foreach git submodule sync
 % git submodule foreach git submodule update
+```
 
 After that, create a build directory under NCEPLIBS and cd into it.
 
+```
 % mkdir build
 % cd build
+```
 
 You will need a compiler (intel only for the moment) and a version of
 MPI in your path as well as a recent version of CMake. To configure the
 build, run the following from the build directory--
 
+```
 % cmake -DCMAKE_INSTALL_PREFIX=$PWD/install ..
+```
 
 After that, "make -j 10" should build everything needed to build the model.
 
@@ -73,7 +79,7 @@ Please download the tar file to your run directory and untar it under your worki
 
 ## Compiling the models
 
-Please follow the steps below to compile the code:  
+Please follow the steps below to compile the model code:  
 1) Set up all the environment variables for the libraries built from previous step. You can create a file: ufs-weather-model/YourPlatform.Compiler/fv3
 2) Compile the code:
 ```
