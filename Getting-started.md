@@ -35,7 +35,7 @@ The above commands will clone (download) the ufs-weather-model repository and al
 
 From here on, all commands will take place within the ufs-weather-model/ directory you just created.  
 
-### Download and build libraries required to build the model
+### Download and build libraries required by the model
 
 If you are not on one of the supported platforms for the weather model, you will need to download a set of software pacakages and build them as libraries before compiling the model.
 
