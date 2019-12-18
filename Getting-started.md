@@ -37,13 +37,50 @@ From here on, all commands will take place within the ufs-weather-model/ directo
 
 ### Download and build libraries required by the model
 
-If you are on one of the supported platforms for the weather model, the prerequisite libraries that you need sould be available.
+## Prerequisite libraries:
 
-If not, you will need to download a set of software pacakages and build them as libraries before compiling the model.
+If you are on one of the supported platforms for the weather model, the prerequisite libraries that you need sould be available. Supported platforms include Hera, Cheyenne and WCOSS. Getting these libraries pre-installed on jet and gaea is a work in progress.
 
-There is a script that will build all the necessary libraries located here: git@github.com:NOAA-EMC/NCEPLIBS.git
+If your platform is not supported, you will need to download a set of software packages and build them as libraries before compiling the model. 
 
-First, make sure all the submodules are synched and populated
+Below is the list of libraries that are required to compile the model and run regression tests:    
+
+|Library name| source |  version | env variables |  
+| :--- | :--- |  :--- | :--- |
+|bacio | https://github.com/NOAA-EMC/NCEPLIBS-bacio |  2.0.3 | $BACIO_LIB4  |   
+|sp | https://github.com/NOAA-EMC/NCEPLIBS-sp  |  2.0.3 | $SP_LIBd   |  
+|w3nco| https://github.com/NOAA-EMC/NCEPLIBS-w3nco| 2.0.7 |  $W3NCO_LIBd |  
+|w3emc | https://github.com/NOAA-EMC/NCEPLIBS-w3emc|2.3.1 | $W3EMC_LIBd |   
+|nemsio | https://github.com/NOAA-EMC/NCEPLIBS-nemsio| 2.2.4 | $NEMSIO_INC, $NEMSIO_LIB |  
+|g2  |https://github.com/NOAA-EMC/NCEPLIBS-g2| 3.1.1| $G2_LIB4  |  
+|g2tmpl | https://github.com/NOAA-EMC/NCEPLIBS-g2tmpl (required for inline post)| 1.5.1 | $G2TMPL_LIB |  
+|crtm  |  https://github.com/NOAA-EMC/EMC_crtm (required for inline post)|  2.2.6 | $CRTM_LIB |  
+|post  |http://github.com/NOAA-EMC/EMC_post  (required for inline post)| 8.0.0 | $POST_INC, $POST_LIB |  
+  
+External libraries:  
+
+|Library name| source |  version | env variables |  
+| :--- | :--- |  :--- | :--- |
+|esmf | https://www.earthsystemcog.org/projects/esmf/download_800 | 8.0.0 | $ESMFMKFILE, $ESMF_F90COMPILEPATHS, $ESMF_F90ESMFLINKPATHS,  $(ESMF_F90ESMFLINKRPATHS) $(ESMF_F90ESMFLINKLIBS) |  
+|NetCDF |  https://www.unidata.ucar.edu/downloads/netcdf/index.jsp | 4.5.0, 4.6.1, 4.6.3, 4.7.0 | $NETCDF or($NETCDF_DIR) |  
+|HDF5 |https://www.hdfgroup.org/downloads/hdf5/ | 1.8.14, 1.8.16, 1.10.1, 1.10.4 | $HDF5 |
+|jasper  | https://github.com/mdadams/jasper |   1.900.1 | $JASPER_LIB |   
+|zlib  | https://github.com/madler/zlib |1.2.11 | $Z_LIB |  
+|libpng |http://www.libpng.org/pub/png/libpng.html |  1.2.44 | $PNG_LIB |      
+
+Compiler:    
+
+|Compiler name|  version |   
+| :--- | :--- |   
+|Intel |16.0.3.210,16.3.210,18.0.1.163, 18.0.3.222,18.0.5.274, 19.0.2 |   
+|impi | 2018.0.4, 2018.4.274,18.0.1, 2019.2.187|  
+
+In addition to these libraries, other software is required such as a compiler (Intel or GNU), MPI library (impi), HDF5, cmake, Python, Perl and Ruby to compile the model and run regression tests.
+
+The script that will build all the necessary libraries located here: git@github.com:NOAA-EMC/NCEPLIBS.git
+Here is how to use it:
+
+First, make sure all the submodules are synched and populated.
 
 ```
 % cd NCEPLIBS
