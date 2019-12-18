@@ -69,7 +69,8 @@ Compiler:
 
 In addition to these libraries, other software is required such as a compiler (Intel or GNU), MPI library (impi), HDF5, cmake, Python, Perl and Ruby to compile the model and run regression tests.
 
-The script that will build all the necessary libraries located here: git@github.com:NOAA-EMC/NCEPLIBS.git
+The script that will build all the necessary libraries located is at: "git@github.com:NOAA-EMC/NCEPLIBS.git"
+
 Here is how to use it:
 
 First, make sure all the submodules are synched and populated.
@@ -126,9 +127,11 @@ gmake -j 8 -k COMPONENTS="FMS,FV3" TEST_BUILD_NAME="fv3" BUILD_ENV=YourPlatform.
 
 To run the global C96 test configuration:
 
-mpiexec -np 8 <path>/simple-ufs/bin/ufs_model
+```
+% mpiexec -np 8 <path>/simple-ufs/bin/ufs_model
+```
 
-This will run global C96 grid configuration. If the run is successful you'll find a number of output files named dynf???.nc (dynamics variables) and phyf???.nc (physics variables) in the run directory.
+If the run is successful you'll find a number of output files named dynf***.nc (dynamics variables) and phyf***.nc (physics variables) in the run directory.
 
 
 
