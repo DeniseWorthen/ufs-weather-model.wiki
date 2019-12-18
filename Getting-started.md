@@ -1,10 +1,4 @@
-This page will help you to get to the point of running some basic test cases using ufs-weather-model. If you have any problems please check the issues pages. There are a few broad steps:
-
-  1. [Downloading model source code and tools](#downloading-the-source-code-and-tools)
-  1. [Downloading input data](#downloading-input-data)
-  1. [Compiling the models](#compiling-the-models)
-  1. [Running a test case](#running-a-test-case)
-  1. [Checking your results](#checking-and-examining-your-results)
+This page will help you to get to the point of running a basic test case using the ufs-weather-model. If you have any problems, please check the issues pages. 
 
 ## Downloading the source code and tools
 
