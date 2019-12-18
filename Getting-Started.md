@@ -133,6 +133,14 @@ To run the global C96 test configuration:
 
 If the run is successful you'll find a number of output files named dynf***.nc (dynamics variables) and phyf***.nc (physics variables) in the run directory.
 
+## Checking your results
+
+For reference and comparison, two example plots are below. Your results may look slightly different as the version of the model code evolves.
+
+![Temperature at level 30](https://user-images.githubusercontent.com/48258889/67684982-94371c00-f96a-11e9-94a3-9eece86839b5.png)
+
+![Total precipitation](https://user-images.githubusercontent.com/48258889/67684996-9b5e2a00-f96a-11e9-801c-b7d7211b722a.png)
+
 
 
  
