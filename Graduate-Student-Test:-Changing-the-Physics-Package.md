@@ -72,6 +72,9 @@ A simple output of the ncview command can be seen as the following:
 
 This method can be applied to any other pair of NetCDF files to look at different datasets and variables, which are not supported by a given NCL script. It is also possible to modify NCL scripts to do that but it requires experience in programming and NCL scripting.
 
+### Checking youre results
+
+Your outputs should look like plots provided below.
 
 
 
