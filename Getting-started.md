@@ -37,7 +37,31 @@ From here on, all commands will take place within the ufs-weather-model/ directo
 
 ### Download libraries required to compile the model
 
-If you are not on a UFS support platform, you need to download extra software and build them as libraries before compile the model. Please see [[Obtaining and building extra libraries|Obtaining-and-building-extra-libraries]]. 
+If you are not on one of the supported platforms for the weather model, you need to download extra software and build them as libraries before compile the model.
+
+First, make sure all the submodules are synched and populated
+
+cd NCEPLIBS
+git checkout full-stack
+git submodule init
+git submodule sync
+git submodule update
+git submodule foreach git submodule init
+git submodule foreach git submodule sync
+git submodule foreach git submodule update
+
+After that, create a build directory under NCEPLIBS and cd into it.
+
+mkdir build
+cd build
+
+You will need a compiler (intel only for the moment) and a version of
+MPI in your path as well as a recent version of CMake. To configure the
+build, run the following from the build directory--
+
+cmake -DCMAKE_INSTALL_PREFIX=$PWD/install ..
+
+After that, "make -j 10" should build everything needed to build the model.
 
 ## Downloading input data
 
