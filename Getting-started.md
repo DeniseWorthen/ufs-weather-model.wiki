@@ -31,8 +31,6 @@ From here on, all commands will take place within the ufs-weather-model/ directo
 
 ### Download and build libraries required by the model
 
-## Prerequisite libraries:
-
 If you are on one of the supported platforms for the weather model, the prerequisite libraries that you need sould be available. Supported platforms include Hera, Cheyenne and WCOSS. Getting these libraries pre-installed on jet and gaea is a work in progress.
 
 If your platform is not supported, you will need to download a set of software packages and build them as libraries before compiling the model. 
