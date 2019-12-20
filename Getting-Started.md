@@ -119,7 +119,7 @@ Please download the tar file to your run directory and untar it under your worki
 
 This will run global C96 grid configuration. 
 
-This step is necessary when running a simple test in this UFS Weather Model repository, but in general is not necessary when running an application that includes a workflow that does that for them (e.g. CIME). 
+This step is necessary when running a simple test in this UFS Weather Model repository, but is not necessary when running an application that includes a workflow that does that for you (e.g. CIME). 
 
 ## Compiling the model
 
