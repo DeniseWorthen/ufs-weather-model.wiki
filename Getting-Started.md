@@ -2,7 +2,7 @@ This page will help you to get to the point of running a basic test case using t
 
 If you would like to engage in development or run a full set of regression tests, you will need to refer to the UFS Weather Model User's Guide, which is not yet available.
 
-This weather model repository does not include a workflow, pre-processing, or post-processing. To run an application that includes those elements, you should be using the Medium-Range Weather Application. This application is expected to be available in early 2020.
+This weather model repository does not include a workflow, pre-processing (preparation of inputs), or post-processing. To run an application that includes those elements, , for example the Medium Range Weather Application. This application is expected to be available in early 2020. 
 
 If you have problems, please check the issues pages. 
 
@@ -118,6 +118,8 @@ https://ftp.emc.ncep.noaa.gov/EIB/UFS/
 Please download the tar file to your run directory and untar it under your working directory. 
 
 This will run global C96 grid configuration. 
+
+This step is necessary when running a simple test in this UFS Weather Model repository, but in general is not necessary when running an application that includes a workflow that does that for them (e.g. CIME). 
 
 ## Compiling the model
 
