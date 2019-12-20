@@ -113,13 +113,13 @@ After that, "make -j 10" should build everything needed to build the model.
 
 A canned case can be downloaded from EMC ftp server at:
 
-https://ftp.emc.ncep.noaa.gov/EIB/UFS/RT/fv3_gfdlmprad.tar
+https://ftp.emc.ncep.noaa.gov/EIB/UFS/ 
 
-Please download the tar file to your run directory and untar it under your working directory. Here is [[the list of files in the tarball|the-list-of-files-in-the-tarball]].   
+Please download the tar file to your run directory and untar it under your working directory. 
 
 This will run global C96 grid configuration. 
 
-## Compiling the models
+## Compiling the model
 
 Please follow the steps below to compile the model code:  
 1) Set up all the environment variables for the libraries built from previous step. You can create a file: ufs-weather-model/YourPlatform.Compiler/fv3
