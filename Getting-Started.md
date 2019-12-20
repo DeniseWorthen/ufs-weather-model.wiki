@@ -111,13 +111,13 @@ After that, "make -j 10" should build everything needed to build the model.
 
 ## Downloading input data
 
-A canned case can be downloaded from EMC ftp server at:
+A canned case can be downloaded from the EMC ftp server at:
 
-https://ftp.emc.ncep.noaa.gov/EIB/UFS/ 
+https://ftp.emc.ncep.noaa.gov/EIB/UFS/simple-test-case/simple-test-case.tar.gz
 
 Please download the tar file to your run directory and untar it under your working directory. 
 
-This will run global C96 grid configuration. 
+This will run a global C96 grid configuration. 
 
 This step is necessary when running a simple test in this UFS Weather Model repository, but is not necessary when running an application that includes a workflow that does that for you (e.g. CIME). 
 
