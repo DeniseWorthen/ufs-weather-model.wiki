@@ -8,7 +8,7 @@ If you have problems, please check the issues pages.
 
 ## Downloading the model source code and tools
 
-### Check that `git` is configured
+### Check that git is configured
 
 Most of the source code is hosted on GitHub. Check that `git` is setup on your machine and that you can "talk" to GitHub. See [[Set Up Git|https://help.github.com/articles/set-up-git/]] and [[Creating a GitHub Account for Development Work|https://github.com/ufs-community/ufs/wiki/Creating-a-GitHub-Account-for-Development-Work]] for details.
 
