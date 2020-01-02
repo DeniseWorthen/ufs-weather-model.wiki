@@ -29,7 +29,7 @@ You can now clone the ufs-weather-model repository:
 % git checkout develop (or tags)  
 % git submodule update --init --recursive  
 ```
-The above command does not require a GitHub account. But it is strongly recommended to  have a GitHub account so you can version control your own modifications and contribute to the ufs-weather-model.  
+The above command does not require a GitHub account. But it is strongly recommended that you have a GitHub account so you can version control your own modifications and contribute to the ufs-weather-model.  
 
 The above commands will clone (download) the ufs-weather-model repository and all its sub-modules into a directory called ufs-weather-model/.  
 
@@ -37,7 +37,7 @@ From here on, all commands will take place within the ufs-weather-model/ directo
 
 ### Download and build libraries required by the model
 
-If you are on one of the supported platforms for the weather model, the prerequisite libraries that you need sould be available. Supported platforms include Hera, Cheyenne and WCOSS. Getting these libraries pre-installed on jet and gaea is a work in progress.
+If you are on one of the supported platforms for the weather model, the prerequisite libraries that you need should be available. Supported platforms include Hera, Cheyenne and WCOSS. Getting these libraries pre-installed on jet and gaea is a work in progress.
 
 If your platform is not supported, you will need to download a set of software packages and build them as libraries before compiling the model. 
 
@@ -99,7 +99,7 @@ After that, create a build directory under NCEPLIBS and cd into it.
 % cd build
 ```
 
-You will need a compiler (intel only for the moment) and a version of
+You will need a compiler (Intel only for the moment) and a version of
 MPI in your path as well as a recent version of CMake. To configure the
 build, run the following from the build directory--
 
@@ -107,7 +107,7 @@ build, run the following from the build directory--
 % cmake -DCMAKE_INSTALL_PREFIX=$PWD/install ..
 ```
 
-After that, "make -j 10" should build everything needed to build the model.
+After that, "make -j 10" should build all the libraries necessary to build the model.
 
 ## Downloading input data
 
@@ -119,21 +119,61 @@ Please download the tar file to your run directory and untar it under your worki
 
 This will run a global C96 grid configuration. 
 
-This step is necessary when running a simple test in this UFS Weather Model repository, but is not necessary when running an application that includes a workflow that does that for you (e.g. CIME). 
+This step is necessary when running a simple test in this ufs-weather-model repository. It is not necessary when running an application that includes a workflow that does that for you (e.g. CIME). 
 
 ## Compiling the model
 
-Please follow the steps below to compile the model code:  
-1) Set up all the environment variables for the libraries built from previous step. You can create a file: ufs-weather-model/YourPlatform.Compiler/fv3
-2) Compile the code:
-```
-cd NEMS
-gmake -j 8 -k COMPONENTS="FMS,FV3" TEST_BUILD_NAME="fv3" BUILD_ENV=YourPlatform.Compiler FV3_MAKEOPT="32BIT=Y" NEMS_BUILDOPT=build
-```
+The UFS weather model uses the cmake build system.
+
+Since UFS weather model requires several external libraries to be available and appropriate environment variables pointing to those libraries to be set, a build script named build.sh is provided In the top-level directory of the repository to ensure all necessary variables are actually set.
+
+The required libraries and environment variables can be set as follows for the bash shell:
+
+NCEP libraries:
+nemsio		export NEMSIO_INC=<path_to_nemsio_include_dir>
+	export NEMSIO_LIB=<path_to_nemsio_lib_dir>/libnemsio.a
+bacio		export BACIO_LIB4=<path_to_bacio_lib_dir>/libbacio.a
+splib		export SP_LIBd=<path_to_sp_lib_dir>/libsp_d.a
+w3emc		export W3EMC_LIBd=<path_to_w3emc_lib_dir>/libw3emc_d.a
+w3nco		export W3NCO_LIBd=<path_to_w3nco_lib_dir>/libw3nco_d.a
+
+Third party libraries:
+NetCDF		export NETCDF=<path_to_netcdf_install_dir>
+ESMF		export ESMFMKFILE=<path_to_esmfmk_file>/esmf.mk
+
+You can either manually set those environment variables in your shell, or if you are on one of the supported platforms (Tier 1) the easiest way of setting those variables is by using environment module and load all required modules. Modulefiles for all supported platforms are located in modulefiles/<platform>/fv3. To load those modules, for example on hera, run:
+
+  $ cd modulefiles/hera.intel
+  $ module use $(pwd)
+  $ module load fv3
+  $ cd ../..
+
+Currently the build system supports two compiler families: GNU and Intel. The COMPILE environment variable must be set to either ‘gnu’ or ‘intel’ before running build script. For example, to use Intel compilers when using the bash shell, run:
+
+  $ export COMPILER=intel
+  
+You can further customize compiler MPI wrappers by setting these four environment variables:
+
+ CMAKE_Platform : if not set the default is linux.${COMPILER}
+ CMAKE_C_COMPILER : if not set the default is mpicc
+ CMAKE_CXX_COMPILER : if not set the default is mpicxx
+ CMAKE_Fortran_COMPILER : if not set the default is mpif90
+
+In order to have one or more CCPP physics suites available at runtime, you need to select those  suites at build time by  setting the CCPP_SUITES environment variable. Multiple suites can be set, as shown below in an example for the bash shell
+
+  $ export CCPP_SUITES=’FV3_GFS_2017_gfdlmp,FV3_GFS_v15’
+
+If CCPP_SUITES is not set, the default is ‘FV3_GFS_2017_gfdlmp’.
+
+After setting all the environment variables, you can build the model using
+
+  $ ./build.sh
+
+Once build.sh is finished, you should see the executable, named ufs_weather_model, in the top-level directory.
 
 ## Running a test case
 
-To run the global C96 test configuration:
+Run the global C96 test configuration on 8 processors using whatever command your computing platform requires.
 
 ```
 % mpiexec -np 8 <path>/simple-ufs/bin/ufs_model
