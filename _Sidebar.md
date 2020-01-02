@@ -9,7 +9,7 @@
 * [[Running a test case |Getting Started#running-a-test-case]]  
 * [[Checking your results|Getting Started#checking-and-examining-your-results]] 
 
-**[[Graduate Student Test: Changing the Physics Package]]**
+**[[Graduate Student Test: Increasing the Number of Cloud Condensation Nucleii (CNN)]]**
 
 **[[Weather Model Platform and Compiler Support]]**
 
