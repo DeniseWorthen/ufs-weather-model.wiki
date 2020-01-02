@@ -129,8 +129,7 @@ The required libraries and environment variables can be set as follows for the b
 
 |NCEP libraries | Settings |  
 | :--- | :--- |
-|nemsio | export NEMSIO_INC=<path_to_nemsio_include_dir>                 |
-|       | export NEMSIO_LIB=<path_to_nemsio_lib_dir>/libnemsio.a         | 
+|nemsio | export NEMSIO_INC=<path_to_nemsio_include_dir><br> export NEMSIO_LIB=<path_to_nemsio_lib_dir>/libnemsio.a>         | 
 |bacio		|  export BACIO_LIB4=<path_to_bacio_lib_dir>/libbacio.a    |
 |splib		|  export SP_LIBd=<path_to_sp_lib_dir>/libsp_d.a           |
 |w3emc		|  export W3EMC_LIBd=<path_to_w3emc_lib_dir>/libw3emc_d.a  |
