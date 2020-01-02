@@ -73,7 +73,7 @@ Compiler:
 |Intel |16.0.3.210,16.3.210,18.0.1.163, 18.0.3.222,18.0.5.274, 19.0.2 |   
 |impi | 2018.0.4, 2018.4.274,18.0.1, 2019.2.187|  
 
-In addition to these libraries, other software is required such as a compiler (Intel or GNU), MPI library (impi), cmake, Python, Perl and Ruby to compile the model and run regression tests.
+In addition to these libraries, other software is required such as a compiler (Intel or GNU), MPI library (impi), Cmake, Python, Perl and Ruby to compile the model and run regression tests.
 
 The script that will build all the necessary libraries is at: [git@github.com:NOAA-EMC/NCEPLIBS.git](https://user-images.githubusercontent.com/48258889/67684996-9b5e2a00-f96a-11e9-801c-b7d7211b722a.png)
 
@@ -184,6 +184,7 @@ Once build.sh is finished, you should see the executable, named ufs_weather_mode
 ## Running a test case
 
 Run the global C96 test configuration on 8 processors using whatever command your computing platform requires.
+This will look something like:
 
 ```
 % mpiexec -np 8 <path>/simple-ufs/bin/ufs_model
