@@ -127,16 +127,16 @@ Since the UFS weather model requires several external libraries to be available 
 
 The required libraries and environment variables can be set as follows for the bash shell:
 
-|NCEP libraries| Value setting |  
+|NCEP libraries | Settings |  
 | :--- | :--- |
-|nemsio | export NEMSIO_INC=<path_to_nemsio_include_dir><br>
-          export NEMSIO_LIB=<path_to_nemsio_lib_dir>/libnemsio.a         | 
+|nemsio | export NEMSIO_INC=<path_to_nemsio_include_dir>                 |
+|       | export NEMSIO_LIB=<path_to_nemsio_lib_dir>/libnemsio.a         | 
 |bacio		|  export BACIO_LIB4=<path_to_bacio_lib_dir>/libbacio.a    |
 |splib		|  export SP_LIBd=<path_to_sp_lib_dir>/libsp_d.a           |
 |w3emc		|  export W3EMC_LIBd=<path_to_w3emc_lib_dir>/libw3emc_d.a  |
 |w3nco		|  export W3NCO_LIBd=<path_to_w3nco_lib_dir>/libw3nco_d.a  |
 
-|Third party libraries| Value setting |  
+|Third party libraries| Settings |  
 | :--- | :--- |
 |NetCDF         |  export NETCDF=<path_to_netcdf_install_dir>              |
 |ESMF		|  export ESMFMKFILE=<path_to_esmfmk_file>/esmf.mk         |
