@@ -37,7 +37,7 @@ From here on, all commands will take place within the ufs-weather-model/ directo
 
 ### Download and build libraries required by the model
 
-If you are on one of the supported platforms for the weather model, the prerequisite libraries that you need should be available. Supported platforms include Hera, Cheyenne and WCOSS. Getting these libraries pre-installed on jet and gaea is a work in progress.
+If you are on one of the supported (Tier 1) platforms for the weather model, the prerequisite libraries that you need should be available. Supported platforms include Hera, Cheyenne and WCOSS. Getting these libraries pre-installed on jet and gaea is a work in progress.
 
 If your platform is not supported, you will need to download a set of software packages and build them as libraries before compiling the model. 
 
@@ -127,37 +127,45 @@ Since the UFS weather model requires several external libraries to be available 
 
 The required libraries and environment variables can be set as follows for the bash shell:
 
-NCEP libraries:
-nemsio		`export NEMSIO_INC=<path_to_nemsio_include_dir>'
-	        `export NEMSIO_LIB=<path_to_nemsio_lib_dir>/libnemsio.a'
-bacio		`export BACIO_LIB4=<path_to_bacio_lib_dir>/libbacio.a'
-splib		`export SP_LIBd=<path_to_sp_lib_dir>/libsp_d.a'
-w3emc		`export W3EMC_LIBd=<path_to_w3emc_lib_dir>/libw3emc_d.a'
-w3nco		`export W3NCO_LIBd=<path_to_w3nco_lib_dir>/libw3nco_d.a'
+|NCEP libraries| Value setting |  
+| :--- | :--- |
+|nemsio | `export NEMSIO_INC=<path_to_nemsio_include_dir>'
+	  `export NEMSIO_LIB=<path_to_nemsio_lib_dir>/libnemsio.a'         | 
+|bacio		| `export BACIO_LIB4=<path_to_bacio_lib_dir>/libbacio.a'   |
+|splib		| `export SP_LIBd=<path_to_sp_lib_dir>/libsp_d.a'          |
+|w3emc		| `export W3EMC_LIBd=<path_to_w3emc_lib_dir>/libw3emc_d.a' |
+|w3nco		| `export W3NCO_LIBd=<path_to_w3nco_lib_dir>/libw3nco_d.a' |
 
-Third party libraries:
-NetCDF		export NETCDF=<path_to_netcdf_install_dir>
-ESMF		export ESMFMKFILE=<path_to_esmfmk_file>/esmf.mk
+|Third party libraries| Value setting |  
+| :--- | :--- |
+|NetCDF         | `export NETCDF=<path_to_netcdf_install_dir>'             |
+|ESMF		| `export ESMFMKFILE=<path_to_esmfmk_file>/esmf.mk'        |
 
 You can either manually set those environment variables in your shell, or if you are on one of the supported platforms (Tier 1) the easiest way of setting those variables is by using environment module and load all required modules. Modulefiles for all supported platforms are located in modulefiles/<platform>/fv3. To load those modules, for example on hera, run:
 
+---
   $ cd modulefiles/hera.intel
   $ module use $(pwd)
   $ module load fv3
   $ cd ../..
+---
 
-Currently the build system supports two compiler families: GNU and Intel. The COMPILE environment variable must be set to either ‘gnu’ or ‘intel’ before running build script. For example, to use Intel compilers when using the bash shell, run:
+Currently the build system supports two compiler families: GNU and Intel. The COMPILE environment variable must be set to either ‘gnu’ or ‘intel’ before running the build script. For example, to use Intel compilers when using the bash shell, run:
 
+---
   $ export COMPILER=intel
-  
+---
+
 You can further customize compiler MPI wrappers by setting these four environment variables:
 
+---
  CMAKE_Platform : if not set the default is linux.${COMPILER}
  CMAKE_C_COMPILER : if not set the default is mpicc
  CMAKE_CXX_COMPILER : if not set the default is mpicxx
  CMAKE_Fortran_COMPILER : if not set the default is mpif90
+---
 
-In order to have one or more CCPP physics suites available at runtime, you need to select those  suites at build time by  setting the CCPP_SUITES environment variable. Multiple suites can be set, as shown below in an example for the bash shell
+In order to have one or more CCPP physics suites available at runtime, you need to select those suites at build time by  setting the CCPP_SUITES environment variable. Multiple suites can be set, as shown below in an example for the bash shell
 
   $ export CCPP_SUITES=’FV3_GFS_2017_gfdlmp,FV3_GFS_v15’
 
