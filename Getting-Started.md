@@ -113,7 +113,7 @@ After that, "make -j 10" should build all the libraries necessary to build the m
 
 A canned case can be downloaded from the EMC ftp server at:
 
-https://ftp.emc.ncep.noaa.gov/EIB/UFS/simple-test-case/simple-test-case.tar.gz
+https://ftp.emc.ncep.noaa.gov/EIB/UFS/simple-test-case.tar.gz
 
 Please download the tar file to your run directory and untar it under your working directory. 
 
