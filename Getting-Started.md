@@ -143,37 +143,41 @@ The required libraries and environment variables can be set as follows for the b
 
 You can either manually set those environment variables in your shell, or if you are on one of the supported platforms (Tier 1) the easiest way of setting those variables is by using environment module and load all required modules. Modulefiles for all supported platforms are located in modulefiles/<platform>/fv3. To load those modules, for example on hera, run:
 
----
+```
   $ cd modulefiles/hera.intel
   $ module use $(pwd)
   $ module load fv3
   $ cd ../..
----
+```
 
 Currently the build system supports two compiler families: GNU and Intel. The COMPILE environment variable must be set to either ‘gnu’ or ‘intel’ before running the build script. For example, to use Intel compilers when using the bash shell, run:
 
----
+```
   $ export COMPILER=intel
----
+```
 
 You can further customize compiler MPI wrappers by setting these four environment variables:
 
----
+```
  CMAKE_Platform : if not set the default is linux.${COMPILER}
  CMAKE_C_COMPILER : if not set the default is mpicc
  CMAKE_CXX_COMPILER : if not set the default is mpicxx
  CMAKE_Fortran_COMPILER : if not set the default is mpif90
----
+```
 
 In order to have one or more CCPP physics suites available at runtime, you need to select those suites at build time by  setting the CCPP_SUITES environment variable. Multiple suites can be set, as shown below in an example for the bash shell
 
+```
   $ export CCPP_SUITES=’FV3_GFS_2017_gfdlmp,FV3_GFS_v15’
+```
 
 If CCPP_SUITES is not set, the default is ‘FV3_GFS_2017_gfdlmp’.
 
 After setting all the environment variables, you can build the model using
 
+```
   $ ./build.sh
+```
 
 Once build.sh is finished, you should see the executable, named ufs_weather_model, in the top-level directory.
 
