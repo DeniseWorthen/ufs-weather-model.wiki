@@ -4,9 +4,9 @@ This test is not completely set up yet. It will assess how easy it is to access,
 
 The model code description is still needed. The default physics for the version of the model in this test is the GFSv15 package. 
 
-In order to perform the test, the model is run with the default physics for 24 hours, and then the output is compared to the output from the same configuration with the changed number of condensation nucleii. You will look at the results before and after the change.
+In order to perform the test, the model is run with the default physics for 24 hours, and then the output is compared to the output from the same configuration with the changed number of cloud condensation nucleii (CCN). You will look at the results before and after the change.
 
-We will say something here about what cloud condensation nucleii are, and how increasing them affects the difference that the evaluator sees.
+Cloud condensation nuclei (CCN) are small particles suspended in the atmosphere on which water vapor condenses. The number of nuclei per cubic centimeter is used in the microphysics parameterization. With more CCN in the air, cloud water is distributed over a larger number of smaller drops. This hinders the development of precipitation processes, so droplets stay suspended and cloud coverage is higher. Even after just twenty four hours, an increase can be seen in the cloud cover field. As the forecast progresses, nonlinear processes take place and can change this simple interpretation.
 
 ### Running the Test
 
