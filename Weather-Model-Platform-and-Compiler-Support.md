@@ -19,8 +19,8 @@ Tier 2 platforms and compilers have been identified but the Tier 2 policy has no
 
 | Platform  | Responsibility for tests | Test coverage | Status |
 | ----------| ------------------------ | ------------- | ------ |
+| NCAR CISL Cheyenne with GNU 8.3.0 | DTC| GMTB-DEV tests (rt_gmtb.conf) | Implemented |
 | Orion (Mississippi) with default Intel XYZ software stack | EMC | GMTB-DEV tests (rt_gmtb.conf) | In progress |
-| NCAR CISL Cheyenne with GNU 8.3.0 | DTC (proposed) | GMTB-DEV tests (rt_gmtb.conf) | In progress |
 | NCAR CISL Cheyenne with Intel19/SGI MPI software stack | DTC (proposed) | GMTB-DEV tests (rt_gmtb.conf) | In progress |
 | NOAA RDHPCS Hera with GNU 9.1.0 software stack | TBD | GMTB-DEV tests (rt_gmtb.conf) | In progress |
 | Linux platforms with GNU 9.1.0 compiler and MPICH 3.3.1 MPI library (cloud platforms?) | TBD | TBD | In progress |
