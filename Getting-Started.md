@@ -2,7 +2,7 @@ This page will help you to get to the point of running a basic test case using t
 
 If you would like to engage in development or run a full set of regression tests, you will need to refer to the UFS Weather Model User's Guide, which is not yet available.
 
-This weather model repository does not include a workflow, pre-processing (preparation of inputs), or post-processing. To run an application that includes those elements, , for example the Medium Range Weather Application. This application is expected to be available in early 2020. 
+This weather model repository does not include a workflow, pre-processing (preparation of inputs), or post-processing. The application level repositories in this ufs-community organization include workflows, for example the Medium Range Weather Application. This application is expected to be available in early 2020. 
 
 If you have problems, please check the issues pages. 
 
