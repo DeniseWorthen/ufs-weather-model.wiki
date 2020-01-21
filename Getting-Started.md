@@ -75,7 +75,7 @@ Compiler:
 
 In addition to these libraries, other software is required such as a compiler (Intel or GNU), MPI library (impi), Cmake, Python, Perl and Ruby to compile the model and run regression tests.
 
-The script that will build all the necessary libraries is at: [git@github.com:NOAA-EMC/NCEPLIBS.git](https://user-images.githubusercontent.com/48258889/67684996-9b5e2a00-f96a-11e9-801c-b7d7211b722a.png)
+The script that will build all the necessary libraries is at: [git@github.com:NOAA-EMC/NCEPLIBS.git](git@github.com:NOAA-EMC/NCEPLIBS.git)
 
 Here is how to use it:
 
