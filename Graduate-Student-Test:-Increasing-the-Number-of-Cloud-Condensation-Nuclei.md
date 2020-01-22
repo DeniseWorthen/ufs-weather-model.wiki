@@ -1,8 +1,8 @@
 ### Test Description
 
-This test is not completely set up yet. It will assess how easy it is to access, run, and modify source code to change a physics parameter in the UFS weather model. It is an example of a code evaluation following the "[graduate student test](https://ufscommunity.org/#/science/gst)" protocol developed for the [Unified Forecast System (UFS)](https://ufscommunity.org/index.html). 
+This test is not completely set up yet. It will assess how easy it is to access, run, and modify source code to change a physics parameter in the UFS weather model. It is an example of a code evaluation following the "[graduate student test](https://ufscommunity.org/#/science/gst)" protocol developed for the [Unified Forecast System (UFS)](https://ufscommunity.org/index.html).
 
-The model code description is still needed. The default physics for the version of the model in this test is the GFSv15 package. 
+The model code description is still needed. The default physics for the version of the model in this test is the GFSv15 package.
 
 In order to perform the test, the model is run with the default physics for 24 hours, and then the output is compared to the output from the same configuration with the changed number of cloud condensation nucleii (CCN). You will look at the results before and after the change.
 
@@ -10,11 +10,11 @@ Cloud condensation nuclei (CCN) are small particles suspended in the atmosphere 
 
 ### Running the Test
 
-Follow the instructions in "Getting Started" to run the C96 case for 24 hours. 
+Follow the instructions in "Getting Started" to run the C96 case for 24 hours.
 
 ### Changing the Physics Suite
 
-Instructions for increasing the number of cloud condensation nucleii will go here. 
+Instructions for increasing the number of cloud condensation nucleii will go here.
 
 ### Rerun the Test
 
@@ -25,7 +25,7 @@ Rerun the test by following these instructions.
 A simple way to look at the difference is to use the combination of [netCDF Operators (NCO)](http://nco.sourceforge.net) and [Ncview](http://meteora.ucsd.edu/~pierce/ncview_home_page.html). To use those tools, the following modules need to be loaded.
 
 ```
-# On Cheyenne: 
+# On Cheyenne:
 module load nco/4.7.9
 module load ncview/2.1.7
 # On Stampede2:

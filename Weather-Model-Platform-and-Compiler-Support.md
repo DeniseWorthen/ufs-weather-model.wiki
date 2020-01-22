@@ -30,8 +30,8 @@ Tier 2 platforms and compilers have been identified but the Tier 2 policy has no
 
 # Tier-3 platforms
 
-| Platform  | 
-| ----------| 
+| Platform  |
+| ----------|
 | PGI       |
 
 **Note about the PGI compiler:** even though a compiler template is provided, the code managers may decide to remove workarounds specifically for the PGI compiler from the codebase; in this case the code compiler may decide to provide notes (e.g. in the form of a README) on the modifications that were removed from the code.

@@ -2,12 +2,12 @@
 
 **[[Creating a GitHub Account for Development Work|https://github.com/ufs-community/ufs/wiki/Creating-a-GitHub-Account-for-Development-Work]]**
 
-**[[Getting Started]]**  
-* [[Downloading the model source code and tools|Getting Started#Downloading-the-model-source-code-and-tools]]  
-* [[Downloading input data|Getting Started#downloading-input-data]]  
-* [[Compiling the models|Getting Started#compiling-the-models]]  
-* [[Running a test case |Getting Started#running-a-test-case]]  
-* [[Checking your results|Getting Started#checking-and-examining-your-results]] 
+**[[Getting Started]]**
+* [[Downloading the model source code and tools|Getting Started#Downloading-the-model-source-code-and-tools]]
+* [[Downloading input data|Getting Started#downloading-input-data]]
+* [[Compiling the models|Getting Started#compiling-the-models]]
+* [[Running a test case |Getting Started#running-a-test-case]]
+* [[Checking your results|Getting Started#checking-and-examining-your-results]]
 
 **[[Graduate Student Test: Increasing the Number of Cloud Condensation Nuclei]]**
 
