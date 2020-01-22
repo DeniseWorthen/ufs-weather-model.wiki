@@ -10,7 +10,7 @@ If you have problems, please check the issues pages.
 
 ### Pre-configured Platforms
 
-Pre-requisite libraries, build settings, and tier 1 support is available on the following pre-configured platforms.
+Prerequisite libraries, build settings, and tier 1 support is available on the following pre-configured platforms.
 
 | Machine   | Documentation                                                |
 | --------- | ------------------------------------------------------------ |
@@ -64,9 +64,9 @@ If you are on one of the pre-configured platforms for the weather model, the pre
 % cd ../..
 ```
 
-If your platform is not pre-configured, you will need to download a set of software packages and build them as libraries before compiling the model. Instructions for downloading and building prequrequiste libraries are available on the [Building-Libraries](Building-Libraries.md) page.
+If your platform is not pre-configured, you will need to download a set of software packages and build them as libraries before compiling the model. Instructions for downloading and building prerequisite libraries are available on the [[Building Libraries|Building Libraries]] page.
 
-If you need to override the pre-configured prerequisite libraries then follow the instructions for 'Setting Environment Variables' on the [Building-Libraries](Building-Libraries.md#Setting-Environment-Variables) page.
+If you need to override the pre-configured prerequisite libraries then follow the instructions for 'Setting Environment Variables' on the [[Building Libraries|Building-Libraries#Setting-Environment-Variables]] page.
 
 #### Compiler
 
