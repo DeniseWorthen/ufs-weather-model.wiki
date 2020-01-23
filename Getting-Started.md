@@ -10,14 +10,14 @@ If you have problems, please check the issues pages.
 
 ### Pre-configured Platforms
 
-Prerequisite libraries, build settings, and tier 1 support is available on the following pre-configured platforms.
+Pre-configured platforms are ones in which prerequisite libraries for the model are already built and available, along with build settings for the model.
 
 | Machine   | Documentation                                                |
 | --------- | ------------------------------------------------------------ |
 | Cheyenne  | https://www2.cisl.ucar.edu/resources/computational-systems/cheyenne |
 | Stampede2 | https://www.tacc.utexas.edu/systems/stampede2                |
 | Hera      | https://heradocs.rdhpcs.noaa.gov/wiki/index.php              |
-| WCOSS     |                                                              |
+| WCOSS     | Operational platform with limited access.                                                            |
 
 Pre-configuration for jet and gaea is a work in progress.
 
