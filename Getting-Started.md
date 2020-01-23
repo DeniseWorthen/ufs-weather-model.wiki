@@ -12,7 +12,7 @@ If you have problems, please check the issues pages.
 
 Pre-configured platforms are ones in which prerequisite libraries for the model are already built and available, along with build settings for the model.
 
-| Machine   | Documentation                                                |
+| Computer  | Computer Platform Documentation                              |
 | --------- | ------------------------------------------------------------ |
 | Cheyenne  | https://www2.cisl.ucar.edu/resources/computational-systems/cheyenne |
 | Stampede2 | https://www.tacc.utexas.edu/systems/stampede2                |
