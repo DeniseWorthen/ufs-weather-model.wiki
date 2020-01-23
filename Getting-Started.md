@@ -8,19 +8,6 @@ If you have problems, please check the issues pages.
 
 ## Downloading the model source code and tools
 
-### Pre-configured Platforms
-
-Pre-configured platforms are ones in which prerequisite libraries for the model are already built and available.
-
-| Computer  | Computer Platform Documentation                              |
-| --------- | ------------------------------------------------------------ |
-| Cheyenne  | https://www2.cisl.ucar.edu/resources/computational-systems/cheyenne |
-| Stampede2 | https://www.tacc.utexas.edu/systems/stampede2                |
-| Hera      | https://heradocs.rdhpcs.noaa.gov/wiki/index.php              |
-| WCOSS     | Operational platform with limited access.                                                            |
-
-Pre-configuration for jet and gaea is a work in progress.
-
 ### Check that git is configured
 
 Most of the source code is hosted on GitHub. Check that `git` is setup on your machine and that you can "talk" to GitHub. See [Set Up Git](https://help.github.com/articles/set-up-git/) and [Creating a GitHub Account for Development Work](https://github.com/ufs-community/ufs/wiki/Creating-a-GitHub-Account-for-Development-Work) for details.
@@ -48,9 +35,24 @@ From here on, all commands will take place within the ufs-weather-model/ directo
 
 ## Compiling the model
 
-#### Pre-requisite Libraries
+### Prerequisite libraries 
 
-If you are on one of the pre-configured platforms for the weather model, the prerequisite libraries that you need are available. Use the appropriate modulefile to automatically configure your build environment. The modulefiles for all supported platforms are located in "modulefiles/<platform>/fv3". To load those modules, for example on hera, run:
+The UFS Weather Model requires a number of other libraries to be available for it to compile. Pre-configured platforms are those where the prerequisite libraries are already built and available. If you are not working on a pre-configured platform, you will need to build the necessary libraries. More information on both cases is below.
+
+#### On pre-configured platforms
+
+ The pre-configured platforms are:
+
+| Computer  | Computer Platform Documentation                              |
+| --------- | ------------------------------------------------------------ |
+| Cheyenne  | https://www2.cisl.ucar.edu/resources/computational-systems/cheyenne |
+| Stampede2 | https://www.tacc.utexas.edu/systems/stampede2                |
+| Hera      | https://heradocs.rdhpcs.noaa.gov/wiki/index.php              |
+| WCOSS     | Operational platform with limited access.                                                            |
+
+Pre-configuration for jet and gaea is a work in progress.
+
+On pre-configured platforms, you can use the a modulefile to automatically configure your build environment. The modulefiles for all supported platforms are located in "modulefiles/<platform>/fv3". To load those modules, for example on hera, run:
 
 ```
 % cd modulefiles/hera.intel
@@ -58,6 +60,8 @@ If you are on one of the pre-configured platforms for the weather model, the pre
 % module load fv3
 % cd ../..
 ```
+
+
 
 If your platform is not pre-configured, you will need to download a set of software packages and build them as libraries before compiling the model. Instructions for downloading and building prerequisite libraries are available on the [[Building Libraries|Building Libraries]] page.
 
