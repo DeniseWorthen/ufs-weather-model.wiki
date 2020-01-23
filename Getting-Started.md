@@ -50,7 +50,7 @@ From here on, all commands will take place within the ufs-weather-model/ directo
 
 #### Pre-requisite Libraries
 
-If you are on one of the pre-configured platforms for the weather model, the prerequisite libraries that you need are available. Use the appropriate modulefile to automatically configure your build environment. The modulefiles for all supported platforms are located in modulefiles/<platform>/fv3. To load those modules, for example on hera, run:
+If you are on one of the pre-configured platforms for the weather model, the prerequisite libraries that you need are available. Use the appropriate modulefile to automatically configure your build environment. The modulefiles for all supported platforms are located in "modulefiles/<platform>/fv3". To load those modules, for example on hera, run:
 
 ```
 % cd modulefiles/hera.intel
