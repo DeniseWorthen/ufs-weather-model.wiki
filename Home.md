@@ -8,7 +8,7 @@ This repository is not yet ready for general community use.
 The documentation that is on this wiki has not been widely reviewed and may include gaps and errors. 
 
 The UFS Weather Model User's Guide has basic information about the model, along with instructions for operating it.
-The latest draft is here:
+The latest draft is here:<br>
 https://ufs-mr-weather-app.readthedocs.io/projects/ufs-weather-model/en/latest/index.html
 
 A user support forum is in the process of being established.
