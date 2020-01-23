@@ -29,7 +29,6 @@ Most of the source code is hosted on GitHub. Check that `git` is setup on your m
 
 All files need to be visible to the compute nodes on your machine. Please go to the appropriate working directory for your system and project.
 
-```
 Note that working directories are often non-backed up file systems. If you are making changes to the source code it's important to use `git` to **push to GitHub regularly**.
 
 ### Cloning the ufs-weather-model repositories
