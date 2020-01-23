@@ -29,10 +29,6 @@ Most of the source code is hosted on GitHub. Check that `git` is setup on your m
 
 All files need to be visible to the compute nodes on your machine. Please go to the appropriate working directory for your system and project.
 
-For example on ?, run:
-
-```
-cd /gpfs/dell1/ptmp/
 ```
 Note that working directories are often non-backed up file systems. If you are making changes to the source code it's important to use `git` to **push to GitHub regularly**.
 
@@ -45,7 +41,7 @@ You can now clone the ufs-weather-model repository:
 % git checkout ufs_public_release
 % git submodule update --init --recursive
 ```
-The above command does not require a GitHub account. But it is strongly recommended that you have a GitHub account so you can version control your own modifications and contribute to the ufs-weather-model.
+The above command does not require a GitHub account. But it is strongly recommended that you have a GitHub account so you can version control your own modifications. A GitHub account is necessary if you wish contribute to the ufs-weather-model.
 
 The above commands will clone (download) the ufs-weather-model repository and all its sub-modules into a directory called ufs-weather-model/.
 
