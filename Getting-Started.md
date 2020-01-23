@@ -10,7 +10,7 @@ If you have problems, please check the issues pages.
 
 ### Pre-configured Platforms
 
-Pre-configured platforms are ones in which prerequisite libraries for the model are already built and available, along with build settings for the model.
+Pre-configured platforms are ones in which prerequisite libraries for the model are already built and available.
 
 | Computer  | Computer Platform Documentation                              |
 | --------- | ------------------------------------------------------------ |
