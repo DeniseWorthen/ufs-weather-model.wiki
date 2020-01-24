@@ -1,3 +1,4 @@
+The ticket numbers below refer to tickets that are in the Vlab tracker, in the repository where the UFS Weather Model code was previously hosted. The Vlab tracker is not openly viewable. Over time, issues will transition to the Issue tracker in this GitHub repository. 
 
 | Name	| Ticket Number	| Estimated Commit Date	| Status | Comment |
 | :---  | :---          | :---                  | :---   | :---    |
