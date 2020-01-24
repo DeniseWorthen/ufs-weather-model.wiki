@@ -6,7 +6,7 @@ This weather model repository does not include a workflow, pre-processing (prepa
 
 If you have problems, please check the issues pages.
 
-## Downloading the model source code and tools
+## Downloading the model source code
 
 ### Check that git is configured
 
