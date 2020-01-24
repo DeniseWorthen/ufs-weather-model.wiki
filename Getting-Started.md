@@ -52,7 +52,7 @@ The platforms where the prerequisite libraries are already available are shown i
 
 #### On platforms that are not pre-configured
 
-If your platform is not one of the ones listed in the previous section, you will need to download a set of software packages and build them as libraries before compiling the model. Instructions for downloading and building prerequisite libraries are available on the [[Building Libraries|Building Libraries]] page.
+If your platform is not one of the ones listed in the table, you will need to download a set of software packages and build them as libraries before compiling the model. Instructions for downloading and building prerequisite libraries are available on the [[Building Libraries|Building Libraries]] page.
 
 If you need to override the pre-configured prerequisite libraries then follow the instructions for 'Setting Environment Variables' on the [[Building Libraries|Building-Libraries#Setting-Environment-Variables]] page.
 
