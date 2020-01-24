@@ -1,4 +1,3 @@
 # Announcements
 
-Date
-Announcement
+There are no announcements at this time.
