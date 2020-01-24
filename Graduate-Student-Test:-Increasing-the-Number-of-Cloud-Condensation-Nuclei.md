@@ -10,7 +10,7 @@ Cloud condensation nuclei (CCN) are small particles suspended in the atmosphere 
 
 ### Running the Test
 
-Follow the instructions in "Getting Started" to run the C96 case for 24 hours.
+Follow the instructions in [Getting Started](https://github.com/ufs-community/ufs-weather-model/wiki/Getting-Started) to run the C96 case for 24 hours.
 
 ### Changing the Physics Suite
 
