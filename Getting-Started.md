@@ -50,57 +50,15 @@ The platforms where the prerequisite libraries are already available are shown i
 | Hera      | https://heradocs.rdhpcs.noaa.gov/wiki/index.php              |
 | WCOSS     | Operational platform with limited access.                                                            |
 
-On pre-configured platforms, you can use the a modulefile to automatically configure your build environment. The modulefiles for all supported platforms are located in `modulefiles/<platform>/fv3`. To load those modules, for example on hera, run:
-
-```
-% cd modulefiles/hera.intel
-% module use $PWD
-% module load fv3
-% cd ../..
-```
-
 #### On platforms that are not pre-configured
 
 If your platform is not one of the ones listed in the previous section, you will need to download a set of software packages and build them as libraries before compiling the model. Instructions for downloading and building prerequisite libraries are available on the [[Building Libraries|Building Libraries]] page.
 
 If you need to override the pre-configured prerequisite libraries then follow the instructions for 'Setting Environment Variables' on the [[Building Libraries|Building-Libraries#Setting-Environment-Variables]] page.
 
-#### Compiler
+### Compiling 
 
-Currently the build system supports two compiler families: GNU and Intel. If you've loaded the pre-configuration modulefile as instructed above then the compiler settings are complete.  If not then the COMPILE environment variable must be set to either ‘gnu’ or ‘intel’ before running the build script. For example, to use Intel compilers when using the bash shell, run:
-
-```
-% export COMPILER=intel
-```
-
-You can further customize compiler MPI wrappers by setting these four environment variables:
-
-```
- CMAKE_Platform : if not set the default is linux.${COMPILER}
- CMAKE_C_COMPILER : if not set the default is mpicc
- CMAKE_CXX_COMPILER : if not set the default is mpicxx
- CMAKE_Fortran_COMPILER : if not set the default is mpif90
-```
-
-#### CCPP Physics Suite
-
-In order to have one or more CCPP physics suites available at runtime, you need to select those suites at build time by  setting the CCPP_SUITES environment variable. Multiple suites can be set, as shown below in an example for the bash shell
-
-```
-% export CCPP_SUITES='FV3_GFS_v15p2'
-```
-
-If CCPP_SUITES is not set, the default is ‘FV3_GFS_2017_gfdlmp’.
-
-#### Using the Build Script
-
-After setting all the environment variables, you can build the model using
-
-```
-% ./build.sh
-```
-
-Once build.sh is finished, you should see the executable, named ufs_weather_model, in the top-level directory.
+See the [UFS Weather Model User's Guide section called "Compiling the Code without an Application"](https://ufs-mr-weather-app.readthedocs.io/projects/ufs-weather-model/en/latest/CompilingCodeWithoutApp.html) for instructions on how to compile the model. You will need to first set paths to the prerequisite libraries so that the model compile can find them. Note that if you are on pre-configured platform, you can use modulefiles, but if you are not, you will need to set the paths manually. The User's Guide section has instructions for both.
 
 ## Downloading input data
 
