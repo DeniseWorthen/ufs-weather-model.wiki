@@ -27,7 +27,7 @@ You can now clone the ufs-weather-model repository:
 % git checkout ufs_public_release
 % git submodule update --init --recursive
 ```
-The above command does not require a GitHub account. But it is strongly recommended that you have a GitHub account so you can version control your own modifications. A GitHub account is required if you wish to contribute code back to the ufs-weather-model.
+The above command does not require a GitHub account, but it is strongly recommended that you have one so you can version control your own modifications. A GitHub account is required if you wish to contribute code back to the ufs-weather-model repository.
 
 The above commands will clone (download) the ufs-weather-model repository and all its sub-modules into a directory called ufs-weather-model/.
 
@@ -58,19 +58,19 @@ If you need to override the pre-configured prerequisite libraries then follow th
 
 ### Compiling 
 
-See the [UFS Weather Model User's Guide section called "Compiling the Code without an Application"](https://ufs-mr-weather-app.readthedocs.io/projects/ufs-weather-model/en/latest/CompilingCodeWithoutApp.html) for instructions on how to compile the model. You will need to first set paths to the prerequisite libraries so that the model compile can find them. Note that if you are on pre-configured platform, you can use modulefiles, but if you are not, you will need to set the paths manually. The User's Guide section has instructions for both.
+See the [UFS Weather Model User's Guide section called "Compiling the Code without an Application"](https://ufs-mr-weather-app.readthedocs.io/projects/ufs-weather-model/en/latest/CompilingCodeWithoutApp.html) for instructions on how to compile the model. You will need to first set paths to the prerequisite libraries so that the model compile can find them. Note that if you are on pre-configured platform, you can use modulefiles to do this, but if you are not, you will need to set the paths manually. The User's Guide section has instructions for both.
 
 ## Downloading input data
 
-A canned case can be downloaded from the EMC ftp server at:
+A prepared case can be downloaded from the EMC ftp server at:
 
 [https://ftp.emc.ncep.noaa.gov/EIB/UFS/simple-test-case.tar.gz](https://ftp.emc.ncep.noaa.gov/EIB/UFS/simple-test-case.tar.gz)
 
+This will run a global C96 grid configuration for 24 hours.
+
 Please download the tar file to your run directory and untar it under your working directory.
 
-This will run a global C96 grid configuration.
-
-This step is necessary when running a simple test in this ufs-weather-model repository. It is not necessary when running an application that includes a workflow that does that for you (e.g. CIME).
+This downloading data step is necessary when running a simple test in this ufs-weather-model repository. It is not necessary when running an application that includes a workflow that does that for you (e.g. CIME).
 
 ## Running a test case
 
