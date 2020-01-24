@@ -27,6 +27,8 @@ Instructions are needed here for re-running the test with changes. Instructions 
 
 ### Looking at Outputs
 
+Specify that people should be looking at the total cloud cover field.
+
 A simple way to look at the difference is to use the combination of [netCDF Operators (NCO)](http://nco.sourceforge.net) and [Ncview](http://meteora.ucsd.edu/~pierce/ncview_home_page.html). To use those tools, the following modules need to be loaded.
 
 ```
