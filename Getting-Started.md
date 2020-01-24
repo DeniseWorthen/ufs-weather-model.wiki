@@ -41,7 +41,7 @@ The UFS Weather Model requires a number of other libraries to be available for i
 
 #### On pre-configured platforms
 
- The pre-configured platforms are:
+The platforms where the prerequisite libraries are already available are shown in the table.
 
 | Computer  | Computer Platform Documentation                              |
 | --------- | ------------------------------------------------------------ |
