@@ -14,11 +14,16 @@ Follow the instructions in [Getting Started](https://github.com/ufs-community/uf
 
 ### Changing the Physics Suite
 
-Instructions for increasing the number of cloud condensation nucleii will go here.
+Instructions are needed here that point to the namelist file. 
+
+In the namelist, change:
+`ccn_l = 300.,ccn_o = 100`
+to
+`ccn_l = 3000.,ccn_o = 1000`
 
 ### Rerun the Test
 
-Rerun the test by following these instructions.
+Instructions are needed here for re-running the test with changes. Instructions should make sure the new test results are in a different directory. The two results should have distinct file names so they can be referred to in the instructions in the Looking at Outputs section.
 
 ### Looking at Outputs
 
