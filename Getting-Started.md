@@ -66,7 +66,7 @@ A prepared case can be downloaded from the EMC ftp server at:
 
 [https://ftp.emc.ncep.noaa.gov/EIB/UFS/simple-test-case.tar.gz](https://ftp.emc.ncep.noaa.gov/EIB/UFS/simple-test-case.tar.gz)
 
-This will run a global C96 grid configuration for 24 hours.
+This will run a global C96 grid configuration for a 24 hour forecast period.
 
 Please download the tar file to your run directory and untar it under your working directory.
 
