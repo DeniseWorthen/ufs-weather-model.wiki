@@ -39,7 +39,7 @@ From here on, all commands will take place within the ufs-weather-model/ directo
 
 The UFS Weather Model requires a number of other libraries to be available for it to compile. Pre-configured platforms are those where the prerequisite libraries are already built and available. If you are not working on a pre-configured platform, you will need to build the necessary libraries. More information on both cases is below.
 
-#### On pre-configured platforms
+#### Pre-configured platforms
 
 The platforms where the prerequisite libraries are already available are shown in the table.
 
@@ -50,7 +50,7 @@ The platforms where the prerequisite libraries are already available are shown i
 | Hera      | https://heradocs.rdhpcs.noaa.gov/wiki/index.php              |
 | WCOSS     | Operational platform with limited access.                                                            |
 
-#### On platforms that are not pre-configured
+#### Platforms that are not pre-configured
 
 If your platform is not one of the ones listed in the table, you will need to download a set of software packages and build them as libraries before compiling the model. Instructions for downloading and building prerequisite libraries are available on the [[Building Libraries|Building Libraries]] page.
 
