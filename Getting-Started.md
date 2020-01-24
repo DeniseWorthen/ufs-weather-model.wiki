@@ -1,8 +1,8 @@
 This page will help you to get to the point of running a basic test case using the ufs-weather-model.
 
-If you would like to engage in development or run a full set of regression tests, you will need to refer to the UFS Weather Model User's Guide, which is not yet available.
+If you would like to engage in development or run a full set of regression tests, you will need to refer to the [UFS Weather Model User's Guide](https://ufs-mr-weather-app.readthedocs.io/projects/ufs-weather-model/en/latest/index.html).
 
-This weather model repository does not include a workflow, pre-processing (preparation of inputs), or post-processing. The application level repositories in this ufs-community organization include workflows, for example the Medium Range Weather Application. This application is expected to be available in early 2020.
+This weather model repository does not include a workflow, pre-processing (preparation of inputs), or post-processing. The application level repositories in this ufs-community organization include workflows, for example the [UFS Medium-Range Weather Application](https://github.com/ufs-community/ufs-mrweather-app/wiki). This application is expected to be available in early 2020.
 
 If you have problems, please check the issues pages.
 
@@ -50,9 +50,7 @@ The platforms where the prerequisite libraries are already available are shown i
 | Hera      | https://heradocs.rdhpcs.noaa.gov/wiki/index.php              |
 | WCOSS     | Operational platform with limited access.                                                            |
 
-Pre-configuration for jet and gaea is a work in progress.
-
-On pre-configured platforms, you can use the a modulefile to automatically configure your build environment. The modulefiles for all supported platforms are located in "modulefiles/<platform>/fv3". To load those modules, for example on hera, run:
+On pre-configured platforms, you can use the a modulefile to automatically configure your build environment. The modulefiles for all supported platforms are located in `modulefiles/<platform>/fv3`. To load those modules, for example on hera, run:
 
 ```
 % cd modulefiles/hera.intel
@@ -61,7 +59,7 @@ On pre-configured platforms, you can use the a modulefile to automatically confi
 % cd ../..
 ```
 
-
+#### On platforms where 
 
 If your platform is not pre-configured, you will need to download a set of software packages and build them as libraries before compiling the model. Instructions for downloading and building prerequisite libraries are available on the [[Building Libraries|Building Libraries]] page.
 
