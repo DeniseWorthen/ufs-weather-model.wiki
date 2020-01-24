@@ -14,7 +14,7 @@
 **[[Developer Information]]**
 * [[Announcements|Developer Information#Announcements]]
 * [[Commit queue]]
-* [[Change summaries]] 
+* [[Monthly commit summaries]] 
 
 **[[Weather Model Platform and Compiler Support]]**
 
