@@ -11,7 +11,8 @@
 
 **[[Graduate Student Test: Increasing the Number of Cloud Condensation Nuclei]]**
 
-**Developer Information**
+**[[Developer Information]]**
+* [[Announcements|Developer Information#Announcements]]
 * [[Commit queue]]
 * [[Change summaries]] 
 
