@@ -2,9 +2,9 @@
 
 This test is not completely set up yet. It will assess how easy it is to access, run, and modify source code to change a physics parameter in the UFS weather model. It is an example of a code usability evaluation following the "[graduate student test](https://ufscommunity.org/#/science/gst)" protocol developed for the [Unified Forecast System (UFS)](https://ufscommunity.org/index.html).
 
-The model code description is still needed. The default physics for the version of the model in this test is the GFSv15 package.
+There is a description of the model code in the UFS Weather Model User's Guide. The default physics for the version of the model in this test is the GFSv15p2 package.
 
-In order to perform the test, the model is run with the default physics for 24 hours, and then the output is compared to the output from the same configuration with the changed number of cloud condensation nucleii (CCN). You will look at the results before and after the change.
+In order to perform the test, you will run the model for 24 hours, make a change in the namelist to increase the concentration of cloud condensation nucleii (CCN), and rerun the model with this change. Then you will compare the total cloud cover field before and after the change.
 
 Cloud condensation nuclei (CCN) are small particles suspended in the atmosphere on which water vapor condenses. The number of nuclei per cubic centimeter is used in the microphysics parameterization. With more CCN in the air, cloud water is distributed over a larger number of smaller drops. This hinders the development of precipitation processes, so droplets stay suspended and cloud coverage is higher. Even after just twenty four hours, an increase can be seen in the cloud cover field. As the forecast progresses, nonlinear processes take place and can change this simple interpretation.
 
@@ -13,10 +13,9 @@ Cloud condensation nuclei (CCN) are small particles suspended in the atmosphere 
 Follow the instructions in [Getting Started](https://github.com/ufs-community/ufs-weather-model/wiki/Getting-Started) to run the C96 case for 24 hours.
 
 ### Changing the Physics Suite
+This section needs information on where to find the namelist file and what it is called.
 
-Instructions are needed here that point to the namelist file. 
-
-In the namelist, change:
+In the namelist file, change:
 `ccn_l = 300.,ccn_o = 100`
 to
 `ccn_l = 3000.,ccn_o = 1000`
