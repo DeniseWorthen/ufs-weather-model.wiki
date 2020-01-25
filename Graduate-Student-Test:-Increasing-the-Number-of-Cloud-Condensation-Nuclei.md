@@ -1,6 +1,6 @@
 ### Test Description
 
-This test is not completely set up yet. It will assess how easy it is to access, run, and modify source code to change a physics parameter in the UFS weather model. It is an example of a code evaluation following the "[graduate student test](https://ufscommunity.org/#/science/gst)" protocol developed for the [Unified Forecast System (UFS)](https://ufscommunity.org/index.html).
+This test is not completely set up yet. It will assess how easy it is to access, run, and modify source code to change a physics parameter in the UFS weather model. It is an example of a code usability evaluation following the "[graduate student test](https://ufscommunity.org/#/science/gst)" protocol developed for the [Unified Forecast System (UFS)](https://ufscommunity.org/index.html).
 
 The model code description is still needed. The default physics for the version of the model in this test is the GFSv15 package.
 
