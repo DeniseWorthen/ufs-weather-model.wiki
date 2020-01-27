@@ -142,11 +142,11 @@ begin
     res@cnFillPalette = "WhiteBlueGreenYellowRed"
     res@cnLevels = fspan(0.000,100.0,21)
   else if (variables(j) .eq. "tmp2m") then
-    res@cnFillPalette = "BlAqGrYeOrReVi200"
-    res@cnLevels = fspan(170.0,350.0,21)
+    res@cnFillPalette = "NCV_jet"
+    res@cnLevels = fspan(215.0,315.0,51)
   else if (variables(j) .eq. "tprcp") then
     res@cnFillPalette = "WhBlGrYeRe"
-    res@cnLevels = fspan(0.0001,0.0021,21)
+    res@cnLevels = fspan(0.0001,0.0031,21)
   end if
   end if
   end if
