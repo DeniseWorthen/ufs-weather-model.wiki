@@ -152,19 +152,21 @@ begin
   end if
 
   ;--- plot control and test ---
-  res@gsnCenterString = "Control"
+  res@gsnCenterString = "Control Run: "+ctldir
   plot(0) = gsn_csm_contour_map(wks, data(0,:,:), res)
-  res@gsnCenterString = "Test"
+  res@gsnCenterString = "Test Run:    "+tstdir
   plot(1) = gsn_csm_contour_map(wks, data(1,:,:), res)
 
   ;--- panel first two plots ---
   pres1                     = True
-  pres1@gsnPanelMainString = "Values for "+label(0)+"@"+timesteps(k)+"h in "+units(0)
+  pres1@gsnPanelMainString  = str_upper(label(0))+" ("+units(0)+") @"+timesteps(k)+"h"
+  pres1@gsnPanelMainFont    = "helvetica-bold"
   pres1@gsnPanelLabelBar    = True
   pres1@gsnFrame            = False
   pres1@lbOrientation       = "horizontal"
   pres1@gsnPanelBottom      = 0.4
   gsn_panel(wks,plot,(/2,1/),pres1)
+  delete(res@cnLevels)
 
   ;--- calculate difference ---
   diff = data(1,:,:)
@@ -174,11 +176,10 @@ begin
   print(variables(j)+": diff_range="+min_data(ndsets)+":"+max_data(ndsets)+" in "+units(0))
 
   ;--- plot difference ---
-  delete(res@cnLevels)
   res@cnFillPalette = "NCV_blu_red"
   res@gsnCenterString = "Difference"
   if (variables(j) .eq. "tcdc_aveclm") then
-    res@cnLevels = fspan(-100.000,100.0,21)
+    res@cnLevels = fspan(-35.000,35.0,15)
   else if (variables(j) .eq. "tmp2m") then
     res@cnLevels = fspan(-20.0,20.0,21)
   else if (variables(j) .eq. "tprcp") then
@@ -197,6 +198,7 @@ begin
   pres2@gsnFrame            = False
   pres2@lbOrientation       = "horizontal"
   gsn_panel(wks,plot2,(/1,1/),pres2)
+  delete(res@cnLevels)
 
   frame(wks)
 
