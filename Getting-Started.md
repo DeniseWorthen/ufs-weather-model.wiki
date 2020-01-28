@@ -108,10 +108,10 @@ Edit placeholders in the template file
 | Placeholder                  | Description                                                  |
 | ---------------------------- | ------------------------------------------------------------ |
 | \_\_ACCOUNT\_\_              | Project or group identifier                                  |
-| \_\_QUEUE\_OR\_QOS\_\_       | Queue or Quality of Service (i.e. regular, debug)            |
+| \_\_QUEUE\_OR\_QOS\_\_       | Queue or Quality of Service (e.g. regular, debug)            |
 | \_\_PATH\_TO\_MODULEFILE\_\_ | Path to modulefile                                           |
 | \_\_MODULEFILE\_\_           | Modulefile used to setup run (often the modufile used when [Compiling](#Compiling)) |
-| \_\_MPIEXEC\_\_              | Program executing MPI processes (i.e. mpiexec, mpiexec_mpt, mpirun, aprun) |
+| \_\_MPIEXEC\_\_              | Program executing MPI processes (e.g. mpiexec, mpiexec_mpt, mpirun, aprun) |
 
 Submit job
 
@@ -125,7 +125,7 @@ Standard output and standard error will be directed to a file name 'out'.
 
 #### Systems without Job Schedulers
 
-If your system does not include a job scheduler then run the global C96 test configuration on 8 processors using the appropriate MPI program (i.e. mpiexec, mpiexec_mpt, mpirun, aprun).
+If your system does not include a job scheduler then run the global C96 test configuration on 8 processors using the appropriate MPI program (e.g. mpiexec, mpiexec_mpt, mpirun, aprun).
 
 ```
 % mpiexec -np 8 ./ufs_weather_model
