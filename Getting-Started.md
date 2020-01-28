@@ -95,19 +95,19 @@ If your systems include a [job scheduler](#Systems-with-Job-Schedulers), such as
 
 If your system includes a job scheduler then run the prepared global C96 test on 8 mpi tasks via submission to the job scheduler.
 
-Download the appropriate template based on your job scheduler.
+Download the appropriate template based on your job scheduler
 
 | Job Scheduler | Template                                                     |
 | ------------- | ------------------------------------------------------------ |
-| PBS           | ```wget https://raw.githubusercontent.com/wiki/ufs-community/ufs-weather-model/tools/ufs_simple_test_case.qsub.template``` |
-| SLURM         | ```wget https://raw.githubusercontent.com/wiki/ufs-community/ufs-weather-model/tools/ufs_simple_test_case.sbatch.template``` |
-| LSF           | ```wget https://raw.githubusercontent.com/wiki/ufs-community/ufs-weather-model/tools/ufs_simple_test_case.bsub.template``` |
+| PBS           | ```% wget https://raw.githubusercontent.com/wiki/ufs-community/ufs-weather-model/tools/ufs_simple_test_case.qsub.template``` |
+| SLURM         | ```% wget https://raw.githubusercontent.com/wiki/ufs-community/ufs-weather-model/tools/ufs_simple_test_case.sbatch.template``` |
+| LSF           | ```% wget https://raw.githubusercontent.com/wiki/ufs-community/ufs-weather-model/tools/ufs_simple_test_case.bsub.template``` |
 
-Modify the following placeholders as needed
+Edit placeholders in the template file
 
 | Placeholder                  | Description                                                  |
 | ---------------------------- | ------------------------------------------------------------ |
-| \_\_ACCOUNT\_\_              | Project or Group Identifier                                  |
+| \_\_ACCOUNT\_\_              | Project or group identifier                                  |
 | \_\_QUEUE\_OR\_QOS\_\_       | Queue or Quality of Service (i.e. regular, debug)            |
 | \_\_PATH\_TO\_MODULEFILE\_\_ | Path to modulefile                                           |
 | \_\_MODULEFILE\_\_           | Modulefile used to setup run (often the modufile used when [Compiling](#Compiling)) |
