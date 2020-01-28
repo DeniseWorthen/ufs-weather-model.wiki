@@ -23,65 +23,59 @@ to
 
 Instructions are needed here for re-running the test with changes. Instructions should make sure the new test results are in a different directory. The two results should have distinct file names so they can be referred to in the instructions in the Looking at Outputs section.
 
-### Looking at Outputs
+### Looking at Results
 
-Specify that people should be looking at the total cloud cover field.
+Changing the concentration of CCN creates a noticeable difference in the total cloud cover. Now that you've completed both runs compare the total cloud cover before and after the CCN change.
 
-A simple way to look at the difference is to use the combination of [netCDF Operators (NCO)](http://nco.sourceforge.net) and [Ncview](http://meteora.ucsd.edu/~pierce/ncview_home_page.html). To use those tools, the following modules need to be loaded.
+#### Using ncdiff + ncview
 
-```
-# On Cheyenne:
-module load nco/4.7.9
-module load ncview/2.1.7
-# On Stampede2:
-module load nco/4.6.9
-module load netcdf
-module load hdf5 udunits ncview/2.1.7
-# On Theia:
-module load intel
-module load nco
-module load ncview
-```
+A simple way to look at the difference is to use the combination of [netCDF Operators (NCO)](http://nco.sourceforge.net) and [Ncview](http://meteora.ucsd.edu/~pierce/ncview_home_page.html). To use those tools.
 
-Then, NCO (ncdiff command) can be used to calculate the difference between two different NetCDF files.
+| System    | Modules                                                      |
+| --------- | ------------------------------------------------------------ |
+| Cheyenne  | ```module load nco/4.7.9 ncview/2.1.7```                     |
+| Stampede2 | ```module load nco/4.6.9 netcdf hdf5 udunits ncview/2.1.7``` |
+| Hera      | ```module load intel nco ncview```                           |
 
-<Below needs to be changed for new file names.>
-```
-ncdiff /scratch/01118/tg803972/ufs.s2s.c384_t025.sst_2/run/ufs.s2s.c384_t025.sst_2.mom6.sfc._2012_01_04_75600.nc /scratch/01118/tg803972/ufs.s2s.c384_t025.jan.ref/run/ufs.s2s.c384_t025.jan.ref.mom6.sfc._2012_01_04_75600.nc diff.nc
-```
-
-The resulting file (_diff.nc_) can be visualized by ncview.
+Differences can be computed using the [netCDF Operator Tools](http://nco.sourceforge.net/)
 
 ```
-# Do not forget to use -X option when you login using ssh to forward X-window
-ncview diff.nc
+% cd <working_directory>
+% ncdiff simple-test-case.test/phyf024.nc simple-test-case.control/phyf024.nc phyf024_diff.nc
 ```
 
-If you get an error like the following when you run the ncview command, just log out and log in again.
+The resulting phyf024_diff.nc file can be visualized by ncview
 
 ```
-Copyright (C) 1993 through 2015, David W. Pierce
-Ncview comes with ABSOLUTELY NO WARRANTY; for details type `ncview -w'.
-This is free software licensed under the Gnu General Public License version 3; type `ncview -c' for redistribution details.
-
-Note: could not open file /home1/01118/tg803972/.ncviewrc for reading
-Error: Can't open display: localhost:58.0
+% ncview phyf024_diff.nc
 ```
 
-A simple output of the ncview command can be seen as the following:
+Note that if you receive the following error 'display: unable to open X server' then you must log out and log in with -X as an argument passed into ssh. The -X argument enables X11 forwarding.
 
-<Below needs to be changed for new file names.>
-| Screenshot of ncview |
-|:-:|
-| <img src="images/cmeps_v0.4/screen_shot_tutorial_2_a.png"> |
+Your output of the ncview command ranging from -35% to 35% should look like this for total cloud cover (tcdc_aveclm)
 
-This method can be applied to any other pair of NetCDF files to look at different datasets and variables, which are not supported by a given NCL script. It is also possible to modify NCL scripts to do that but it requires experience in programming and NCL scripting.
+<table><td><a href="images/ufs-weather-model_tcdc_aveclm_diff_ncview.png"><img src="images/ufs-weather-model_tcdc_aveclm_diff_ncview.png" alt="Atmos Column Total Cloud Cover Difference"></a></td></table>
 
-### Checking Your Results
+#### Using ncl
 
-Your outputs should look like plots provided below.
+For simplicity the following [NCL](https://www.ncl.ucar.edu/) script is available. By default, this script plots the differences between control and test runs for 2m Temperature (tmp2m), Total Precipitation (tprcp), and Atmos Column Total Cloud Cover (tcdc_aveclm) at 24h.
 
+​	[https://raw.githubusercontent.com/wiki/ufs-community/ufs-weather-model/tools/plot_ufs_phyf_diff.ncl](https://raw.githubusercontent.com/wiki/ufs-community/ufs-weather-model/tools/plot_ufs_phyf_diff.ncl)
 
+```
+% cd <working_directory>
+% wget https://raw.githubusercontent.com/wiki/ufs-community/ufs-weather-model/tools/plot_ufs_phyf_diff.ncl
+% ncl plot_ufs_phyf_diff.ncl 'c="simple-test-case.control"' 't="simple-test-case.test"'
+```
 
+Your outputs should look like these plots.
 
+<table>
+  <td><a href="images/ufs-weather-model_tmp2m_diff_24h.png"><img src="images/ufs-weather-model_tmp2m_diff_24h.png" alt="2M Air Temperature Difference"></a></td>
+  <td><a href="images/ufs-weather-model_tprcp_diff_24h.png"><img src="images/ufs-weather-model_tprcp_diff_24h.png" alt="Total Precipitation Difference"></a></td>
+  <td><a href="images/ufs-weather-model_tcdc_aveclm_diff.png"><img src="images/ufs-weather-model_tcdc_aveclm_diff.png" alt="Atmos Column Total Cloud Cover Difference"></a></td>
+</table>
 
+#### Other Visualization Tools
+
+For other visualization tools see [Ferret](https://ferret.pmel.noaa.gov/Ferret/) and [Panoply](https://www.giss.nasa.gov/tools/panoply/).
