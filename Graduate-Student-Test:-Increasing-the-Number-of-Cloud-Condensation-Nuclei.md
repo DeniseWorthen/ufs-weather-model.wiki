@@ -11,7 +11,7 @@ Cloud condensation nuclei (CCN) are small particles suspended in the atmosphere 
 ### Running the Test
 Follow the instructions in [Getting Started](https://github.com/ufs-community/ufs-weather-model/wiki/Getting-Started) to run the C96 case for 24 hours, which is the default. The version of the physics used in this test is the GFSv15p2 package, which is also the default.
 
-### Changing the Physics Suite
+### Changing Concentration of CCN
 This section needs information on where to find the namelist file and what it is called.
 
 In the namelist file, change:
@@ -19,7 +19,7 @@ In the namelist file, change:
 to
 `ccn_l = 1500.,ccn_o = 500`
 
-### Rerun the Test
+### Re-running the Test
 
 Instructions are needed here for re-running the test with changes. Instructions should make sure the new test results are in a different directory. The two results should have distinct file names so they can be referred to in the instructions in the Looking at Outputs section.
 
