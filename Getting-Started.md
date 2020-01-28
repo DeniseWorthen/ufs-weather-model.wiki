@@ -89,17 +89,43 @@ First, copy the ufs_weather_model application into your run directory. If you fo
 % cp <working_directory>/ufs-weather-model/ufs_weather_model .
 ```
 
-Run the prepared global C96 test on 8 mpi tasks using the appropriate command for your system. If your systems include a [job scheduler](#Systems-with-Job-Schedulers), such as Portable Batch System (PBS), Slurm Workload Manager (SLURM), or Platform Load Sharing Facility (LSF) then follow instructions for [Systems with Job Schedulers](#Systems-with-Job-Schedulers). If your system does not include a job scheduler then follow instructions for [Systems without Job Schedulers](#Systems-without-Job-Schedulers).
+If your systems include a [job scheduler](#Systems-with-Job-Schedulers), such as Portable Batch System (PBS), Slurm Workload Manager (SLURM), or Platform Load Sharing Facility (LSF) then follow instructions for [Systems with Job Schedulers](#Systems-with-Job-Schedulers). If your system does not include a job scheduler then follow instructions for [Systems without Job Schedulers](#Systems-without-Job-Schedulers).
 
 #### Systems with Job Schedulers
 
+If your system includes a job scheduler then run the prepared global C96 test on 8 mpi tasks via submission to the job scheduler.
 
+Download the appropriate template based on your job scheduler.
+
+| Job Scheduler | Template                                                     |
+| ------------- | ------------------------------------------------------------ |
+| PBS           | ```wget https://raw.githubusercontent.com/wiki/ufs-community/ufs-weather-model/tools/ufs_simple_test_case.qsub.template``` |
+| SLURM         | ```wget https://raw.githubusercontent.com/wiki/ufs-community/ufs-weather-model/tools/ufs_simple_test_case.sbatch.template``` |
+| LSF           | ```wget https://raw.githubusercontent.com/wiki/ufs-community/ufs-weather-model/tools/ufs_simple_test_case.bsub.template``` |
+
+Modify the following placeholders as needed
+
+| Placeholder                  | Description                                                  |
+| ---------------------------- | ------------------------------------------------------------ |
+| \_\_ACCOUNT\_\_              | Project or Group Identifier                                  |
+| \_\_QUEUE\_OR\_QOS\_\_       | Queue or Quality of Service (i.e. regular, debug)            |
+| \_\_PATH\_TO\_MODULEFILE\_\_ | Path to modulefile                                           |
+| \_\_MODULEFILE\_\_           | Modulefile used to setup run (often the modufile used when [Compiling](#Compiling)) |
+| \_\_MPIEXEC\_\_              | Program executing MPI processes (i.e. mpiexec, mpiexec_mpt, mpirun, aprun) |
+
+Submit job
+
+| Job Scheduler | Template                                             |
+| ------------- | ---------------------------------------------------- |
+| PBS           | ```% qsub ufs_simple_test_case.qsub.template```      |
+| SLURM         | ```% sbatch ufs_simple_test_case.sbatch.template ``` |
+| LSF           | ```% bsub ufs_simple_test_case.bsub.template```      |
+
+Standard output and standard error will be directed to a file name 'out'.
 
 #### Systems without Job Schedulers
 
-If your system does not include a job scheduler then run the global C96 test configuration on 8 processors using whatever command your computing platform requires.
-
-This will look something like:
+If your system does not include a job scheduler then run the global C96 test configuration on 8 processors using the appropriate MPI program (i.e. mpiexec, mpiexec_mpt, mpirun, aprun).
 
 ```
 % mpiexec -np 8 ./ufs_weather_model
