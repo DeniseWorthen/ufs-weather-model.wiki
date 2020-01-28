@@ -17,7 +17,7 @@ This section needs information on where to find the namelist file and what it is
 In the namelist file, change:
 `ccn_l = 300.,ccn_o = 100`
 to
-`ccn_l = 3000.,ccn_o = 1000`
+`ccn_l = 1500.,ccn_o = 500`
 
 ### Rerun the Test
 
