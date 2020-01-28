@@ -3,7 +3,7 @@
 **[[Creating a GitHub Account for Development Work|https://github.com/ufs-community/ufs/wiki/Creating-a-GitHub-Account-for-Development-Work]]**
 
 **[[Getting Started]]**
-* [[1. Downloading the model source code|Getting-Started#1-download-the-model-source-code]]
+* [[1. Download the Model Source Code|Getting-Started#1-download-the-model-source-code]]
 * [[2. Compile the Model|Getting Started#2-compile-the-model]]
 * [[3. Download the Test Case|Getting Started#3-download-the-test-case]]
 * [[4. Run the Test Case|Getting Started#4-run-the-test-case]]
