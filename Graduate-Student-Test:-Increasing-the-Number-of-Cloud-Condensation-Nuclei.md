@@ -82,7 +82,7 @@ The resulting phyf024_diff.nc file can be visualized by ncview
 
 Note that if you receive the following error 'display: unable to open X server' then you must log out and log in with -X as an argument passed into ssh. The -X argument enables X11 forwarding.
 
-Your NCVIEW output of Atmos Column Total Cloud Cover Difference (tcdc_aveclm) after changing the range from -35 should look like this.
+Your NCVIEW output of Atmos Column Total Cloud Cover Difference (tcdc_aveclm) after changing the range to -35:35 should look like this.
 
 <table><td><a href="images/ufs-weather-model_tcdc_aveclm_diff_ncview.png"><img src="images/ufs-weather-model_tcdc_aveclm_diff_ncview.png" alt="Atmos Column Total Cloud Cover Difference"></a></td></table>
 
