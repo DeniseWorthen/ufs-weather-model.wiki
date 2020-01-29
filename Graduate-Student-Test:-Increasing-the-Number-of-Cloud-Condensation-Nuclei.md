@@ -1,4 +1,4 @@
-### Test Description
+## Test Description
 
 This test assesses how easy it is to access, run, and modify source code to change a physics parameter in the UFS weather model. It is an example of a code usability evaluation following the "[graduate student test](https://ufscommunity.org/#/science/gst)" protocol developed for the [Unified Forecast System (UFS)](https://ufscommunity.org/index.html).
 
@@ -8,7 +8,7 @@ In order to perform the test, you will run the model for 24 hours, make a change
 
 Cloud condensation nuclei (CCN) are small particles suspended in the atmosphere on which water vapor condenses. The number of nuclei per cubic centimeter is used in the microphysics parameterization. With more CCN in the air, cloud water is distributed over a larger number of smaller drops. This hinders the development of precipitation processes, so droplets stay suspended and cloud coverage is higher. Even after just twenty four hours, an increase can be seen in the cloud cover field. As the forecast progresses, nonlinear processes take place and can change this simple interpretation.
 
-### Run the Control Case
+## Run the Control Case
 Follow the instructions in [Getting Started](https://github.com/ufs-community/ufs-weather-model/wiki/Getting-Started) to run the C96 case for 24 hours (i.e. simple-test-case). The version of the physics used in this test is the GFSv15p2 package, which is the default.
 
 Once your run is complete move the run directory (i.e. simple-test-case) to simple-test-case.control. This folder will be used to compare the control run to the modified concentration of ccn.
@@ -18,7 +18,7 @@ Once your run is complete move the run directory (i.e. simple-test-case) to simp
 % mv simple-test-case simple-test-case.control
 ```
 
-### Changing Concentration of CCN
+## Changing Concentration of CCN
 Follow the [[3. Download the Test Case|Getting Started#3-download-the-test-case]] instructions to once again untar the simple-test-case.tar.gz file.
 
 Now edit the concentration of CCN in the input.nml namelist file
@@ -51,15 +51,15 @@ Once your run is complete move the run directory (i.e. simple-test-case) to simp
 % mv simple-test-case simple-test-case.test
 ```
 
-### Looking at Results
+## Checking Your Results
 
 Changing the concentration of CCN creates a noticeable difference in the total cloud cover. Now that you've completed both runs compare the total cloud cover before and after the CCN change.
 
-#### Using ncdiff + ncview
+#### Using NCDIFF + NCVIEW
 
 A simple way to look at the difference is to use the combination of [netCDF Operators (NCO)](http://nco.sourceforge.net) and [Ncview](http://meteora.ucsd.edu/~pierce/ncview_home_page.html).
 
-To use NCDIFF + NCVIEW load the following modulefiles
+To use ncdiff + ncview load the following modulefiles
 
 | System    | Modules                                                      |
 | --------- | ------------------------------------------------------------ |
@@ -82,17 +82,17 @@ The resulting phyf024_diff.nc file can be visualized by ncview
 
 Note that if you receive the following error 'display: unable to open X server' then you must log out and log in with -X as an argument passed into ssh. The -X argument enables X11 forwarding.
 
-Your output of the ncview command ranging from -35% to 35% should look like this for total cloud cover (tcdc_aveclm)
+Your NCVIEW output of Atmos Column Total Cloud Cover Difference (tcdc_aveclm) after changing the range from -35 should look like this.
 
 <table><td><a href="images/ufs-weather-model_tcdc_aveclm_diff_ncview.png"><img src="images/ufs-weather-model_tcdc_aveclm_diff_ncview.png" alt="Atmos Column Total Cloud Cover Difference"></a></td></table>
 
-#### Using ncl
+#### Using NCL
 
 Another option for looking at the difference is to use [NCL](https://www.ncl.ucar.edu/) with the following script. By default, this script plots the differences between control and test runs for 2m Temperature (tmp2m), Total Precipitation (tprcp), and Atmos Column Total Cloud Cover (tcdc_aveclm) at 24h.
 
 &nbsp;&nbsp;&nbsp;&nbsp;[https://raw.githubusercontent.com/wiki/ufs-community/ufs-weather-model/tools/plot_ufs_phyf_diff.ncl](https://raw.githubusercontent.com/wiki/ufs-community/ufs-weather-model/tools/plot_ufs_phyf_diff.ncl)
 
-To use NCL load the following modulefiles
+To use ncl load the following modulefiles
 
 | System    | Modules                                                      |
 | --------- | ------------------------------------------------------------ |
@@ -107,7 +107,7 @@ To run this ncl script execute the following commands. This script will produce 
 % ncl plot_ufs_phyf_diff.ncl 'c="simple-test-case.control"' 't="simple-test-case.test"'
 ```
 
-Your output of the should look like this for total cloud cover (tcdc_aveclm)
+Your NCL output of Atmos Column Total Cloud Cover Difference (tcdc_aveclm) should look like this.
 
 <table>
   <td><a href="images/ufs-weather-model_tcdc_aveclm_diff.png"><img src="images/ufs-weather-model_tcdc_aveclm_diff.png" alt="Atmos Column Total Cloud Cover Difference"></a></td>
