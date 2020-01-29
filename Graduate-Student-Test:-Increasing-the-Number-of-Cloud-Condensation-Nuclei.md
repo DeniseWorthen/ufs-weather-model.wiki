@@ -19,7 +19,7 @@ Once your run is complete, move the run directory (i.e. simple-test-case) to sim
 ```
 
 ## Changing Concentration of CCN
-Follow the [[Download a Test Case|Getting Started#3-download-a-test-case]] instructions to once again untar the simple-test-case.tar.gz file.
+Follow the Getting Started [[Download a Test Case|Getting Started#3-download-a-test-case]] instructions to once again untar the simple-test-case.tar.gz file.
 
 Now edit the concentration of CCN in the input.nml namelist file.
 
