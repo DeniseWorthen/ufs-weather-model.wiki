@@ -31,15 +31,15 @@ Now edit the concentration of CCN in the input.nml namelist file
 change:
 
 ```
-ccn_l = 300
-ccn_o = 100
+ccn_l = 300.
+ccn_o = 100.
 ```
 
 to:
 
 ```
-ccn_l = 1500
-ccn_o = 500
+ccn_l = 1500.
+ccn_o = 500.
 ```
 
 Now rerun the test by following the same instructions to [[4. Run the Test Case|Getting Started#4-run-the-test-case]].
@@ -57,7 +57,9 @@ Changing the concentration of CCN creates a noticeable difference in the total c
 
 #### Using ncdiff + ncview
 
-A simple way to look at the difference is to use the combination of [netCDF Operators (NCO)](http://nco.sourceforge.net) and [Ncview](http://meteora.ucsd.edu/~pierce/ncview_home_page.html). To use those tools.
+A simple way to look at the difference is to use the combination of [netCDF Operators (NCO)](http://nco.sourceforge.net) and [Ncview](http://meteora.ucsd.edu/~pierce/ncview_home_page.html).
+
+To use NCDIFF + NCVIEW load the following modulefiles
 
 | System    | Modules                                                      |
 | --------- | ------------------------------------------------------------ |
@@ -86,9 +88,16 @@ Your output of the ncview command ranging from -35% to 35% should look like this
 
 #### Using ncl
 
-For simplicity the following [NCL](https://www.ncl.ucar.edu/) script is available. By default, this script plots the differences between control and test runs for 2m Temperature (tmp2m), Total Precipitation (tprcp), and Atmos Column Total Cloud Cover (tcdc_aveclm) at 24h.
+Another option for looking at the difference is to use [NCL](https://www.ncl.ucar.edu/) with the following script. By default, this script plots the differences between control and test runs for 2m Temperature (tmp2m), Total Precipitation (tprcp), and Atmos Column Total Cloud Cover (tcdc_aveclm) at 24h.
 
 ​	[https://raw.githubusercontent.com/wiki/ufs-community/ufs-weather-model/tools/plot_ufs_phyf_diff.ncl](https://raw.githubusercontent.com/wiki/ufs-community/ufs-weather-model/tools/plot_ufs_phyf_diff.ncl)
+
+To use NCL load the following modulefiles
+
+| System    | Modules                                                      |
+| --------- | ------------------------------------------------------------ |
+| Cheyenne  | ```module load ncl/6.6.2```                                  |
+| Hera      | ```module load ncl/6.5.0```                                  |
 
 ```
 % cd <working_directory>
