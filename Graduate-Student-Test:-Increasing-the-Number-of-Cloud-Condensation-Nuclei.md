@@ -18,8 +18,8 @@ Once your run is complete, move the run directory (i.e. simple-test-case) to sim
 % mv simple-test-case simple-test-case.control
 ```
 
-## Changing Concentration of CCN
-Follow the Getting Started [[Download a Test Case|Getting Started#3-download-a-test-case]] instructions to once again untar the simple-test-case.tar.gz file.
+## Change Concentration of CCN
+Follow the [[Download a Test Case|Getting Started#3-download-a-test-case]] instructions on the Getting Started page to once again untar the simple-test-case.tar.gz file.
 
 Now edit the concentration of CCN in the input.nml namelist file.
 
@@ -42,7 +42,7 @@ ccn_l = 1500.
 ccn_o = 500.
 ```
 
-Now rerun the test, once more following the instructions in [[Run the Test Case|Getting Started#4-run-the-test-case]].
+Now rerun the test, once more following the [[Run the Test Case|Getting Started#4-run-the-test-case]] instructions on the Getting Started page.
 
 Once your run is complete, move the run directory (i.e. simple-test-case) to simple-test-case.test. This folder will be used to compare the the modified concentration of ccn to the control run.
 
@@ -51,7 +51,7 @@ Once your run is complete, move the run directory (i.e. simple-test-case) to sim
 % mv simple-test-case simple-test-case.test
 ```
 
-## Checking Your Results
+## Check Your Results
 
 Changing the concentration of CCN creates a noticeable difference in the total cloud cover. Now that you've completed both runs compare the total cloud cover before and after the CCN change.
 
