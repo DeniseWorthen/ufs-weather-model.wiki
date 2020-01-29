@@ -67,7 +67,7 @@ See the [UFS Weather Model User's Guide section called "Compiling the Code witho
 
 ## 3. Download a Test Case
 
-A prepared case can be downloaded from the EMC ftp server. Please download and untar the prepared case in your working directory. 
+A prepared case can be downloaded from the NOAA Environmental Modeling Center ftp server. Please download and untar the prepared case in your working directory. 
 
 ​	[https://ftp.emc.ncep.noaa.gov/EIB/UFS/simple-test-case.tar.gz](https://ftp.emc.ncep.noaa.gov/EIB/UFS/simple-test-case.tar.gz)
 
