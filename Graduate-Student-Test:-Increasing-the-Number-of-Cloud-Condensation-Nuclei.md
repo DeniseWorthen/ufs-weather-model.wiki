@@ -96,11 +96,9 @@ For simplicity the following [NCL](https://www.ncl.ucar.edu/) script is availabl
 % ncl plot_ufs_phyf_diff.ncl 'c="simple-test-case.control"' 't="simple-test-case.test"'
 ```
 
-Your outputs should look like these plots.
+Your output of the should look like this for total cloud cover (tcdc_aveclm)
 
 <table>
-  <td><a href="images/ufs-weather-model_tmp2m_diff_24h.png"><img src="images/ufs-weather-model_tmp2m_diff_24h.png" alt="2M Air Temperature Difference"></a></td>
-  <td><a href="images/ufs-weather-model_tprcp_diff_24h.png"><img src="images/ufs-weather-model_tprcp_diff_24h.png" alt="Total Precipitation Difference"></a></td>
   <td><a href="images/ufs-weather-model_tcdc_aveclm_diff.png"><img src="images/ufs-weather-model_tcdc_aveclm_diff.png" alt="Atmos Column Total Cloud Cover Difference"></a></td>
 </table>
 
