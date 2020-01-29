@@ -37,7 +37,7 @@ begin
   ;--- command line arguments ---
   print("### Usage ###")
   print("  "+usage)
-  print("### Supported Variables ###")
+  print("### Pre-Configured Variables ###")
   print("  "+dflt_variables(:))
   print("### Options ###")
   print("  Run Directory     = "+rundir)
@@ -112,16 +112,22 @@ begin
   res@gsnStringFontHeightF = .03
   res@trGridType = "TriangularMesh"
   res@cnFillMode = "RasterFill"
-  res@cnLevelSelectionMode = "ExplicitLevels"
   if (variables(j) .eq. "tcdc_aveclm") then
+    res@cnLevelSelectionMode = "ExplicitLevels"
     res@cnFillPalette = "WhiteBlueGreenYellowRed"
     res@cnLevels = fspan(0.000,100.0,21)
   else if (variables(j) .eq. "tmp2m") then
+    res@cnLevelSelectionMode = "ExplicitLevels"
     res@cnFillPalette = "NCV_jet"
     res@cnLevels = fspan(215.0,315.0,51)
   else if (variables(j) .eq. "tprcp") then
+    res@cnLevelSelectionMode = "ExplicitLevels"
     res@cnFillPalette = "WhBlGrYeRe"
     res@cnLevels = fspan(0.0001,0.0031,21)
+  else
+    res@cnLevelSelectionMode = "AutomaticLevels"
+    res@cnFillPalette = "rainbow"
+    res@cnLevels = fspan(-100,100,21)
   end if
   end if
   end if
