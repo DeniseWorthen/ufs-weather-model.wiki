@@ -28,7 +28,7 @@ You can now clone the ufs-weather-model repository:
 ```
 % git clone https://github.com/ufs-community/ufs-weather-model.git ufs-weather-model
 % cd ufs-weather-model
-% git checkout ufs_public_release
+% git checkout ufs_public_release SHOULD CHANGE TO TAG
 % git submodule update --init --recursive
 ```
 The above commands do not require a GitHub account, but it is strongly recommended that you have one so you can version control your own modifications. A GitHub account is required if you wish to contribute code back to the ufs-weather-model repository.
