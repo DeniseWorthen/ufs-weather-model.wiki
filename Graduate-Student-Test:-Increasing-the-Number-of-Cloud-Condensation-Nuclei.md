@@ -8,20 +8,48 @@ In order to perform the test, you will run the model for 24 hours, make a change
 
 Cloud condensation nuclei (CCN) are small particles suspended in the atmosphere on which water vapor condenses. The number of nuclei per cubic centimeter is used in the microphysics parameterization. With more CCN in the air, cloud water is distributed over a larger number of smaller drops. This hinders the development of precipitation processes, so droplets stay suspended and cloud coverage is higher. Even after just twenty four hours, an increase can be seen in the cloud cover field. As the forecast progresses, nonlinear processes take place and can change this simple interpretation.
 
-### Running the Test
-Follow the instructions in [Getting Started](https://github.com/ufs-community/ufs-weather-model/wiki/Getting-Started) to run the C96 case for 24 hours, which is the default. The version of the physics used in this test is the GFSv15p2 package, which is also the default.
+### Run the Control Case
+Follow the instructions in [Getting Started](https://github.com/ufs-community/ufs-weather-model/wiki/Getting-Started) to run the C96 case for 24 hours (i.e. simple-test-case). The version of the physics used in this test is the GFSv15p2 package, which is the default.
+
+Once your run is complete move the run directory (i.e. simple-test-case) to simple-test-case.control. This folder will be used to compare the control run to the modified concentration of ccn.
+
+```
+% cd <working_directory>
+% mv simple-test-case simple-test-case.control
+```
 
 ### Changing Concentration of CCN
-This section needs information on where to find the namelist file and what it is called.
+Follow the [[3. Download the Test Case|Getting Started#3-download-the-test-case]] instructions to once again untar the simple-test-case.tar.gz file.
 
-In the namelist file, change:
-`ccn_l = 300.,ccn_o = 100`
-to
-`ccn_l = 1500.,ccn_o = 500`
+Now edit the concentration of CCN in the input.nml namelist file
 
-### Re-running the Test
+```
+% cd simple-test-case
+% <your_preferred_editor> input.nml
+```
 
-Instructions are needed here for re-running the test with changes. Instructions should make sure the new test results are in a different directory. The two results should have distinct file names so they can be referred to in the instructions in the Looking at Outputs section.
+change:
+
+```
+ccn_l = 300
+ccn_o = 100
+```
+
+to:
+
+```
+ccn_l = 1500
+ccn_o = 500
+```
+
+Now rerun the test by following the same instructions to [[4. Run the Test Case|Getting Started#4-run-the-test-case]].
+
+Once your run is complete move the run directory (i.e. simple-test-case) to simple-test-case.test. This folder will be used to compare the the modified concentration of ccn to the control run.
+
+```
+% cd <working_directory>
+% mv simple-test-case simple-test-case.test
+```
 
 ### Looking at Results
 
