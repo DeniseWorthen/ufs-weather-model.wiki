@@ -55,11 +55,11 @@ Once your run is complete, move the run directory (i.e. simple-test-case) to sim
 
 Changing the concentration of CCN creates a noticeable difference in the total cloud cover. Now that you've completed both runs compare the total cloud cover before and after the CCN change.
 
-#### Using NCDIFF + NCVIEW
+#### Using NCDIFF + Ncview
 
 A simple way to look at the difference is to use the combination of [netCDF Operators (NCO)](http://nco.sourceforge.net) and [Ncview](http://meteora.ucsd.edu/~pierce/ncview_home_page.html).
 
-To use ncdiff + ncview load the following modulefiles
+To use NCDIFF + Ncview load the following modulefiles:
 
 | System    | Modules                                                      |
 | --------- | ------------------------------------------------------------ |
@@ -67,14 +67,14 @@ To use ncdiff + ncview load the following modulefiles
 | Stampede2 | ```module load nco/4.6.9 netcdf hdf5 udunits ncview/2.1.7``` |
 | Hera      | ```module load intel nco ncview```                           |
 
-Differences can be computed using the [netCDF Operator Tools](http://nco.sourceforge.net/)
+Differences can be computed using the [netCDF Operator Tools](http://nco.sourceforge.net/):
 
 ```
 % cd <working_directory>
 % ncdiff simple-test-case.test/phyf024.nc simple-test-case.control/phyf024.nc phyf024_diff.nc
 ```
 
-The resulting phyf024_diff.nc file can be visualized by ncview
+The resulting phyf024_diff.nc file can be visualized by Ncview:
 
 ```
 % ncview phyf024_diff.nc
@@ -82,24 +82,24 @@ The resulting phyf024_diff.nc file can be visualized by ncview
 
 Note that if you receive the following error 'display: unable to open X server' then you must log out and log in with -X as an argument passed into ssh. The -X argument enables X11 forwarding.
 
-Your NCVIEW output of Atmos Column Total Cloud Cover Difference (tcdc_aveclm) after changing the range to -35:35 should look like this.
+Your Ncview output of Atmos Column Total Cloud Cover Difference (tcdc_aveclm) after changing the range to -35:35 should look like this.
 
 <table><td><a href="images/ufs-weather-model_tcdc_aveclm_diff_ncview.png"><img src="images/ufs-weather-model_tcdc_aveclm_diff_ncview.png" alt="Atmos Column Total Cloud Cover Difference"></a></td></table>
 
 #### Using NCL
 
-Another option for looking at the difference is to use [NCL](https://www.ncl.ucar.edu/) with the following script. By default, this script plots the differences between control and test runs for 2m Temperature (tmp2m), Total Precipitation (tprcp), and Atmos Column Total Cloud Cover (tcdc_aveclm) at 24h.
+Another option for looking at the difference is to use [NCL](https://www.ncl.ucar.edu/) with the following script. By default, this script plots the differences between control and test runs for 2m Temperature (tmp2m), Total Precipitation (tprcp), and Atmospheric Column Total Cloud Cover (tcdc_aveclm) at 24h.
 
 &nbsp;&nbsp;&nbsp;&nbsp;[https://raw.githubusercontent.com/wiki/ufs-community/ufs-weather-model/tools/plot_ufs_phyf_diff.ncl](https://raw.githubusercontent.com/wiki/ufs-community/ufs-weather-model/tools/plot_ufs_phyf_diff.ncl)
 
-To use ncl load the following modulefiles
+To use NCL, load the following modulefiles:
 
 | System    | Modules                                                      |
 | --------- | ------------------------------------------------------------ |
 | Cheyenne  | ```module load ncl/6.6.2```                                  |
 | Hera      | ```module load ncl/6.5.0```                                  |
 
-To run this ncl script execute the following commands. This script will produce png files for each variable being plotted.
+To run this NCL script execute the following commands. This script will produce png files for each variable being plotted.
 
 ```
 % cd <working_directory>
@@ -107,7 +107,7 @@ To run this ncl script execute the following commands. This script will produce 
 % ncl plot_ufs_phyf_diff.ncl 'c="simple-test-case.control"' 't="simple-test-case.test"'
 ```
 
-Your NCL output of Atmos Column Total Cloud Cover Difference (tcdc_aveclm) should look like this.
+Your NCL output of Atmospheric Column Total Cloud Cover Difference (tcdc_aveclm) should look like this:
 
 <table>
   <td><a href="images/ufs-weather-model_tcdc_aveclm_diff.png"><img src="images/ufs-weather-model_tcdc_aveclm_diff.png" alt="Atmos Column Total Cloud Cover Difference"></a></td>
