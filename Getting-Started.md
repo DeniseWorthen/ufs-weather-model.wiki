@@ -24,13 +24,16 @@ Note that working directories are often non-backed up file systems. If you are m
 
 ### Clone the ufs-weather-model repositories
 
+To get started, you will be using a tag on a branch that is currently called `ufs_public_release`.
+
 You can now clone the ufs-weather-model repository:
 ```
 % git clone https://github.com/ufs-community/ufs-weather-model.git ufs-weather-model
 % cd ufs-weather-model
-% git checkout ufs_public_release SHOULD CHANGE TO TAG
+% git checkout ufs_public_release TODO: CHANGE TO TAG
 % git submodule update --init --recursive
 ```
+
 The above commands do not require a GitHub account, but it is strongly recommended that you have one so you can version control your own modifications. A GitHub account is required if you wish to contribute code back to the ufs-weather-model repository.
 
 Compiling the model will take place within the ```ufs-weather-model``` directory you just created.
