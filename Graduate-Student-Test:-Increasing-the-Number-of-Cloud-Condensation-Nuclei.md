@@ -57,7 +57,7 @@ Changing the concentration of CCN creates a noticeable difference in the total c
 
 #### Using NCDIFF + Ncview
 
-A simple way to look at the difference is to use the combination of [netCDF Operators (NCO)](http://nco.sourceforge.net) and [Ncview](http://meteora.ucsd.edu/~pierce/ncview_home_page.html).
+A simple way to look at the difference is to use the combination of the `NCDIFF`capability in [netCDF Operators (NCO)](http://nco.sourceforge.net) and [Ncview](http://meteora.ucsd.edu/~pierce/ncview_home_page.html).
 
 To use NCDIFF + Ncview load the following modulefiles:
 
