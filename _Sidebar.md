@@ -13,8 +13,8 @@
 
 **[[Developer Information]]**
 * [[Announcements|Developer Information#Announcements]]
-* [[Commit queue]]
-* [[Monthly commit summaries]] 
+* [[Commit Queue]]
+* [[Monthly Commit Summaries]] 
 
 **[[Weather Model Platform and Compiler Support]]**
 
