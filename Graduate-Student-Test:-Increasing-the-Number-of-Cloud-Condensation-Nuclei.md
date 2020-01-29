@@ -90,7 +90,7 @@ Your output of the ncview command ranging from -35% to 35% should look like this
 
 Another option for looking at the difference is to use [NCL](https://www.ncl.ucar.edu/) with the following script. By default, this script plots the differences between control and test runs for 2m Temperature (tmp2m), Total Precipitation (tprcp), and Atmos Column Total Cloud Cover (tcdc_aveclm) at 24h.
 
-​	[https://raw.githubusercontent.com/wiki/ufs-community/ufs-weather-model/tools/plot_ufs_phyf_diff.ncl](https://raw.githubusercontent.com/wiki/ufs-community/ufs-weather-model/tools/plot_ufs_phyf_diff.ncl)
+&nbsp;&nbsp;&nbsp;&nbsp;[https://raw.githubusercontent.com/wiki/ufs-community/ufs-weather-model/tools/plot_ufs_phyf_diff.ncl](https://raw.githubusercontent.com/wiki/ufs-community/ufs-weather-model/tools/plot_ufs_phyf_diff.ncl)
 
 To use NCL load the following modulefiles
 
@@ -98,6 +98,8 @@ To use NCL load the following modulefiles
 | --------- | ------------------------------------------------------------ |
 | Cheyenne  | ```module load ncl/6.6.2```                                  |
 | Hera      | ```module load ncl/6.5.0```                                  |
+
+To run this ncl script execute the following commands. This script will produce png files for each variable being plotted.
 
 ```
 % cd <working_directory>
