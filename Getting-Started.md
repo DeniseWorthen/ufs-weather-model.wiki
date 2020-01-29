@@ -62,7 +62,7 @@ If you need to override the pre-configured prerequisite libraries then follow th
 
 See the [UFS Weather Model User's Guide section called "Compiling the Code without an Application"](https://ufs-mr-weather-app.readthedocs.io/projects/ufs-weather-model/en/latest/CompilingCodeWithoutApp.html) for instructions on how to compile the model. You will need to first set paths to the prerequisite libraries so that the compiler can find them. Note that if you are on pre-configured platform, you can use modulefiles to do this, but if you are not, you will need to set the paths manually. The User's Guide section has instructions for both.
 
-## 3. Download the Test Case
+## 3. Download a Test Case
 
 A prepared case can be downloaded from the EMC ftp server. Please download and untar the prepared case in your working directory. 
 
