@@ -98,7 +98,7 @@ If your computing system includes a [job scheduler](#Systems-with-Job-Schedulers
 
 If your system includes a job scheduler then run the prepared global C96 test on 8 mpi tasks via submission to the job scheduler.
 
-Download the appropriate template based on your job scheduler
+If you are not already set up to this, you can download an appropriate template file based on your job scheduler.
 
 | Job Scheduler | Template                                                     |
 | ------------- | ------------------------------------------------------------ |
@@ -106,7 +106,7 @@ Download the appropriate template based on your job scheduler
 | SLURM         | ```% wget https://raw.githubusercontent.com/wiki/ufs-community/ufs-weather-model/tools/ufs_simple_test_case.sbatch.template``` |
 | LSF           | ```% wget https://raw.githubusercontent.com/wiki/ufs-community/ufs-weather-model/tools/ufs_simple_test_case.bsub.template``` |
 
-Edit placeholders in the template file
+You will need to edit placeholders in the template file.
 
 | Placeholder                  | Description                                                  |
 | ---------------------------- | ------------------------------------------------------------ |
@@ -116,7 +116,7 @@ Edit placeholders in the template file
 | \_\_MODULEFILE\_\_           | Modulefile used to setup run (often the modufile used when [Compiling](#Compiling)) |
 | \_\_MPIEXEC\_\_              | Program executing MPI processes (e.g. mpiexec, mpiexec_mpt, mpirun, aprun) |
 
-Submit job
+Once this is done you can submit the job. The instructions for each type of job scheduler are below.
 
 | Job Scheduler | Template                                             |
 | ------------- | ---------------------------------------------------- |
@@ -134,7 +134,7 @@ If your system does not include a job scheduler then run the global C96 test con
 % mpiexec -np 8 ./ufs_weather_model
 ```
 
-#### Success
+#### Where to Find Outputs
 
 If the run is successful you'll find output files named dynf\*\*\*.nc (dynamics variables) and phyf\*\*\*.nc (physics variables) through 024h in the run directory.
 
@@ -152,7 +152,7 @@ For simplicity the following NCL script is available. By default, this script pl
 % ncl plot_ufs_phyf.ncl
 ```
 
-For reference and comparison, two example plots are below. Your results may look slightly different as the version of the model code evolves.
+For reference and comparison, two example plots are below. These were both made with the tag TODO: ADD TAG Your results may look slightly different as the version of the model code evolves.
 
 <table>
   <td><a href="images/ufs-weather-model_tmp2m_24h.png"><img src="images/ufs-weather-model_tmp2m_24h.png" alt="2M Air Temperature"></a></td>
