@@ -97,7 +97,8 @@ To use NCL, load the following modulefiles:
 
 | System    | Modules                                                      |
 | --------- | ------------------------------------------------------------ |
-| Cheyenne  | ```module load ncl/6.6.2```                                  |
+| Cheyenne  | ```module load intel/18.0.5 ncl/6.6.2```                                  |
+| Stampede2 | ```module load ncl_ncarg/6.3.0```                            |
 | Hera      | ```module load ncl/6.5.0```                                  |
 
 To run this NCL script execute the following commands. This script will produce png files for each variable being plotted.
