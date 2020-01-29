@@ -57,7 +57,7 @@ The platforms where the prerequisite libraries are already available are shown i
 
 #### Platforms that are not pre-configured
 
-If your platform is not listed in the [pre-configured platforms](#Pre-configured-platforms) table, you will need to download a set of software packages and build them as libraries before compiling the model. Instructions for downloading and building prerequisite libraries are available on the [[Building Libraries|Building-Libraries]] page.
+If your platform is not listed in the [pre-configured platforms](#Pre-configured-platforms) table, you will need to download a set of software packages and build them as libraries before compiling the model. Instructions for downloading and building prerequisite libraries are available on the [[Building Libraries|Building-Libraries]] page. TODO: May move build instructions URL to NCEPLIBS wiki page. 
 
 If you need to override the pre-configured prerequisite libraries then follow the instructions for [[Setting Environment Variables|Building-Libraries#Setting-Environment-Variables]] on the Building Libraries page.
 
