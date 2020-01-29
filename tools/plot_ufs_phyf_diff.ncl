@@ -138,21 +138,29 @@ begin
   res@trGridType = "TriangularMesh"
   res@cnFillMode = "RasterFill"
   if (variables(j) .eq. "tcdc_aveclm") then
-    res@cnLevelSelectionMode = "ExplicitLevels"
     res@cnFillPalette = "WhiteBlueGreenYellowRed"
+    res@cnLevelSelectionMode = "ExplicitLevels"
     res@cnLevels = fspan(0.000,100.0,21)
   else if (variables(j) .eq. "tmp2m") then
-    res@cnLevelSelectionMode = "ExplicitLevels"
     res@cnFillPalette = "NCV_jet"
+    res@cnLevelSelectionMode = "ExplicitLevels"
     res@cnLevels = fspan(215.0,315.0,51)
   else if (variables(j) .eq. "tprcp") then
-    res@cnLevelSelectionMode = "ExplicitLevels"
     res@cnFillPalette = "WhBlGrYeRe"
+    res@cnLevelSelectionMode = "ExplicitLevels"
     res@cnLevels = fspan(0.0001,0.0031,21)
   else
-    res@cnLevelSelectionMode = "AutomaticLevels"
     res@cnFillPalette = "rainbow"
-    res@cnLevels = fspan(-100,100,21)
+    if (min_data(0) .eq. max_data(0)) then
+      res@cnLevelSelectionMode = "ExplicitLevels"
+      res@cnLevels = fspan(min_data(0)-1,max_data(0)+1,21)
+    else
+      res@cnLevelSelectionMode = "ManualLevels"
+      res@cnMinLevelValF = min_data(0)
+      res@cnMaxLevelValF = max_data(0)
+      res@cnLevelSpacingF  = (max_data(0)-min_data(0))/20
+      res@cnLevels = fspan(-100,100,21)
+    end if
   end if
   end if
   end if
@@ -183,21 +191,18 @@ begin
 
   ;--- plot difference ---
   res@gsnCenterString = "Difference"
+  res@cnFillPalette = "NCV_blu_red"
   if (variables(j) .eq. "tcdc_aveclm") then
     res@cnLevelSelectionMode = "ExplicitLevels"
-    res@cnFillPalette = "NCV_blu_red"
     res@cnLevels = fspan(-35.000,35.0,15)
   else if (variables(j) .eq. "tmp2m") then
     res@cnLevelSelectionMode = "ExplicitLevels"
-    res@cnFillPalette = "NCV_blu_red"
     res@cnLevels = fspan(-20.0,20.0,21)
   else if (variables(j) .eq. "tprcp") then
     res@cnLevelSelectionMode = "ExplicitLevels"
-    res@cnFillPalette = "NCV_blu_red"
     res@cnLevels = fspan(-0.001,0.001,21)
   else
     res@cnLevelSelectionMode = "AutomaticLevels"
-    res@cnFillPalette = "NCV_blu_red"
     res@cnLevels = fspan(-100,100,21)
   end if
   end if
