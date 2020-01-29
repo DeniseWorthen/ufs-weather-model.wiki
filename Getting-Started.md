@@ -1,7 +1,7 @@
 This page will help you to setup and run a basic test case using the ufs-weather-model.
 
 If you would like to engage in development or run a full set of regression tests, you will need to refer to the [UFS Weather Model User's Guide](https://ufs-mr-weather-app.readthedocs.io/projects/ufs-weather-model/en/latest/index.html).
-TODO: MOVE WM UG TO TAG THROUGHOUT
+TODO: CHANGE USERS GUIDE URL TO TAG
 
 This weather model repository does not include a workflow, pre-processing (preparation of inputs), or post-processing. The application level repositories in this ufs-community organization include workflows, for example the [UFS Medium-Range Weather Application](https://github.com/ufs-community/ufs-mrweather-app/wiki). This application is expected to be available in early 2020.
 
