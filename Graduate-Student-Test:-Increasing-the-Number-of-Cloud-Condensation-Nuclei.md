@@ -90,7 +90,7 @@ Your Ncview output of Atmospheric Column Total Cloud Cover Difference (tcdc_avec
 
 Another option for looking at the difference is to use [NCL](https://www.ncl.ucar.edu/) with the following script. By default, this script plots the differences between control and test runs for 2m Temperature (tmp2m), Total Precipitation (tprcp), and Atmospheric Column Total Cloud Cover (tcdc_aveclm) at 24h.
 
-You can download the script here:
+You can download the script here:<br>
 [https://raw.githubusercontent.com/wiki/ufs-community/ufs-weather-model/tools/plot_ufs_phyf_diff.ncl](https://raw.githubusercontent.com/wiki/ufs-community/ufs-weather-model/tools/plot_ufs_phyf_diff.ncl)
 
 To use NCL, load the following modulefiles:
