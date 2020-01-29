@@ -11,7 +11,7 @@ Cloud condensation nuclei (CCN) are small particles suspended in the atmosphere 
 ## Run the Control Case
 Follow the instructions in [Getting Started](https://github.com/ufs-community/ufs-weather-model/wiki/Getting-Started) to run the C96 case for 24 hours (i.e. simple-test-case). The version of the physics used in this test is the GFSv15p2 package, which is the default.
 
-Once your run is complete move the run directory (i.e. simple-test-case) to simple-test-case.control. This folder will be used to compare the control run to the modified concentration of ccn.
+Once your run is complete, move the run directory (i.e. simple-test-case) to simple-test-case.control. This folder will be used to compare the control run to the modified concentration of CCN.
 
 ```
 % cd <working_directory>
@@ -21,14 +21,14 @@ Once your run is complete move the run directory (i.e. simple-test-case) to simp
 ## Changing Concentration of CCN
 Follow the [[3. Download a Test Case|Getting Started#3-download-a-test-case]] instructions to once again untar the simple-test-case.tar.gz file.
 
-Now edit the concentration of CCN in the input.nml namelist file
+Now edit the concentration of CCN in the input.nml namelist file.
 
 ```
 % cd simple-test-case
 % <your_preferred_editor> input.nml
 ```
 
-change:
+Change:
 
 ```
 ccn_l = 300.
@@ -42,9 +42,9 @@ ccn_l = 1500.
 ccn_o = 500.
 ```
 
-Now rerun the test by following the same instructions to [[4. Run the Test Case|Getting Started#4-run-the-test-case]].
+Now rerun the test, once more following the instructions in [[Run the Test Case|Getting Started#4-run-the-test-case]].
 
-Once your run is complete move the run directory (i.e. simple-test-case) to simple-test-case.test. This folder will be used to compare the the modified concentration of ccn to the control run.
+Once your run is complete, move the run directory (i.e. simple-test-case) to simple-test-case.test. This folder will be used to compare the the modified concentration of ccn to the control run.
 
 ```
 % cd <working_directory>
