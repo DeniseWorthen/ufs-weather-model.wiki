@@ -1,7 +1,20 @@
 # Announcements
 
+### ufs-weather-model repository update 20200204
+Following code changes ([#43](https://github.com/ufs-community/ufs-weather-model/pull/43)) were committed to ufs-weather-model and its submodules.  
+* parallel netcdf writes (fv3atm issue [#23](https://github.com/NOAA-EMC/fv3atm/issues/23)). HDF5 1.10.6 and netcdf 4.7.4 were installed on hera and dell. ESMF 8.0.0 was reinstalled on these platform. Currently no change is made on cray on HDF5, NetCDF and ESMF library.   
+* inline post does not reproduce with threads (fv3atm issue [#49](https://github.com/NOAA-EMC/fv3atm/issues/49))  
+
+Due to the new netcdf library, the global attributes of the hdf and netcdf version information in netcdf files in current baseline were changed, the actual results do not change in this commit. New baseline develop-20200202 was created on hera/dell. Regression test passed on hera, dell and cray. 
+
+ 
+| Repository | ufs-weather-model |fv3atm | ccpp physics | ccpp framework| fv3 dycore |ww3 | fms | nems | prod_util|  
+| --- | --- | --- |--- |--- |--- |--- |--- |--- |--- | 
+| revision number |31821b0 |b7a44c5|01ed01f |e772109|a56907a|f6ebf95|708b8d5|8248a78|1c96952|
+
+
 ### ufs-weather-model repository update 20200124
-Following code changes were committed to ufs-weather-model and its submodules.  
+Following code changes ([#36](https://github.com/ufs-community/ufs-weather-model/pull/36)) were committed to ufs-weather-model and its submodules.  
 * Optimize netcdf write component(fv3atm issue [#18](https://github.com/NOAA-EMC/fv3atm/issues/18))  
 * Reducing background vertical diffusivities in the inversion layers (fv3atm issue [#35](https://github.com/NOAA-EMC/fv3atm/issues/35))  
 * Bug fix in gfsphysics/physics/moninedmf_hafs.f (fv3atm issue [#24](https://github.com/NOAA-EMC/fv3atm/issues/24))  
