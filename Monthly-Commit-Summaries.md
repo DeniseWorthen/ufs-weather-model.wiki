@@ -68,6 +68,8 @@
 
 ### October, 2019  
 
+16: NEMSfv3gfs repository was moved to github
+
 9: Inline Post (ticket #66932).  
  
 2: For GFS.v16 implementation: A final branch for merging all physics changes and netcdf I/O changes into master (ticket #68678).  
