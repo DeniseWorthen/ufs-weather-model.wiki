@@ -11,10 +11,10 @@
 
 **[[Graduate Student Test: Increasing the Number of Cloud Condensation Nuclei]]**
 
-<!--- **[[Developer Information]]**
+**[[Developer Information]]**
 * [[Announcements|Developer Information#Announcements]]
 * [[Commit Queue]]
-* [[Monthly Commit Summaries]] --->
+* [[Monthly Commit Summaries]]
 
 **[[Weather Model Platform and Compiler Support]]** 
 
