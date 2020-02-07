@@ -25,7 +25,7 @@ Note that working directories are often non-backed up file systems. If you are m
 
 ### Clone the ufs-weather-model repositories
 
-To get started, you will be using a tag on a branch that is currently called `ufs_public_release`.
+To get started, you will be using a tag on a branch that is currently called `release/public-v1`.
 
 You can now clone the ufs-weather-model repository:
 ```
