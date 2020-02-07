@@ -11,7 +11,7 @@ Cloud condensation nuclei (CCN) are small particles suspended in the atmosphere 
 ## Run the Control Case
 Follow the instructions in [Getting Started](https://github.com/ufs-community/ufs-weather-model/wiki/Getting-Started) to run the C96 case for 24 hours (i.e. simple-test-case). The version of the physics used in this test is the GFSv15p2 package, which is the default. You will use the same tag specified on the Getting Started page.
 
-Once your run is complete, move the run directory (i.e. simple-test-case) to simple-test-case.control. This folder will be used to compare the control run to the modified concentration of CCN.
+Once your run is complete, move the run directory (i.e. simple-test-case) to simple-test-case.control. This folder will be used to compare the control run to the run with the modified concentration of CCN.
 
 ```
 % cd <working_directory>
