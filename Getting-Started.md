@@ -31,7 +31,7 @@ You can now clone the ufs-weather-model repository:
 ```
 % git clone https://github.com/ufs-community/ufs-weather-model.git ufs-weather-model
 % cd ufs-weather-model
-% git checkout ufs_public_release TODO: CHANGE TO TAG
+% git checkout release/public-v1 TODO: CHANGE TO TAG
 % git submodule update --init --recursive
 ```
 
