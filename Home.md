@@ -11,7 +11,7 @@ https://ufs-mr-weather-app.readthedocs.io/projects/ufs-weather-model/en/latest/i
 
 A user support forum is in the process of being established.
 
-<a href="ufscommunity.org"><img width="134" alt="image_2002_wm_support_forum" src="https://user-images.githubusercontent.com/3519281/74002298-0d5feb00-492c-11ea-94c7-389c966c2f64.png"></a>
+<a href="ufscommunity.org"><img width="200" alt="image_2002_wm_support_forum" src="https://user-images.githubusercontent.com/3519281/74002298-0d5feb00-492c-11ea-94c7-389c966c2f64.png"></a>
 
 ## The ufs-weather-model Hierarchical Repository Structure
 
