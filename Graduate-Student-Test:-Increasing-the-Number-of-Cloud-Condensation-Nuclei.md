@@ -44,7 +44,7 @@ ccn_o = 500.
 
 Now rerun the test, once more following the [[Run the Test Case|Getting Started#4-run-the-test-case]] instructions on the Getting Started page.
 
-Once your run is complete, move the run directory (i.e. simple-test-case) to simple-test-case.test. This folder will be used to compare the the modified concentration of ccn to the control run.
+Once your run is complete, move the run directory (i.e. simple-test-case) to simple-test-case.test. This folder will be used to compare the run with the the modified concentration of ccn to the control run.
 
 ```
 % cd <working_directory>
