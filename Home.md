@@ -7,7 +7,7 @@ The UFS Weather Model User's Guide has basic information about the model, along 
 The latest draft is here:<br>
 https://ufs-mr-weather-app.readthedocs.io/projects/ufs-weather-model/en/latest/index.html
 
-| <a href="http://ufscommunity.org"><img width="200" alt="image_2002_wm_support_forum" src="https://user-images.githubusercontent.com/3519281/74002298-0d5feb00-492c-11ea-94c7-389c966c2f64.png"></a> | The User Forum provides an opportunity to get answers from experts and to talk to other users of the Weather Model. |
+| <a href="http://ufscommunity.org"><img width="200" alt="image_2002_wm_support_forum" src="https://user-images.githubusercontent.com/3519281/74002298-0d5feb00-492c-11ea-94c7-389c966c2f64.png"></a> | Talk to experts and other users of the Weather Model. |
 | :--- | :--- |
 
 ## The ufs-weather-model Hierarchical Repository Structure
