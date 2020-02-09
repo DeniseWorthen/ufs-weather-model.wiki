@@ -1,9 +1,9 @@
-This page will help you to setup and run a basic test case using the ufs-weather-model.
+This page will help you to setup and run a basic test case using the ufs-weather-model, which is used in multiple UFS applications.
 
 If you would like to engage in development or run a full set of regression tests, you will need to refer to the [UFS Weather Model User's Guide](https://ufs-mr-weather-app.readthedocs.io/projects/ufs-weather-model/en/latest/index.html).
 TODO: CHANGE USERS GUIDE URL TO TAG
 
-This weather model repository does not include a workflow, pre-processing (preparation of inputs), or post-processing. The application level repositories in this ufs-community organization include workflows, for example the [UFS Medium-Range Weather Application](https://github.com/ufs-community/ufs-mrweather-app/wiki). This application is expected to be available in early 2020.
+This weather model repository does not include a workflow, pre-processing (preparation of inputs), or post-processing. Such workflows are available through the application level repositories in this ufs-community organization, such as the [UFS Medium-Range Weather Application](https://github.com/ufs-community/ufs-mrweather-app/wiki). Inclusion of workflows makes the applications far easier to modify than the ufs-weather-model, If you would like to change the resolution, physics package, initial conditions, output frequency, or other aspects of the model, it is recommended that you use an application. The UFS Medium-Range Weather Application is expected to be available in early 2020.
 
 If you encounter problems, please check the [ufs-weather-model issues](https://github.com/ufs-community/ufs-weather-model/issues) page.
 
@@ -25,15 +25,16 @@ Note that working directories are often non-backed up file systems. If you are m
 
 ### Clone the ufs-weather-model repositories
 
-To get started, you will be using a tag on a branch that is currently called `release/public-v1`.
+To get started, you will be using a tag called `ufs-v1.0.0.beta01` on a branch called `release/public-v1`.
 
 You can now clone the ufs-weather-model repository:
 ```
 % git clone https://github.com/ufs-community/ufs-weather-model.git ufs-weather-model
 % cd ufs-weather-model
-% git checkout release/public-v1 TODO: CHANGE TO TAG
+% git checkout ufs-v1.0.0.beta01
 % git submodule update --init --recursive
 ```
+This tag has been tested with the example used in this section. If you would like to work with the head of the development branch, which has the very latest code changes, you can replace the tag in the checkout command with `develop`. This code may not be fully tested or work with this example. 
 
 The above commands do not require a GitHub account, but it is strongly recommended that you have one so you can version control your own modifications. A GitHub account is required if you wish to contribute code back to the ufs-weather-model repository.
 
@@ -58,7 +59,7 @@ The platforms where the prerequisite libraries are already available are shown i
 
 #### Platforms that are not pre-configured
 
-If your platform is not listed in the [pre-configured platforms](#Pre-configured-platforms) table, you will need to download a set of software packages and build them as libraries before compiling the model. Instructions for downloading and building prerequisite libraries are available on the [[Building Libraries|Building-Libraries]] page. TODO: MOVE BUILD INSTRUCTIONS TO NCEPLIBS URL. 
+If your platform is not listed in the [pre-configured platforms](#Pre-configured-platforms) table, you will need to download a set of software packages and build them as libraries before compiling the model. Instructions for downloading and building prerequisite libraries are available on the [[Building Libraries|Building-Libraries]] page. TODO: MOVE BUILD INSTRUCTIONS TO NCEPLIBS WIKI URL. 
 
 If you need to override the pre-configured prerequisite libraries then follow the instructions for [[Setting Environment Variables|Building-Libraries#Setting-Environment-Variables]] on the Building Libraries page.
 
@@ -153,7 +154,7 @@ For simplicity the following NCL script is available. By default, this script pl
 % ncl plot_ufs_phyf.ncl
 ```
 
-For reference and comparison, two example plots are below. These were both made with the tag TODO: ADD TAG Your results may look slightly different as the version of the model code evolves.
+For reference and comparison, two example plots are below. They are consistent with the tag `ufs-v1.0.0.beta01`. Your results may look different if you are using a different branch or tag. 
 
 <table>
   <td><a href="images/ufs-weather-model_tmp2m_24h.png"><img src="images/ufs-weather-model_tmp2m_24h.png" alt="2M Air Temperature"></a></td>
