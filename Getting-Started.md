@@ -5,7 +5,7 @@ TODO: CHANGE USERS GUIDE URL TO TAG
 
 This weather model repository does not include a workflow, pre-processing (preparation of inputs), or post-processing. Such workflows are available through the application-level repositories in this ufs-community organization, such as the [UFS Medium-Range Weather Application](https://github.com/ufs-community/ufs-mrweather-app/wiki). Inclusion of workflows makes the model configuration much easier to modify. If you would like to change the resolution, physics package, initial conditions, output frequency, or other aspects of the model, it is recommended that you use an application. The UFS Medium-Range Weather Application is expected to be available in early 2020.
 
-If you encounter problems, please check the [ufs-weather-model issues](https://github.com/ufs-community/ufs-weather-model/issues) page.
+If you encounter problems, please check the [ufs-weather-model issues](https://github.com/ufs-community/ufs-weather-model/issues) page. TODO: ADD LINK FOR SUPPORT FORUM.
 
 ## 1. Download the Model Source Code
 
