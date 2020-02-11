@@ -4,8 +4,15 @@ The ufs-weather-model repository contains the model code and external links need
 
 ## Documentation and User Support
 The UFS Weather Model User's Guide has basic information about the model, along with instructions for operating it.
-The latest draft is here:<br>
-https://ufs-mr-weather-app.readthedocs.io/projects/ufs-weather-model/en/latest/index.html
+
+Depending on what you are doing, you may be interested in different versions of the User's Guide:
+| Version | Description |
+| :---    | :--- |
+| [Latest](https://ufs-mr-weather-app.readthedocs.io/projects/ufs-weather-model/en/latest/index.html)   | Latest version - may include errors and inconsistencies |
+| [Tag ufs-v1.0.0.beta01doc](https://ufs-mr-weather-app.readthedocs.io/projects/ufs-weather-model/en/ufs-v1.0.0.beta01doc/) | Version used in the Getting Started section and Graduate Student Test |
+
+A version of the document corresponding to the source code tag used in Getting Started is here:
+https://ufs-mr-weather-app.readthedocs.io/projects/ufs-weather-model/en/ufs-v1.0.0.beta01doc/
 
 | You can also get help through a community forum.<br> (Link coming soon!) | <a href="http://ufscommunity.org"><img width="175" alt="image_2002_wm_support_forum" src="https://user-images.githubusercontent.com/3519281/74002298-0d5feb00-492c-11ea-94c7-389c966c2f64.png"></a> |
 | :--- | :--- |
