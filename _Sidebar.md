@@ -32,4 +32,5 @@ _Models_
 * [[UFS Hurricane Analysis and Forecast System Model|https://github.com/ufs-community/ufs-hafs-model/wiki]]
 
 _Utilities_
-* [[NCEPLIBS|https://github.com/NOAA-EMC/NCEPLIBS/wiki]] (builds UFS library dependencies)
+* [[NCEPLIBS|https://github.com/NOAA-EMC/NCEPLIBS/wiki]] (builds UFS bundled library dependencies)
+* [[NCEPLIBS-external|https://github.com/NOAA-EMC/NCEPLIBS-external/wiki]] (builds UFS external library dependencies)
