@@ -13,7 +13,7 @@ Depending on what you are doing, you may need different versions of the User's G
 
 You can also get help through a User Forum set up specifically for the UFS Weather Model.
 
-| Experts are available to help through the UFS Weather Model User Forum. (Link coming soon!) | <a href="http://ufscommunity.org"><img width="175" alt="image_2002_wm_support_forum" src="https://user-images.githubusercontent.com/3519281/74002298-0d5feb00-492c-11ea-94c7-389c966c2f64.png"></a> |
+| Get expert help through the UFS Weather Model User Forum.<br> (Link coming soon!) | <a href="http://ufscommunity.org"><img width="175" alt="image_2002_wm_support_forum" src="https://user-images.githubusercontent.com/3519281/74002298-0d5feb00-492c-11ea-94c7-389c966c2f64.png"></a> |
 | :--- | :--- |
 
 ## The ufs-weather-model Hierarchical Repository Structure
