@@ -9,7 +9,7 @@ Depending on what you are doing, you may need different versions of the User's G
 | Version of the Weather<br> Model User's Guide | Description |
 | :---    | :--- |
 | [Latest](https://ufs-mr-weather-app.readthedocs.io/projects/ufs-weather-model/en/latest/index.html)   | Latest version - may include gaps, inconsistencies, and errors |
-| [Tag ufs-v1.0.0.beta01doc](https://ufs-mr-weather-app.readthedocs.io/projects/ufs-weather-model/en/ufs-v1.0.0.beta01doc/) | Version used in the [Getting Started](https://github.com/ufs-community/ufs-weather-model/wiki/Getting-Started) section and Graduate Student Test |
+| [Tag ufs-v1.0.0.beta01doc](https://ufs-mr-weather-app.readthedocs.io/projects/ufs-weather-model/en/ufs-v1.0.0.beta01doc/) | Version used in the [Getting Started](https://github.com/ufs-community/ufs-weather-model/wiki/Getting-Started) section and [Graduate Student Test](https://github.com/ufs-community/ufs-weather-model/wiki/Graduate-Student-Test%3A-Increasing-the-Number-of-Cloud-Condensation-Nuclei) |
 
 You can also get help through a user support forum set up specifically for the UFS Weather Model.
 
