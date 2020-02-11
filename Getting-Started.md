@@ -6,7 +6,7 @@ This weather model repository does not include a workflow, pre-processing (prepa
 
 If you encounter problems, please check the [ufs-weather-model issues](https://github.com/ufs-community/ufs-weather-model/issues) page. You can also submit a question to the UFS Weather Model Support Forum.
 
-| Get expert help through the UFS Weather Model User Forum.<br> (Link coming soon!) | <a href="http://ufscommunity.org"><img width="175" alt="image_2002_wm_support_forum" src="https://user-images.githubusercontent.com/3519281/74002298-0d5feb00-492c-11ea-94c7-389c966c2f64.png"></a> |
+| Get expert help through the UFS Weather Model Support Forum.<br> (Link coming soon!) | <a href="http://ufscommunity.org"><img width="175" alt="image_2002_wm_support_forum" src="https://user-images.githubusercontent.com/3519281/74002298-0d5feb00-492c-11ea-94c7-389c966c2f64.png"></a> |
 | :--- | :--- |
 
 ## 1. Download the Model Source Code
