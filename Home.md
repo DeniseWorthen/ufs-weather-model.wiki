@@ -11,7 +11,9 @@ Depending on what you are doing, you may need different versions of the User's G
 | [Latest](https://ufs-mr-weather-app.readthedocs.io/projects/ufs-weather-model/en/latest/index.html)   | Latest version - may include errors and inconsistencies |
 | [Tag ufs-v1.0.0.beta01doc](https://ufs-mr-weather-app.readthedocs.io/projects/ufs-weather-model/en/ufs-v1.0.0.beta01doc/) | Version used in the Getting Started section and Graduate Student Test |
 
-| You can also get help through a community forum.<br> (Link coming soon!) | <a href="http://ufscommunity.org"><img width="175" alt="image_2002_wm_support_forum" src="https://user-images.githubusercontent.com/3519281/74002298-0d5feb00-492c-11ea-94c7-389c966c2f64.png"></a> |
+You can also get help through a User Forum set up specifically for the UFS Weather Model.
+
+| Experts are available to help through the UFS Weather Model User Forum.<br> (Link coming soon!) | <a href="http://ufscommunity.org"><img width="175" alt="image_2002_wm_support_forum" src="https://user-images.githubusercontent.com/3519281/74002298-0d5feb00-492c-11ea-94c7-389c966c2f64.png"></a> |
 | :--- | :--- |
 
 ## The ufs-weather-model Hierarchical Repository Structure
