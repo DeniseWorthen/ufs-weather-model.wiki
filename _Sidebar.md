@@ -16,7 +16,7 @@
 * [[Commit Queue]]
 * [[Monthly Commit Summaries]]
 
-**[[Weather Model Platform and Compiler Support]]** 
+**[[Regression Test Policy for Weather Model Platforms and Compilers]]** 
 
 ---
 **Wiki Links**
