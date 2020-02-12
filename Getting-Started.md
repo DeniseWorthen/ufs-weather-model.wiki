@@ -49,13 +49,13 @@ The UFS Weather Model requires a number of other libraries for it to compile. If
 
 #### Pre-configured platforms
 
-The platforms where the prerequisite libraries are already available [are listed on this page](https://github.com/ufs-community/ufs/wiki/Pre-Configured-and-Supported-Platforms).
+The platforms where the prerequisite libraries are already available [are listed on this page](https://github.com/ufs-community/ufs/wiki/Supported-Platforms-and-Compilers).
 
 #### Platforms that are not pre-configured
 
-If your platform is not listed in the [pre-configured platforms](https://github.com/ufs-community/ufs/wiki/Pre-Configured-and-Supported-Platforms) table, you will need to download a set of software packages and build them as libraries before compiling the model. Instructions for downloading and building prerequisite libraries are available on the [[Building Libraries|Building-Libraries]] page. TODO: MOVE BUILD INSTRUCTIONS TO NCEPLIBS WIKI URL. 
+If your platform is not listed in the [pre-configured platforms](https://github.com/ufs-community/ufs/wiki/Supported-Platforms-and-Compilers) table, you may need to download a set of software packages and build them as libraries before compiling the model. The starting point for downloading and building prerequisite libraries is the [NCEPLIBS-external wiki page](https://github.com/NOAA-EMC/NCEPLIBS-external/wiki).  
 
-If you need to override the pre-configured prerequisite libraries then follow the instructions for [[Setting Environment Variables|Building-Libraries#Setting-Environment-Variables]] on the Building Libraries page.
+If you need to override the pre-configured prerequisite libraries then follow the instructions for [[Setting Environment Variables|Building-Libraries#Setting-Environment-Variables]] on the Building Libraries page.  TODO: DOES THIS NEED TO MOVE TO THE NCEPLIBS-external page or the WM UG?
 
 ### Compiling 
 
