@@ -14,6 +14,10 @@ Depending on what you are doing, you may need different versions of the User's G
 | [Tag ufs-v1.0.0.beta01doc](https://ufs-mr-weather-app.readthedocs.io/projects/ufs-weather-model/en/ufs-v1.0.0.beta01doc/) | Version used in the [Getting Started](https://github.com/ufs-community/ufs-weather-model/wiki/Getting-Started) section and [Graduate Student Test](https://github.com/ufs-community/ufs-weather-model/wiki/Graduate-Student-Test%3A-Increasing-the-Number-of-Cloud-Condensation-Nuclei) |
 
 You can also get help through a user support forum set up specifically for the UFS Weather Model.
+<a href="http://ufscommunity.org"><img width="175" alt="image_2002_wm_support_forum" src="https://user-images.githubusercontent.com/3519281/74002298-0d5feb00-492c-11ea-94c7-389c966c2f64.png"></a>
+
+|<a href="http://ufscommunity.org"><img width="175" alt="image_2002_wm_support_forum" src="https://user-images.githubusercontent.com/3519281/74002298-0d5feb00-492c-11ea-94c7-389c966c2f64.png"></a>|
+| -:- |
 
 | Get expert help through the UFS Weather Model Support Forum.<br> (Link coming soon!) | <a href="http://ufscommunity.org"><img width="175" alt="image_2002_wm_support_forum" src="https://user-images.githubusercontent.com/3519281/74002298-0d5feb00-492c-11ea-94c7-389c966c2f64.png"></a> |
 | :--- | :--- |
