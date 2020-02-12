@@ -13,10 +13,9 @@ Depending on what you are doing, you may need different versions of the User's G
 | [Latest](https://ufs-mr-weather-app.readthedocs.io/projects/ufs-weather-model/en/latest/index.html)   | Latest version - may include gaps, inconsistencies, and errors |
 | [Tag ufs-v1.0.0.beta01doc](https://ufs-mr-weather-app.readthedocs.io/projects/ufs-weather-model/en/ufs-v1.0.0.beta01doc/) | Version used in the [Getting Started](https://github.com/ufs-community/ufs-weather-model/wiki/Getting-Started) section and [Graduate Student Test](https://github.com/ufs-community/ufs-weather-model/wiki/Graduate-Student-Test%3A-Increasing-the-Number-of-Cloud-Condensation-Nuclei) |
 
-You can also get help through a user support forum set up specifically for the UFS Weather Model.
+You can also get expert help through a user support forum set up specifically for the UFS Weather Model.
 
-| Get expert help through the UFS Weather Model Support Forum.<br> | <a href="https://forums.ufscommunity.org/forum/ufs-weather-model"><img width="175" alt="image_2002_wm_support_forum" src="https://user-images.githubusercontent.com/3519281/74002298-0d5feb00-492c-11ea-94c7-389c966c2f64.png"></a> |
-| :--- | :--- |
+<a href="https://forums.ufscommunity.org/forum/ufs-weather-model"><img width="700" alt="image_2002_wm_support_forum" src="https://user-images.githubusercontent.com/3519281/74348202-8ec1de00-4d6f-11ea-8fda-6ae11c0f080b.png"></a>
 
 ## The ufs-weather-model Hierarchical Repository Structure
 
