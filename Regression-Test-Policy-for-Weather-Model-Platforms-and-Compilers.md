@@ -1,4 +1,4 @@
-The compiler and platform support policy for the UFS weather model follows the general principles outlined in the [Regression Test Policy for Platforms and Compilers](https://github.com/ufs-community/ufs/wiki/Regression-Test-Policy-for-Platforms-and-Compilers) and the specific principles outlined in the [Regression Test Policy for Medium-Range Weather App Platforms and Compilers](https://github.com/ufs-community/ufs-weather-app/wiki/Regression-Test-Policy-for-MR-Weather-App-Compilers-and-Platforms). The details for the UFS weather model are outlined below.
+The compiler and platform support policy for the UFS weather model follows the general principles outlined in the [Regression Test Policy for UFS Platforms and Compilers](https://github.com/ufs-community/ufs/wiki/Regression-Test-Policy-for-UFS-Platforms-and-Compilers) and the specific principles outlined in the [Regression Test Policy for Medium-Range Weather App Platforms and Compilers](https://github.com/ufs-community/ufs-weather-app/wiki/Regression-Test-Policy-for-MR-Weather-App-Compilers-and-Platforms). The details for the UFS weather model are outlined below.
 
 # Tier-1 platforms
 
