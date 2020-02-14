@@ -2,7 +2,7 @@ The issue numbers and pull request number below refer to the issues in the githu
 
 | Name	| Issue Number	| Pull request number | Estimated Commit Date	| Status | Comment |
 | :---  | :---          | :---             | :---     | :---   | :---    |
-| Jun/Denise       | [#54](https://github.com/NOAA-EMC/fv3atm/issues/54) [#59](https://github.com/NOAA-EMC/fv3atm/issues/59) [#44](https://github.com/ufs-community/ufs-weather-model/issues/44) | [#56](https://github.com/ufs-community/ufs-weather-model/pull/56)  |	2/18 | on going | |		
+| Jun/Denise/Jeff/Henrique       | [#54](https://github.com/NOAA-EMC/fv3atm/issues/54) [#59](https://github.com/NOAA-EMC/fv3atm/issues/59) [#44](https://github.com/ufs-community/ufs-weather-model/issues/44) | [#56](https://github.com/ufs-community/ufs-weather-model/pull/56)  |	2/18 | on going | |		
 | Moorthi |  | [#44](https://github.com/NOAA-EMC/fv3atm/pull/44) |	 | | |
 | Shan |[#65](https://github.com/NOAA-EMC/fv3atm/pull/65)  | | | | |	
 
