@@ -38,8 +38,8 @@ ccn_o = 100.
 to:
 
 ```
-ccn_l = 1500.
-ccn_o = 500.
+ccn_l = 900.
+ccn_o = 300.
 ```
 
 Now rerun the test, once more following the [[Run the Test Case|Getting Started#4-run-the-test-case]] instructions on the Getting Started page.
