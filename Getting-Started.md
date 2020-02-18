@@ -55,8 +55,6 @@ The platforms where the prerequisite libraries are already available [are listed
 
 If your platform is not listed in the [pre-configured platforms](https://github.com/ufs-community/ufs/wiki/Supported-Platforms-and-Compilers) table, you may need to download a set of software packages and build them as libraries before compiling the model. The starting point for downloading and building prerequisite libraries is the [NCEPLIBS-external wiki page](https://github.com/NOAA-EMC/NCEPLIBS-external/wiki).  
 
-If you need to override the pre-configured prerequisite libraries then follow the instructions for [[Setting Environment Variables|Building-Libraries#Setting-Environment-Variables]] on the Building Libraries page.  TODO: DOES THIS NEED TO MOVE TO THE NCEPLIBS-EXTERNAL PAGE OR THE WM UG?
-
 ### Compiling 
 
 See the [UFS Weather Model User's Guide section called "Compiling the Code without an Application"](https://ufs-mr-weather-app.readthedocs.io/projects/ufs-weather-model/en/ufs-v1.0.0.beta01doc/CompilingCodeWithoutApp.html) for instructions on how to compile the model. You will need to first set paths to the prerequisite libraries so that the compiler can find them. Note that if you are on a pre-configured platform, you can use modulefiles to do this, but if you are not, you will need to set the paths manually. The User's Guide section has instructions for both.
