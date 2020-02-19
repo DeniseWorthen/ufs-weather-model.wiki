@@ -1,5 +1,23 @@
 # Announcements
 
+### ufs-weather-model repository update 20200219
+Following code changes ([#56](https://github.com/ufs-community/ufs-weather-model/pull/56)) were committed to ufs-weather-model and its submodules.  
+* Dry mass fixer for IAU (fv3atm issue [#59](https://github.com/NOAA-EMC/fv3atm/issues/59)). The fv3_iau test is updated to use this option. 
+* Update coupled field names in fv3 (fv3atm issue [#54](https://github.com/NOAA-EMC/fv3atm/issues/54)).  
+* Update WW3 to the latest revision with OpenMp b4b. (WW3 pull request [#160](https://github.com/NOAA-EMC/WW3/pull/160)).
+* Add openmp default(none) to inline post interface post_gfs.F90, post lib is updated to 8.0.5.  
+* Change FV3-WW3 C768 test to use 4 threads.   
+
+Due to changes in fv3_iau test, new baseline (develop-20200210) was created on hera, cray and dell. Regression test passed on these platforms.
+
+| Repository | ufs-weather-model |fv3atm | ccpp physics | ccpp framework| fv3 dycore |ww3 | fms | nems |prod util| stochastic physics|  
+| --- | --- | --- |--- |--- |--- |--- |--- |--- |--- |--- | 
+| revision number |47c7f9b| 8683a69 |01ed01f |e772109|db3acfb|db2c794|708b8d5|044400a|1c96952|1745422 |   
+
+baseline: develop-20200210  
+
+Implementation branch production/GFS.v16 and code freeze tag GFS.v16.0.0 were created (see revisions above).  
+
 ### ufs-weather-model repository update 20200204
 Following code changes ([#43](https://github.com/ufs-community/ufs-weather-model/pull/43)) were committed to ufs-weather-model and its submodules.  
 * parallel netcdf writes (fv3atm issue [#23](https://github.com/NOAA-EMC/fv3atm/issues/23)). HDF5 1.10.6 and netcdf 4.7.4 were installed on hera and dell. ESMF 8.0.0 was reinstalled on these platform. Currently no change is made on cray on HDF5, NetCDF and ESMF library.   
