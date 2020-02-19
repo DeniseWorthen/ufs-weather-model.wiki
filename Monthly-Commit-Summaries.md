@@ -1,5 +1,6 @@
 ### February, 2020  
 
+19: iau dry max fixer (fv3atm issue #59), update coupled field names in fv3 (fv3atm issue #54), and Update WW3 to the latest revision with OpenMp b4b.  
 4: parallel netcdf writes (fv3atm issue #23), inline post does not reproduce with threads (fv3atm issue #49)  
 
 ### January, 2020  
