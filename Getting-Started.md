@@ -47,13 +47,7 @@ Compiling the model will take place within the ```ufs-weather-model``` directory
 
 The UFS Weather Model requires a number of other libraries for it to compile. If you are [working on a pre-configured platform](https://github.com/ufs-community/ufs/wiki/Supported-Platforms-and-Compilers), the prerequisite libraries have been built and are available. If you are NOT working on a pre-configured platform, then you will need to build the necessary libraries.
 
-#### Pre-configured platforms
-
-The platforms where the prerequisite libraries are already available [are listed on this page](https://github.com/ufs-community/ufs/wiki/Supported-Platforms-and-Compilers).
-
-#### Platforms that are not pre-configured
-
-If your platform is not pre-configured, you will need to download a set of software packages and build them as libraries before compiling the model. The starting point for downloading and building prerequisite libraries is the [NCEPLIBS-external wiki page](https://github.com/NOAA-EMC/NCEPLIBS-external/wiki). 
+The starting point for downloading and building prerequisite libraries is the [NCEPLIBS-external wiki page](https://github.com/NOAA-EMC/NCEPLIBS-external/wiki). The tag for NCEPLIBS and NCEPLIBS-external should match the tag of the weather model.
 
 ### Compiling 
 
