@@ -51,7 +51,7 @@ The starting point for downloading and building prerequisite libraries is the [N
 
 ### Compiling 
 
-See the [UFS Weather Model User's Guide section called "Building and Running the UFS Weather Model"](https://ufs-weather-model.readthedocs.io/en/release-public-v1/BuildingandRunning.html) for instructions on how to compile the model. You will need to first set paths to the prerequisite libraries so that the compiler can find them. Note that if you are on a pre-configured platform, you can use modulefiles to do this, but if you are not, you will need to set the paths manually. The User's Guide section has instructions for both.
+See the [UFS Weather Model User's Guide section called "Building and Running the UFS Weather Model"](https://ufs-weather-model.readthedocs.io/en/release-public-v1/BuildingAndRunning.html) for instructions on how to compile the model. You will need to first set paths to the prerequisite libraries so that the compiler can find them. Note that if you are on a pre-configured platform, you can use modulefiles to do this, but if you are not, you will need to set the paths manually. The User's Guide section has instructions for both.
 
 ## 3. Download a Test Case
 
