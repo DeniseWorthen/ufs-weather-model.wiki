@@ -1,6 +1,6 @@
 This page will help you to setup and run a basic test case using the ufs-weather-model, which is used in multiple UFS applications.
 
-If you would like to engage in development or run a full set of regression tests, you will need to refer to the [UFS Weather Model User's Guide](https://ufs-weather-model.readthedocs.io/en/latest/).
+If you would like to engage in development or run a full set of regression tests, you will need to refer to the [UFS Weather Model User's Guide](https://ufs-weather-model.readthedocs.io/en/release-public-v1/).
 
 This weather model repository does not include a workflow, pre-processing (preparation of inputs), or post-processing. Such workflows are available through the application-level repositories in this ufs-community organization, such as the [UFS Medium-Range Weather Application](https://github.com/ufs-community/ufs-mrweather-app/wiki). Inclusion of workflows makes the model configuration much easier to modify. If you would like to change the resolution, physics package, initial conditions, output frequency, or other aspects of the model, it is recommended that you use an application. The UFS Medium-Range Weather Application is expected to be available in early 2020.
 
@@ -51,7 +51,7 @@ The starting point for downloading and building prerequisite libraries is the [N
 
 ### Compiling 
 
-See the [UFS Weather Model User's Guide section called "Compiling the Code without an Application"](https://ufs-weather-model.readthedocs.io/en/latest/CompilingCodeWithoutApp.html) for instructions on how to compile the model. You will need to first set paths to the prerequisite libraries so that the compiler can find them. Note that if you are on a pre-configured platform, you can use modulefiles to do this, but if you are not, you will need to set the paths manually. The User's Guide section has instructions for both.
+See the [UFS Weather Model User's Guide section called ""](https://ufs-weather-model.readthedocs.io/en/release-public-v1/CompilingCodeWithoutApp.html) for instructions on how to compile the model. You will need to first set paths to the prerequisite libraries so that the compiler can find them. Note that if you are on a pre-configured platform, you can use modulefiles to do this, but if you are not, you will need to set the paths manually. The User's Guide section has instructions for both.
 
 ## 3. Download a Test Case
 
