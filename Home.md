@@ -10,8 +10,8 @@ The UFS Weather Model User's Guide has basic information about the model, along 
 Depending on what you are doing, you may need different versions of the User's Guide:
 | Version of the Weather<br> Model User's Guide | Description |
 | :---    | :--- |
-| [Latest](https://ufs-weather-model.readthedocs.io/en/latest/)   | Latest version - may include gaps, inconsistencies, and errors |
-| [Tag ufs-v1.0.0.beta01doc](https://ufs-weather-model.readthedocs.io/en/ufs-v1.0.0.beta01doc/) | Version used in the [Getting Started](https://github.com/ufs-community/ufs-weather-model/wiki/Getting-Started) section and [Graduate Student Test](https://github.com/ufs-community/ufs-weather-model/wiki/Graduate-Student-Test%3A-Increasing-the-Number-of-Cloud-Condensation-Nuclei) |
+| [Latest](https://ufs-weather-model.readthedocs.io/en/latest/)   | Latest version - may include gaps, inconsistencies, and errors - this is the version currently used in the [Getting Started](https://github.com/ufs-community/ufs-weather-model/wiki/Getting-Started) section and [Graduate Student Test](https://github.com/ufs-community/ufs-weather-model/wiki/Graduate-Student-Test%3A-Increasing-the-Number-of-Cloud-Condensation-Nuclei) |
+| Tag 1.0.0 | Version that should be used in the future for the [Getting Started](https://github.com/ufs-community/ufs-weather-model/wiki/Getting-Started) section and [Graduate Student Test](https://github.com/ufs-community/ufs-weather-model/wiki/Graduate-Student-Test%3A-Increasing-the-Number-of-Cloud-Condensation-Nuclei) |
 
 You can also get expert help through a user support forum set up specifically for the UFS Weather Model.
 
@@ -44,5 +44,5 @@ In the table, the left column shows the component names and the right column sho
 % git checkout develop (or tags)
 % git submodule update --init --recursive
 ```
-Developers who are making code changes will need to refer to the [Weather Model User's Guide](https://ufs-mr-weather-app.readthedocs.io/projects/ufs-weather-model/en/ufs-v1.0.0.beta01doc/). They will need to [create a GitHub account](https://github.com/ufs-community/ufs/wiki/Creating-a-GitHub-Account-for-Development-Work) if they do not already have one.
+Developers who are making code changes will need to refer to the [Weather Model User's Guide](https://ufs-weather-model.readthedocs.io/en/latest/). They will need to [create a GitHub account](https://github.com/ufs-community/ufs/wiki/Creating-a-GitHub-Account-for-Development-Work) if they do not already have one.
 
