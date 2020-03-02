@@ -73,7 +73,7 @@ Note that downloading this test case is not necessary when running an applicatio
 
 ## 4. Run the Test Case
 
-First, copy the ufs_weather_model into your run directory. If you followed the instructions in [Download a Test Case](#3.-Download-a-Test-Case) then your run directory is ```<working_directory>/simple-test-case```.
+First, copy the ufs_weather_model into your run directory. If you followed the instructions in the Download a Test Case section, then your run directory is ```<working_directory>/simple-test-case```.
 
 ```
 % cd <run_directory>
