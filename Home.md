@@ -2,10 +2,10 @@
 
 The ufs-weather-model repository contains the model code and external links needed to build the Unified Forecast System (UFS) atmosphere model and associated components, including the WaveWatch III model. This weather model is used in several of the UFS applications, including the medium-range weather application and the short-range weather application.
 
-The wiki also includes a [Getting Started](https://github.com/ufs-community/ufs-weather-model/wiki/Getting-Started) section that leads you through a quick example, and a [Graduate Student Test](https://github.com/ufs-community/ufs-weather-model/wiki/Graduate-Student-Test%3A-Increasing-the-Number-of-Cloud-Condensation-Nuclei) that assesses the usability of the code.
+This wiki includes a [Getting Started](https://github.com/ufs-community/ufs-weather-model/wiki/Getting-Started) section that leads you through a quick example, and a [Graduate Student Test](https://github.com/ufs-community/ufs-weather-model/wiki/Graduate-Student-Test%3A-Increasing-the-Number-of-Cloud-Condensation-Nuclei) that assesses the usability of the code.
 
 ## Documentation and User Support
-The UFS Weather Model User's Guide has basic information about the model, along with instructions for operating it.
+The UFS Weather Model User's Guide has more comprehensive information about the model, along with instructions for operating it.
 
 Depending on what you are doing, you may need different versions of the User's Guide:
 | Version | Description |
