@@ -5,7 +5,7 @@ The ufs-weather-model repository contains the model code and external links need
 This wiki includes a [Getting Started](https://github.com/ufs-community/ufs-weather-model/wiki/Getting-Started) section that leads you through a quick example. It also includes a [Graduate Student Test](https://github.com/ufs-community/ufs-weather-model/wiki/Graduate-Student-Test%3A-Increasing-the-Number-of-Cloud-Condensation-Nuclei) based on that example. The Graduate Student Test is a way for students, postdocs and others to provide feedback on the usability of the code by running through a series of experiments and then filling out a questionnaire about the experience.
 
 ## Documentation and User Support
-The UFS Weather Model User's Guide has more comprehensive information than this wiki, including links to scientific descriptions of the code and more thorough technical information.
+The UFS Weather Model User's Guide has more comprehensive information than this wiki, including links to scientific descriptions of the code and more thorough technical instructions.
 
 Depending on what you are doing, you may need different versions of the User's Guide:
 | Version | Description |
