@@ -8,7 +8,7 @@ If you encounter problems, please check the [ufs-weather-model issues](https://g
 
 <a href="https://forums.ufscommunity.org/forum/ufs-weather-model"><img width="700" alt="image_2002_wm_support_forum" src="https://user-images.githubusercontent.com/3519281/74348202-8ec1de00-4d6f-11ea-8fda-6ae11c0f080b.png"></a>
 
-## 1. Download the Model Source Code
+## 1 Download the Model Source Code
 
 ### Check git configuration
 
@@ -41,7 +41,7 @@ The above commands do not require a GitHub account, but it is strongly recommend
 
 Compiling the model will take place within the ```ufs-weather-model``` directory you just created.
 
-## 2. Compile the Model
+## 2 Compile the Model
 
 ### Prerequisite libraries 
 
@@ -53,7 +53,7 @@ The starting point for downloading and building prerequisite libraries is the [N
 
 See the [UFS Weather Model User's Guide section called "Building and Running the UFS Weather Model"](https://ufs-weather-model.readthedocs.io/en/release-public-v1/BuildingAndRunning.html) for instructions on how to compile the model. You will need to first set paths to the prerequisite libraries so that the compiler can find them. Note that if you are on a pre-configured platform, you can use modulefiles to do this, but if you are not, you will need to set the paths manually. The User's Guide section has instructions for both.
 
-## 3. Download a Test Case
+## 3 Download a Test Case
 
 A prepared case can be downloaded from the NOAA Environmental Modeling Center ftp server. Please download and untar the prepared case in your working directory. 
 
@@ -71,7 +71,7 @@ This test case will run a global C96 grid configuration for a 24 hour forecast p
 
 Note that downloading this test case is not necessary when running an application that includes a workflow that does that for you (e.g. CIME).
 
-## 4. Run the Test Case
+## 4 Run the Test Case
 
 First, copy the ufs_weather_model into your run directory. If you followed the instructions in the Download a Test Case section, then your run directory is ```<working_directory>/simple-test-case```.
 
@@ -91,7 +91,7 @@ If you are not already set up to this, you can download an appropriate template 
 | Job Scheduler | Template                                                     |
 | ------------- | ------------------------------------------------------------ |
 | PBS           | ```% wget https://raw.githubusercontent.com/wiki/ufs-community/ufs-weather-model/tools/ufs_simple_test_case.qsub.template``` |
-| SLURM         | ```% wget https://raw.githubusercontent.com/wiki/ufs-community/ufs-weather-model/tools/ufs_simple_test_case.sbatch.template``` |
+| Slurm         | ```% wget https://raw.githubusercontent.com/wiki/ufs-community/ufs-weather-model/tools/ufs_simple_test_case.sbatch.template``` |
 | LSF           | ```% wget https://raw.githubusercontent.com/wiki/ufs-community/ufs-weather-model/tools/ufs_simple_test_case.bsub.template``` |
 
 You will need to edit placeholders in the template file.
@@ -109,7 +109,7 @@ Once this is done you can submit the job. The instructions for each type of job 
 | Job Scheduler | Template                                             |
 | ------------- | ---------------------------------------------------- |
 | PBS           | ```% qsub ufs_simple_test_case.qsub.template```      |
-| SLURM         | ```% sbatch ufs_simple_test_case.sbatch.template ``` |
+| Slurm         | ```% sbatch ufs_simple_test_case.sbatch.template ``` |
 | LSF           | ```% bsub ufs_simple_test_case.bsub.template```      |
 
 Standard output and standard error will be directed to a file name 'out'.
@@ -126,7 +126,7 @@ If your system does not include a job scheduler then run the global C96 test con
 
 If the run is successful you'll find output files named dynf\*\*\*.nc (dynamics variables) and phyf\*\*\*.nc (physics variables) through 024h in the run directory.
 
-## 5. Check Your Results
+## 5 Check Your Results
 
 There are several netcdf visualization tools, such as [Ncview](http://meteora.ucsd.edu/~pierce/ncview_home_page.html), [NCL](https://www.ncl.ucar.edu/), [Ferret](https://ferret.pmel.noaa.gov/Ferret/), and [Panoply](https://www.giss.nasa.gov/tools/panoply/).
 
