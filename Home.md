@@ -10,8 +10,8 @@ The UFS Weather Model User's Guide has more comprehensive information than this 
 Depending on what you are doing, you may need different versions of the User's Guide:
 | Version | Description |
 | :---    | :--- |
-| [Latest](https://ufs-weather-model.readthedocs.io/en/release-public-v1/)   | Latest version on the release-public-v1 branch - may include gaps, inconsistencies, and errors. This is the version currently used in the [Getting Started](https://github.com/ufs-community/ufs-weather-model/wiki/Getting-Started) section and [Graduate Student Test](https://github.com/ufs-community/ufs-weather-model/wiki/Graduate-Student-Test%3A-Increasing-the-Number-of-Cloud-Condensation-Nuclei) |
-| Tag 1.0.0 | Version that should be used in the future for the [Getting Started](https://github.com/ufs-community/ufs-weather-model/wiki/Getting-Started) section and [Graduate Student Test](https://github.com/ufs-community/ufs-weather-model/wiki/Graduate-Student-Test%3A-Increasing-the-Number-of-Cloud-Condensation-Nuclei) |
+| [Latest](https://ufs-weather-model.readthedocs.io/en/release-public-v1/)   | Latest version on the release-public-v1 branch - may include gaps, inconsistencies, and errors. This is the version currently used in the [Getting Started](https://github.com/ufs-community/ufs-weather-model/wiki/Getting-Started) section and [Graduate Student Test](https://github.com/ufs-community/ufs-weather-model/wiki/Graduate-Student-Test%3A-Weather-Model-CCN-Experiment) |
+| Tag 1.0.0 | Version that should be used in the future for the [Getting Started](https://github.com/ufs-community/ufs-weather-model/wiki/Getting-Started) section and [Graduate Student Test](https://github.com/ufs-community/ufs-weather-model/wiki/Graduate-Student-Test%3A-Weather-Model-CCN-Experiment) |
 
 You can also get expert help through a user support forum set up specifically for the UFS Weather Model.
 
