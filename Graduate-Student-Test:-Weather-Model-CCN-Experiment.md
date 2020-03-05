@@ -1,6 +1,6 @@
 ## Test Description
 
-This test assesses how easy it is to access, run, modify a configuration file to change a physics parameter, re-run the code and then compare results for the UFS Weather Model. It is an example of a code usability evaluation following the "[graduate student test](https://ufscommunity.org/#/science/gst)" protocol developed for the [Unified Forecast System (UFS)](https://ufscommunity.org/index.html). 3 hours are allotted for this test.
+This test assesses how easy it is to access and run a UFS code, modify a configuration file to change a physics parameter, re-run the code and then compare results for the UFS Weather Model. It is an example of a code usability evaluation following the "[graduate student test](https://ufscommunity.org/#/science/gst)" protocol developed for the [Unified Forecast System (UFS)](https://ufscommunity.org/index.html). 3 hours are allotted for this test.
 
 There is a brief description of the model code in the [UFS Weather Model User's Guide](https://ufs-weather-model.readthedocs.io/en/release-public-v1/), and pointers to additional documentation. 
 
