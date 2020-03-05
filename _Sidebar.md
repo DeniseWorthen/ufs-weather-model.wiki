@@ -9,7 +9,7 @@
 &nbsp;&nbsp;[[4 Run the Test Case|Getting Started#4-run-the-test-case]]<br>
 &nbsp;&nbsp;[[5 Check Your Results|Getting Started#5-check-your-results]]<br>
 
-**[[Graduate Student Test: Increasing the Number of Cloud Condensation Nuclei]]**
+**[[Graduate Student Test: Weather Model CCN Experiment]]**
 
 **[[Developer Information]]**
 * [[Announcements|Developer Information#Announcements]]
