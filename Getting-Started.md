@@ -27,12 +27,12 @@ Note that working directories are often non-backed up file systems. If you are m
 ### Clone the ufs-weather-model repositories
 
 You can now clone the ufs-weather-model repository. 
-You will be using a tag called `ufs-v1.0.0.beta01` on a branch called `release/public-v1`:
+You will be using a tag called `ufs-v1.0.0` on a branch called `release/public-v1`:
 
 ```
 % git clone https://github.com/ufs-community/ufs-weather-model.git ufs-weather-model
 % cd ufs-weather-model
-% git checkout ufs-v1.0.0.beta01
+% git checkout ufs-v1.0.0
 % git submodule update --init --recursive
 ```
 This tag has been tested with the example used in this section. If you would like to work with the head of the development branch, which has the very latest code changes, you can replace the tag in the checkout command with `develop`. This code may not be fully tested or work with this example. To get the latest changes on the `release/public-v1` branch, replace the tag with this branch name. 
