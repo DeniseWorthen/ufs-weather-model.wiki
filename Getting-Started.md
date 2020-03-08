@@ -130,17 +130,16 @@ If the run is successful you'll find output files named dynf\*\*\*.nc (dynamics 
 
 There are several NetCDF visualization tools, such as [Ncview](http://meteora.ucsd.edu/~pierce/ncview_home_page.html), [NCL](https://www.ncl.ucar.edu/), [Ferret](https://ferret.pmel.noaa.gov/Ferret/), and [Panoply](https://www.giss.nasa.gov/tools/panoply/). 
 
-We have provided a NCL script that plots 2m Temperature (tmp2m) and Total Precipitation (tprcp) at 24h. 
+We have provided a NCL script that plots 2m Temperature (tmp2m) and Total Precipitation (tprcp) at 24h. You can download it locally at:
+[https://raw.githubusercontent.com/wiki/ufs-community/ufs-weather-model/tools/plot_ufs_phyf.ncl](https://raw.githubusercontent.com/wiki/ufs-community/ufs-weather-model/tools/plot_ufs_phyf.ncl)
 
 To use NCL, load the following modulefiles:
 
 | System    | Modules                                                      |
 | --------- | ------------------------------------------------------------ |
-| Cheyenne  | ```module load intel/18.0.5 ncl/6.6.2```                                  |
+| Cheyenne  | ```module load intel/18.0.5 ncl/6.6.2```                     |
 | Stampede2 | ```module load ncl_ncarg/6.3.0```                            |
 | Hera      | ```module load ncl/6.5.0```                                  |
-
-​[https://raw.githubusercontent.com/wiki/ufs-community/ufs-weather-model/tools/plot_ufs_phyf.ncl](https://raw.githubusercontent.com/wiki/ufs-community/ufs-weather-model/tools/plot_ufs_phyf.ncl)
 
 Execute the following commands to get and run the script.
 
