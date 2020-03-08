@@ -51,7 +51,9 @@ The starting point for downloading and building prerequisite libraries is the [N
 
 ### Compiling 
 
-See the [UFS Weather Model User's Guide section called "Building and Running the UFS Weather Model"](https://ufs-weather-model.readthedocs.io/en/ufs-v1.0.0/BuildingAndRunning.html) for instructions on how to compile the model. You will need to first set paths to the prerequisite libraries so that the compiler can find them. Note that if you are on a pre-configured platform, you can use modulefiles to do this, but if you are not, you will need to set the paths manually. The User's Guide section has instructions for both.
+For some platforms, the instructions on the NCEPLIBS-external wiki page and README files extend through compilation of the Weather Model.
+
+If that's not the case for your platform, see the [UFS Weather Model User's Guide section called "Building and Running the UFS Weather Model"](https://ufs-weather-model.readthedocs.io/en/ufs-v1.0.0/BuildingAndRunning.html) for instructions on how to compile the model. You will need to first set paths to the prerequisite libraries so that the compiler can find them. Note that if you are on a pre-configured platform, you can use modulefiles to do this, but if you are not, you will need to set the paths manually. The User's Guide section has instructions for both.
 
 ## 3 Download a Test Case
 
@@ -101,7 +103,7 @@ You will need to edit placeholders in the template file.
 | \_\_ACCOUNT\_\_              | Project or group identifier                                  |
 | \_\_QUEUE\_OR\_QOS\_\_       | Queue or Quality of Service (e.g. regular, debug)            |
 | \_\_PATH\_TO\_MODULEFILE\_\_ | Path to modulefile                                           |
-| \_\_MODULEFILE\_\_           | Modulefile used to setup run (often the modufile used when [Compiling](#Compiling)) |
+| \_\_MODULEFILE\_\_           | Modulefile used to setup run (often the modulefile used when compiling ) |
 | \_\_MPIEXEC\_\_              | Program executing MPI processes (e.g. mpiexec, mpiexec_mpt, mpirun, aprun) |
 
 Once this is done you can submit the job. The instructions for each type of job scheduler are below.
