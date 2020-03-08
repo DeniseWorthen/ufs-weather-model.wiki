@@ -69,7 +69,7 @@ Executing the following commands will untar the test case into a directory named
 
 This test case will run a global C96 grid configuration for a 24 hour forecast period.
 
-Note that downloading this test case is not necessary when running an application that includes the Common Infrastructure for Modeling Earth (CIME) workflow. For example, the [Medium-Range Weather Application](https://github.com/ufs-community/ufs-mrweather-app/wiki), which uses CIME, will retrieve input files for you.
+Note that downloading this test case is not necessary when running an application that includes the Common Infrastructure for Modeling Earth (CIME) workflow. For example, the [Medium-Range Weather Application](https://github.com/ufs-community/ufs-mrweather-app/wiki), which uses CIME, can download input files for you.
 
 ## 4 Run the Test Case
 
