@@ -128,11 +128,21 @@ If the run is successful you'll find output files named dynf\*\*\*.nc (dynamics 
 
 ## 5 Check Your Results
 
-There are several netcdf visualization tools, such as [Ncview](http://meteora.ucsd.edu/~pierce/ncview_home_page.html), [NCL](https://www.ncl.ucar.edu/), [Ferret](https://ferret.pmel.noaa.gov/Ferret/), and [Panoply](https://www.giss.nasa.gov/tools/panoply/).
+There are several NetCDF visualization tools, such as [Ncview](http://meteora.ucsd.edu/~pierce/ncview_home_page.html), [NCL](https://www.ncl.ucar.edu/), [Ferret](https://ferret.pmel.noaa.gov/Ferret/), and [Panoply](https://www.giss.nasa.gov/tools/panoply/). 
 
-For simplicity the following NCL script is available. By default, this script plots 2m Temperature (tmp2m) and Total Precipitation (tprcp) at 24h.
+We have provided a NCL script that plots 2m Temperature (tmp2m) and Total Precipitation (tprcp) at 24h. 
 
-​	[https://raw.githubusercontent.com/wiki/ufs-community/ufs-weather-model/tools/plot_ufs_phyf.ncl](https://raw.githubusercontent.com/wiki/ufs-community/ufs-weather-model/tools/plot_ufs_phyf.ncl)
+To use NCL, load the following modulefiles:
+
+| System    | Modules                                                      |
+| --------- | ------------------------------------------------------------ |
+| Cheyenne  | ```module load intel/18.0.5 ncl/6.6.2```                                  |
+| Stampede2 | ```module load ncl_ncarg/6.3.0```                            |
+| Hera      | ```module load ncl/6.5.0```                                  |
+
+​[https://raw.githubusercontent.com/wiki/ufs-community/ufs-weather-model/tools/plot_ufs_phyf.ncl](https://raw.githubusercontent.com/wiki/ufs-community/ufs-weather-model/tools/plot_ufs_phyf.ncl)
+
+Execute the following commands to get and run the script.
 
 ```
 % cd <run_directory>
@@ -140,7 +150,7 @@ For simplicity the following NCL script is available. By default, this script pl
 % ncl plot_ufs_phyf.ncl
 ```
 
-For reference and comparison, two example plots are below. They are consistent with the tag `ufs-v1.0.0.beta01`. Your results may look different if you are using a different branch or tag. 
+For reference and comparison, two example plots are below. They are consistent with the tag `ufs-v1.0.0`. Your results may look different if you are using a different branch or tag. 
 
 <table>
   <td><a href="images/ufs-weather-model_tmp2m_24h.png"><img src="images/ufs-weather-model_tmp2m_24h.png" alt="2M Air Temperature"></a></td>
