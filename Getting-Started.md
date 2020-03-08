@@ -55,7 +55,7 @@ See the [UFS Weather Model User's Guide section called "Building and Running the
 
 ## 3 Download a Test Case
 
-A prepared case can be downloaded from the NOAA Environmental Modeling Center ftp server. Please download and untar the prepared case in your working directory. 
+A prepared case can be downloaded from the NOAA Environmental Modeling Center ftp server. Download and untar the prepared case in your working directory. 
 
 ​	[https://ftp.emc.ncep.noaa.gov/EIB/UFS/simple-test-case.tar.gz](https://ftp.emc.ncep.noaa.gov/EIB/UFS/simple-test-case.tar.gz)
 
@@ -86,7 +86,7 @@ If your computing system includes a [job scheduler](#Systems-with-Job-Schedulers
 
 If your system includes a job scheduler then run the prepared global C96 test on 8 mpi tasks via submission to the job scheduler.
 
-If you are not already set up to this, you can download an appropriate template file based on your job scheduler.
+If you are not already set up for this, you can download an appropriate template file based on your job scheduler.
 
 | Job Scheduler | Template                                                     |
 | ------------- | ------------------------------------------------------------ |
