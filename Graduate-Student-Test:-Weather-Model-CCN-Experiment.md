@@ -93,14 +93,6 @@ Another option for looking at the difference is to use [NCL](https://www.ncl.uca
 You can download the script here:<br>
 [https://raw.githubusercontent.com/wiki/ufs-community/ufs-weather-model/tools/plot_ufs_phyf_diff.ncl](https://raw.githubusercontent.com/wiki/ufs-community/ufs-weather-model/tools/plot_ufs_phyf_diff.ncl)
 
-To use NCL, load the following modulefiles:
-
-| System    | Modules                                                      |
-| --------- | ------------------------------------------------------------ |
-| Cheyenne  | ```module load intel/18.0.5 ncl/6.6.2```                                  |
-| Stampede2 | ```module load ncl_ncarg/6.3.0```                            |
-| Hera      | ```module load ncl/6.5.0```                                  |
-
 To run this NCL script execute the following commands. This script will produce png files for each variable being plotted.
 
 ```
