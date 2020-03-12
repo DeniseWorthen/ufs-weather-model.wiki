@@ -1,5 +1,28 @@
 # Announcements
 
+### ufs-weather-model repository update 20200311
+Following code changes ([#80](https://github.com/ufs-community/ufs-weather-model/pull/80)) were committed to ufs-weather-model and its submodules.
+* fix the issue with NaN values in the halo region of the dissipation estimate (used for SKEB) in the FV3-SAR application.(fv3 dycore issue [#7](https://github.com/NOAA-EMC/GFDL_atmos_cubed_sphere/pull/7)
+* fix omp bug in atmos_model.F90
+
+No results change from the code changes. Regression test passed on hera, cray and dell.
+
+| Repository | ufs-weather-model |fv3atm | ccpp physics | ccpp framework| fv3 dycore |ww3 | fms | nems |prod util| stochastic physics|  
+| --- | --- | --- |--- |--- |--- |--- |--- |--- |--- |--- | 
+| revision number |0a88706| fc9a4c2 |e7909b4  |e772109|371a29a|db2c794|708b8d5|044400a|1c96952|1745422 |   
+
+### ufs-weather-model repository update 20200306
+Following code changes ([#72](https://github.com/ufs-community/ufs-weather-model/pull/72)) were committed to ufs-weather-model and its submodules.
+*  Minor changes in RAS, MG3, SHOC and new suite definition files under ccpp/suites that can be used to run RAS, MG3, SHOC.
+*  Updates to the physics driver (both IPD and CCPP) for wave coupling to the atmosphere
+*  New capability to read and use lake fraction in the orography data to identify lakes and ocean if the data is presented.
+* A two way coupled fv3-ww3 test added to regression test suite.
+
+Due to these changes, new baseline (develop-20200227) was created on hera, cray and dell. Regression test passed on these platforms.
+| Repository | ufs-weather-model |fv3atm | ccpp physics | ccpp framework| fv3 dycore |ww3 | fms | nems |prod util| stochastic physics|  
+| --- | --- | --- |--- |--- |--- |--- |--- |--- |--- |--- | 
+| revision number |efd63fb0| 38a495ee |e7909b4  |e772109|db3acfb|db2c794|708b8d5|044400a|1c96952|1745422 |   
+
 ### ufs-weather-model repository update 20200219
 Following code changes ([#56](https://github.com/ufs-community/ufs-weather-model/pull/56)) were committed to ufs-weather-model and its submodules.  
 * Dry mass fixer for IAU (fv3atm issue [#59](https://github.com/NOAA-EMC/fv3atm/issues/59)). The fv3_iau test is updated to use this option. 
