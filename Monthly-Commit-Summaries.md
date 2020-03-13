@@ -1,6 +1,6 @@
 ### March, 2020
 
-11: fix the issue with NaN values in the halo region of the dissipation estimate and fix imp error in atmos_model.F90.
+11: fix the issue with NaN values in the halo region of the dissipation estimate and fix imp error in atmos_model.F90.  
 6: Add atm-wav coupling capability, updates in IPD/CCPP RAS, MG3 and SHOC and changes in mask attached to atm grid for coupled fields.
 
 ### February, 2020  
