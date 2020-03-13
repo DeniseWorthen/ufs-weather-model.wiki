@@ -1,3 +1,8 @@
+### March, 2020
+
+11: fix the issue with NaN values in the halo region of the dissipation estimate and fix imp error in atmos_model.F90.
+6: Add atm-wav coupling capability, updates in IPD/CCPP RAS, MG3 and SHOC and changes in mask attached to atm grid for coupled fields.
+
 ### February, 2020  
 
 19: iau dry max fixer (fv3atm issue #59), update coupled field names in fv3 (fv3atm issue #54), and Update WW3 to the latest revision with OpenMp b4b.  
