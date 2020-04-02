@@ -1,5 +1,30 @@
 # Announcements
 
+### ufs-weather-model repository update 20200327
+Following code changes ([#91](https://github.com/ufs-community/ufs-weather-model/pull/91)) were committed to ufs-weather-model and its submodules.
+*  updates of the IPD and CCPP code to regain bit-for-bit identical results for coupled model runs. 
+
+No results change from the code changes. Regression test passed on hera, cray and dell.
+
+| Repository | ufs-weather-model |fv3atm | ccpp physics | ccpp framework| fv3 dycore |ww3 | fms | nems |prod util| stochastic physics|  
+| --- | --- | --- |--- |--- |--- |--- |--- |--- |--- |--- | 
+| revision number |db103ca | 083dc6c | efb68b5 | d32b965|371a29a|db2c794|708b8d5|6a4254b|1c96952 |1745422 | 
+
+
+### ufs-weather-model repository update 20200319
+Following code changes ([#84](https://github.com/ufs-community/ufs-weather-model/pull/84)) were committed to ufs-weather-model and its submodules.  
+* ccpp-framework: bugfixes for handling optional arguments (no impact on current setup); bugfix for debug messages (no impact on current setup)
+* ccpp-physics: GFSv16 physics updates; add moninedmf_hafs; scientific documentation for NoahMP and satmedmfvdifq; bugfix for threading (avoid dead lock) when calculating Thompson MP lookup tables; addition of radar reflectivity reset switch for Thompson MP; bugfix for non-aerosol Thompson runs; fractional landmask changes; CCPP version of RAS, updates to shoc and MG; bugfixes when levr < levs
+* NEMS: selective merge of ufs-public release hotfix for OpenMPI 
+* fv3atm: fractional landmask changes; hera.gnu build target for old gmake CCPP build
+* ufs-weather-model: hera.gnu build target with regression test config rt_gnu.conf (same as used on Cheyenne); the initial version uses the UFS public release v1.0.0 NCEPLIBS; re-enable IPD REPRO, CCPP REPRO, CCPP PROD regression tests on hera and dell; IPD REPRO and CCPP REPRO are bit-for-bit identical bugfixes for some CCPP regression tests (IAU dry mass fixer);
+addition of two-way coupled CCPP regression tests; removal of old IPD Thompson test, addition of several debug tests (Thompson non-aero and GSD suite) to cover more physics options in DEBUG mode; change logic in rt.sh that COMPILE or APPBUILD lines without a machine name are executed on all machines (similar to what is done for the RUN lines)
+
+Due to these changes, new baseline (develop-20200317) was created on hera, cray and dell. Regression test passed on these platforms.
+| Repository | ufs-weather-model |fv3atm | ccpp physics | ccpp framework| fv3 dycore |ww3 | fms | nems |prod util| stochastic physics|  
+| --- | --- | --- |--- |--- |--- |--- |--- |--- |--- |--- | 
+| revision number |44604a0| 515a83f |3d45390  |d32b965|371a29a|db2c794|708b8d5|6a4254b|1c96952|1745422 |  
+
 ### ufs-weather-model repository update 20200311
 Following code changes ([#80](https://github.com/ufs-community/ufs-weather-model/pull/80)) were committed to ufs-weather-model and its submodules.
 * fix the issue with NaN values in the halo region of the dissipation estimate (used for SKEB) in the FV3-SAR application.(fv3 dycore issue [#7](https://github.com/NOAA-EMC/GFDL_atmos_cubed_sphere/pull/7)
