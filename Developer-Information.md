@@ -1,5 +1,28 @@
 # Announcements
 
+### ufs-weather-model repository update 20200411
+Following code changes ([#83](https://github.com/ufs-community/ufs-weather-model/pull/83)) were committed to ufs-weather-model and its submodules.
+- add the options for IN/CCN activation: iccn=1 for climatological IN/CCN, and iccn=2 for MERRA2aersol (iccn=0 is for temperature dependence)
+- add an option to enable RRTMg aerosol attenuation to be determined from prescribed MERRA2 climatology
+- add aerosol optical depth outputs for total, dust, blackcarbon, organic carbon, sulfate, and sea salt
+- add 3 aerosol regression tests.
+
+Above changes altered some baseline results. New baseline develop-200323 was generated. Regression test passed on hera, cray and dell.
+
+| Repository | ufs-weather-model |fv3atm | ccpp physics | ccpp framework| fv3 dycore |ww3 | fms | nems |prod util| stochastic physics|  
+| --- | --- | --- |--- |--- |--- |--- |--- |--- |--- |--- | 
+| revision number |7c3cdca | 9b5a420 | b5765fc | d32b965|80ce8ce |db2c794|708b8d5|6a4254b|1c96952 |1745422 |
+
+### ufs-weather-model repository update 20200409
+Following code changes ([#83](https://github.com/ufs-community/ufs-weather-model/pull/83)) were committed to ufs-weather-model and its submodules.
+* Regional BC blending and BCs into GSI
+Above changes do not alter baseline. But the regional control test has the option write_restart_with_bcs turned on to write out the boundary conditions into restart files.  Regression test passed on hera, cray and dell.
+
+| Repository | ufs-weather-model |fv3atm | ccpp physics | ccpp framework| fv3 dycore |ww3 | fms | nems |prod util| stochastic physics|  
+| --- | --- | --- |--- |--- |--- |--- |--- |--- |--- |--- | 
+| revision number |7097078 | 7c3eade | efb68b5 | d32b965|80ce8ce |db2c794|708b8d5|6a4254b|1c96952 |1745422 |
+
+
 ### ufs-weather-model repository update 20200327
 Following code changes ([#91](https://github.com/ufs-community/ufs-weather-model/pull/91)) were committed to ufs-weather-model and its submodules.
 *  updates of the IPD and CCPP code to regain bit-for-bit identical results for coupled model runs. 
