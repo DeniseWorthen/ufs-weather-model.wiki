@@ -1,5 +1,36 @@
 # Announcements
 
+### ufs-weather-model repository update 20200422
+Following code changes ([#105](https://github.com/ufs-community/ufs-weather-model/pull/105)) were committed to ufs-weather-model and its submodules.
+
+Port the ufs-weather-model to Orion.
+
+Orion baseline is generated. There is no impact on the results on hera, cray and dell.
+
+| Repository | ufs-weather-model |fv3atm | ccpp physics | ccpp framework| fv3 dycore |ww3 | fms | nems |prod util| stochastic physics|  
+| --- | --- | --- |--- |--- |--- |--- |--- |--- |--- |--- | 
+| revision number |8baa79d |  f908c18 | c7c922f | 4b9cd89|38d1f33 |19f3126|708b8d5|c140905|ca171b9 |1745422 |
+
+### ufs-weather-model repository update 20200417
+Following code changes ([#102](https://github.com/ufs-community/ufs-weather-model/pull/102)) were committed to ufs-weather-model and its submodules.
+- for macOS with LLVM clang, turn off OpenMP (from UFS public release)
+- switch to Intel 18 on wcoss_cray
+- new regression tests with RRTMGP using current control as basis
+- required cmake version now 3.0, set project to avoid annoying cmake warnings
+- update GNU compiler on Cheyenne to 9.1.0 (required for RRTMGP, which uses Fortran 2008 standards that are not supported in GNU 8.3.0)
+- build system improvement: get CCPP kind and type definitions from CCPP framework
+- adjust formatting in tests/rt.conf
+- make definition of RTPWD on cheyenne consistent with hera
+- support for SECC's S4 , including update submodule pointer for NEMS -> NCEPLIBS-pyprodutil
+- update of submodule pointer for WW3 to NOAA-EMC/WW3@7ca6e5a (required for using Intel 18 on wcoss_cray)
+
+Above changes altered some baseline results. New baseline develop-200413 was generated. Regression test passed on hera, cray and dell.
+
+| Repository | ufs-weather-model |fv3atm | ccpp physics | ccpp framework| fv3 dycore |ww3 | fms | nems |prod util| stochastic physics|  
+| --- | --- | --- |--- |--- |--- |--- |--- |--- |--- |--- | 
+| revision number |3b16cad | 92a1b38 | c7c922f | 4b9cd89|38d1f33 |db2c794|708b8d5|8e1f15c|ca171b9 |1745422 |
+
+
 ### ufs-weather-model repository update 20200411
 Following code changes ([#83](https://github.com/ufs-community/ufs-weather-model/pull/83)) were committed to ufs-weather-model and its submodules.
 - add the options for IN/CCN activation: iccn=1 for climatological IN/CCN, and iccn=2 for MERRA2aersol (iccn=0 is for temperature dependence)
