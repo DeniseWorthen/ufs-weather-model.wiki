@@ -16,7 +16,7 @@ Following code changes ([#105](https://github.com/ufs-community/ufs-weather-mode
 
 Port the ufs-weather-model to Orion.
 
-Due to ww3 repository update, new baseline was created. Regression passed on the results on orion, hera, cray and dell.
+Due to ww3 repository update, new baseline was created. The regression test atmosphere history files generated on Orion are identical to those generated on hera. Regression passed on the results on orion, hera, cray and dell.
 
 | Repository | ufs-weather-model |fv3atm | ccpp physics | ccpp framework| fv3 dycore |ww3 | fms | nems |prod util| stochastic physics|  
 | --- | --- | --- |--- |--- |--- |--- |--- |--- |--- |--- | 
