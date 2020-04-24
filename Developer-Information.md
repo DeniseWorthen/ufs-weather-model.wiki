@@ -1,11 +1,22 @@
 # Announcements
 
+### ufs-weather-model repository update 20200423
+Following code changes ([#107](https://github.com/ufs-community/ufs-weather-model/pull/107)) were committed to ufs-weather-model and its submodules.
+
+Completely remove the dynamic CCPP from the ufs-weather-model and all its submodules.
+
+The changes do not alter baseline results. RT passed on hera, cray, dell and Orion.
+
+| Repository | ufs-weather-model |fv3atm | ccpp physics | ccpp framework| fv3 dycore |ww3 | fms | nems |prod util| stochastic physics|  
+| --- | --- | --- |--- |--- |--- |--- |--- |--- |--- |--- | 
+| revision number |ce9fefb |aac9ff9 | 20d7e9d | 092c293|f9d4483 |19f3126|708b8d5|f773d9f|ca171b9 |1745422 |
+
 ### ufs-weather-model repository update 20200422
 Following code changes ([#105](https://github.com/ufs-community/ufs-weather-model/pull/105)) were committed to ufs-weather-model and its submodules.
 
 Port the ufs-weather-model to Orion.
 
-Orion baseline is generated. There is no impact on the results on hera, cray and dell.
+Due to ww3 repository update, new baseline was created. Regression passed on the results on orion, hera, cray and dell.
 
 | Repository | ufs-weather-model |fv3atm | ccpp physics | ccpp framework| fv3 dycore |ww3 | fms | nems |prod util| stochastic physics|  
 | --- | --- | --- |--- |--- |--- |--- |--- |--- |--- |--- | 
