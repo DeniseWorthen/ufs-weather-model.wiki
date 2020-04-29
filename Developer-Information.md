@@ -1,5 +1,21 @@
 # Announcements
 
+### ufs-weather-model repository update 20200428
+Following code changes ([#108](https://github.com/ufs-community/ufs-weather-model/pull/108)) were committed to ufs-weather-model and its submodules.
+
+- add CHSP from GFSv16 package to gfsphysics and ccpp/physics
+- add capability to output global_latlon to netcdf file, new RT tests are added
+- add land surface model information to the history file, post lib is updated to 8.0.6
+- Add CCN-IN followup bugfix in GFS_typedefs.F90
+- Bugfix for Intel 18 on wcoss_cray, remove Intel 16 options for gaea
+- CMEPS related changes in NEMS and FV3 including the coupled field name changes, time stamp in the dump files
+
+Due to the changes in CHSP, new baselines were generated on all the supported platforms. RT passed on hera, cray, dell and Orion.
+
+| Repository | ufs-weather-model |fv3atm | ccpp physics | ccpp framework| fv3 dycore |ww3 | fms | nems |prod util| stochastic physics|  
+| --- | --- | --- |--- |--- |--- |--- |--- |--- |--- |--- | 
+| revision number |d202a02 | bc9aa3b| 4944892|092c293|f9d4483 |19f3126|708b8d5|82138ff|ca171b9 |1745422 |
+
 ### ufs-weather-model repository update 20200423
 Following code changes ([#107](https://github.com/ufs-community/ufs-weather-model/pull/107)) were committed to ufs-weather-model and its submodules.
 
