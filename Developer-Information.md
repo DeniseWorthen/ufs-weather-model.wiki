@@ -1,5 +1,19 @@
 # Announcements
 
+### ufs-weather-model repository update 20200504
+Following code changes ([#96](https://github.com/ufs-community/ufs-weather-model/pull/96)) were committed to ufs-weather-model and its submodules.
+
+- Updates to cellular automata stochastic physics.
+- Updates to coupling to convection.
+- Added possibility to run global and sub-grid CA
+- Added a new CA regression test. 
+
+The changes have no impact on current regression tests, three new CA test results were added to current baseline (develop-20200424). RT passed on hera, cray, dell and Orion.
+
+| Repository | ufs-weather-model |fv3atm | ccpp physics | ccpp framework| fv3 dycore |ww3 | fms | nems |prod util| stochastic physics|  
+| --- | --- | --- |--- |--- |--- |--- |--- |--- |--- |--- | 
+| revision number |6585dd5 | e8fd6ee | 25a72ec |092c293|f9d4483 |19f3126|708b8d5|82138ff|ca171b9 |987f5a2 |
+
 ### ufs-weather-model repository update 20200428
 Following code changes ([#108](https://github.com/ufs-community/ufs-weather-model/pull/108)) were committed to ufs-weather-model and its submodules.
 
@@ -10,7 +24,7 @@ Following code changes ([#108](https://github.com/ufs-community/ufs-weather-mode
 - Bugfix for Intel 18 on wcoss_cray, remove Intel 16 options for gaea
 - CMEPS related changes in NEMS and FV3 including the coupled field name changes, time stamp in the dump files
 
-Due to the changes in CHSP, new baselines were generated on all the supported platforms. RT passed on hera, cray, dell and Orion.
+Due to the changes in CHSP, new baselines were generated on all the supported platforms (develop-20200424). RT passed on hera, cray, dell and Orion.
 
 | Repository | ufs-weather-model |fv3atm | ccpp physics | ccpp framework| fv3 dycore |ww3 | fms | nems |prod util| stochastic physics|  
 | --- | --- | --- |--- |--- |--- |--- |--- |--- |--- |--- | 
