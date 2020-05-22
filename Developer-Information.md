@@ -1,5 +1,63 @@
 # Announcements
 
+### ufs-weather-model repository update 20200513
+Following code changes ([#113](https://github.com/ufs-community/ufs-weather-model/pull/113)) were committed to ufs-weather-model and its submodules.
+ 
+* Bring hotfixes for ccpp-framework and ccpp-physics from release/public-v4 back to master, including:
+    * Move ccpp_prebuild from build scripts to CMakeLists.txt  
+    * Add find_package(Python) to CMakeLists.txt
+    *  Update to compile scripts and top-level CMakeLists.txt for not specifying suites for CCPP
+    *  Update of regional tests to reflect changes in suite definition files
+    *  Use cmake 3.16.1 on hera
+    *  Require cmake 3.15 or later in top-level CMakeLists.txt
+    *  Bugfix in tests/fv3_conf/ccpp_regional_run.IN
+    *  Python 3 compatibility for tests/abort_dep_tasks.py
+
+Due to the fix in ccpp_regional_run.IN, the baseline results were changed. New baseline develop-20200512 was created. Regression test passed on dell, cray, hera and orion.
+
+| Repository | ufs-weather-model |fv3atm | ccpp physics | ccpp framework| fv3 dycore |ww3 | fms | nems |prod util| stochastic physics|  
+| --- | --- | --- |--- |--- |--- |--- |--- |--- |--- |--- | 
+| revision number |e661c03 | 6590d4bd |66376d5 |7c3673d |15c615f | 19f3126| 708b8d5|19844f9|ca171b9 |4b57c7c |
+
+### ufs-weather-model repository update 20200511
+Following code changes ([#113](https://github.com/ufs-community/ufs-weather-model/pull/113)) were committed to ufs-weather-model and its submodules.
+ 
+- Bring hotfixes for ccpp-framework and ccpp-physics from release/public-v4 back to master, including:
+* Update CCPP version number from 3 to 4
+* gfsphysics/GFS_layer/GFS_physics_driver.F90: update comment on location of code in CCPP
+* Add no_nsst CCPP suites from public release
+* Bugfixes for CCPP: check for and correct syntax of \htmlinclude lines
+
+There is no impact on baseline results. 
+
+| Repository | ufs-weather-model |fv3atm | ccpp physics | ccpp framework| fv3 dycore |ww3 | fms | nems |prod util| stochastic physics|  
+| --- | --- | --- |--- |--- |--- |--- |--- |--- |--- |--- | 
+| revision number |237388e | 2418b18 | 91a0dd9 |092c293|07991bb |19f3126|708b8d5|82138ff|ca171b9 |987f5a2 |
+
+
+### ufs-weather-model repository update 20200508
+Following code changes ([#119](https://github.com/ufs-community/ufs-weather-model/pull/119)) were committed to ufs-weather-model and its submodules.
+ 
+- Bugfixes from public release
+
+There is no impact on baseline results. 
+
+| Repository | ufs-weather-model |fv3atm | ccpp physics | ccpp framework| fv3 dycore |ww3 | fms | nems |prod util| stochastic physics|  
+| --- | --- | --- |--- |--- |--- |--- |--- |--- |--- |--- | 
+| revision number |95fcb7c01 | 63658ed6 | 25a72ec |092c293|f9d4483 |19f3126|708b8d5|82138ff|ca171b9 |987f5a2 |
+
+
+### ufs-weather-model repository update 20200506
+Following code changes ([#117](https://github.com/ufs-community/ufs-weather-model/pull/117)) were committed to ufs-weather-model and its submodules.
+
+-Remove all IPD and all REPRO tests from rt.conf 
+
+There is no impact on baseline results. 
+
+| Repository | ufs-weather-model |fv3atm | ccpp physics | ccpp framework| fv3 dycore |ww3 | fms | nems |prod util| stochastic physics|  
+| --- | --- | --- |--- |--- |--- |--- |--- |--- |--- |--- | 
+| revision number |8b0d9b77 | e8fd6ee | 25a72ec |092c293|f9d4483 |19f3126|708b8d5|82138ff|ca171b9 |987f5a2 |
+
 ### ufs-weather-model repository update 20200504
 Following code changes ([#96](https://github.com/ufs-community/ufs-weather-model/pull/96)) were committed to ufs-weather-model and its submodules.
 
