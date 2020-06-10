@@ -14,7 +14,6 @@
 **[[Developer Information]]**
 * [[Announcements|Developer Information#Announcements]]
 * [[Commit Queue]]
-* [[Monthly Commit Summaries]]
 
 **[[Regression Test Policy for Weather Model Platforms and Compilers]]** 
 
