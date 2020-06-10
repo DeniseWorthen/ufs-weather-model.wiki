@@ -1,5 +1,57 @@
 # Announcements
 
+### ufs-weather-model repository update 20200604
+Following code changes ([#94](https://github.com/ufs-community/ufs-weather-model/pull/94)) were committed to ufs-weather-model and its submodules.
+
+* Add a new regression test that uses the HWRF versions of saSAS deep and shallow convection
+* Update how the sutils module is loaded on hera and jet
+* Unit testing branch
+* Butterfly effect branch (changes in GFDL_atmos_cubed_sphere only)
+
+Due to the changes in the ccpp-physics PR NCAR/ccpp-physics#423, the baseline results were changed for fv3_ccpp_regional_c768 and fv3_ccpp_stretched_nest. New baseline develop-20200603 was created. Regression test passed on dell, cray, hera and orion.
+
+| Repository | ufs-weather-model |fv3atm | ccpp physics | ccpp framework| fv3 dycore |ww3 | fms | nems |prod util| stochastic physics|  
+| --- | --- | --- |--- |--- |--- |--- |--- |--- |--- |--- | 
+| revision number |1150bf5 |  def9be1 | 6a6dd2c | d31bdb7 |66c8df2 | 19f3126| 708b8d5|cec5a08|ca171b9 |12a4dc6 |
+
+### ufs-weather-model repository update 20200602
+Following code changes ([#140](https://github.com/ufs-community/ufs-weather-model/pull/140), [#139](https://github.com/ufs-community/ufs-weather-model/pull/139)) were committed to ufs-weather-model and its submodules.
+
+* tests/rt_gnu.conf: turn off IPD tests, no longer working on Cheyenne with GNU compiler (segmentation fault)
+* update of jet modulefile and correction of cmake name from jet to jet.intel (to match gnumake)
+* update stampede config, remove cheyenne.pgi config, bugfixes for Python3 on stampede
+* check version of GNU compiler
+* submit compile jobs with ecflow to batch system instead of running them on front end nodes
+
+The changes does not have any impact on regression tests on any of the tier-1 supported platforms. 
+
+| Repository | ufs-weather-model |fv3atm | ccpp physics | ccpp framework| fv3 dycore |ww3 | fms | nems |prod util| stochastic physics|  
+| --- | --- | --- |--- |--- |--- |--- |--- |--- |--- |--- | 
+| revision number |a0c27d8 | 37eaf56 |e913eed |7c3673d |15c615f | 19f3126| 708b8d5|19844f9|ca171b9 |4b57c7c |
+
+
+### ufs-weather-model repository update 20200529
+Following code changes ([#136](https://github.com/ufs-community/ufs-weather-model/pull/136)) were committed to ufs-weather-model and its submodules.
+
+Fix job card after Orion post maintenance on 20200526.
+
+There is no impact on current regression test. Regression test passed on dell, cray, hera and orion.
+
+| Repository | ufs-weather-model |fv3atm | ccpp physics | ccpp framework| fv3 dycore |ww3 | fms | nems |prod util| stochastic physics|  
+| --- | --- | --- |--- |--- |--- |--- |--- |--- |--- |--- | 
+| revision number | 82b56ace | 9868550c | e913eed | 7c3673d |15c615f | 19f3126| 708b8d5|19844f9|ca171b9 |4b57c7c |
+
+### ufs-weather-model repository update 20200527
+Following code changes ([#128](https://github.com/ufs-community/ufs-weather-model/pull/128)) were committed to ufs-weather-model and its submodules.
+*  initializing ice fluxes by PBL calculated values when fluxes from CICE are unavailable for atm-ocn-ice coupling
+* Add a separate array for internal ice temperature for fractional grid
+
+The code changes have no impact on current regression test. Regression test passed on dell, cray, hera and orion.
+
+| Repository | ufs-weather-model |fv3atm | ccpp physics | ccpp framework| fv3 dycore |ww3 | fms | nems |prod util| stochastic physics|  
+| --- | --- | --- |--- |--- |--- |--- |--- |--- |--- |--- | 
+| revision number |b6fea66 | 9868550c | e913eed | 7c3673d |15c615f | 19f3126| 708b8d5|19844f9|ca171b9 |4b57c7c |
+
 ### ufs-weather-model repository update 20200513
 Following code changes ([#113](https://github.com/ufs-community/ufs-weather-model/pull/113)) were committed to ufs-weather-model and its submodules.
  
