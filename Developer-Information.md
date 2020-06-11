@@ -1,6 +1,18 @@
 # Announcements
 
-### ufs-weather-model repository update 20200604
+### ufs-weather-model repository update 20200610
+Following code changes ([#58](https://github.com/ufs-community/ufs-weather-model/pull/58)) were committed to ufs-weather-model and its submodules.
+
+* To update FV3 dynamic core to the GFDL 201912 released version, the namelist files in ~parm should be revised due to the namelist changes for nesting
+* FMS is updated to GFDL 2020.02 tag
+
+Due to the updates in FMS io, the header info of atmos_daily files written out by FMS io are changed. The regional_768 test is switched to use write grid component to write out history files. There is no change on other output files. New baseline develop-20200608 was created. Regression test passed on dell, cray, hera and orion.
+
+| Repository | ufs-weather-model |fv3atm | ccpp physics | ccpp framework| fv3 dycore |ww3 | fms | nems |prod util| stochastic physics|  
+| --- | --- | --- |--- |--- |--- |--- |--- |--- |--- |--- | 
+| revision number | 9e3aedc | b4672ab  | 693d001 | d31bdb7 |3ff1ed2 | 19f3126| d34bb9f|cec5a08|ca171b9 |12a4dc6 |
+
+### ufs-weather-model repository update 20200605
 Following code changes ([#94](https://github.com/ufs-community/ufs-weather-model/pull/94)) were committed to ufs-weather-model and its submodules.
 
 * Add a new regression test that uses the HWRF versions of saSAS deep and shallow convection
@@ -12,7 +24,7 @@ Due to the changes in the ccpp-physics PR NCAR/ccpp-physics#423, the baseline re
 
 | Repository | ufs-weather-model |fv3atm | ccpp physics | ccpp framework| fv3 dycore |ww3 | fms | nems |prod util| stochastic physics|  
 | --- | --- | --- |--- |--- |--- |--- |--- |--- |--- |--- | 
-| revision number |1150bf5 |  def9be1 | 6a6dd2c | d31bdb7 |66c8df2 | 19f3126| 708b8d5|cec5a08|ca171b9 |12a4dc6 |
+| revision number | 1150bf5 | def9be1  | 6a6dd2c | d31bdb7 |66c8df2 | 19f3126| 708b8d5|cec5a08|ca171b9 |12a4dc6 |
 
 ### ufs-weather-model repository update 20200602
 Following code changes ([#140](https://github.com/ufs-community/ufs-weather-model/pull/140), [#139](https://github.com/ufs-community/ufs-weather-model/pull/139)) were committed to ufs-weather-model and its submodules.
