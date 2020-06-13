@@ -1,5 +1,20 @@
 # Announcements
 
+### ufs-weather-model repository update 20200612
+Following code changes ([#144](https://github.com/ufs-community/ufs-weather-model/pull/144)) were committed to ufs-weather-model and its submodules.
+
+Merge GFS.v16.0.4 physics updates to develop branch: 
+* Fixing a solar radiation bug in RRTMg
+* Tuning in samfdeepcnv.f to increase maximum cloud-base mass flux
+* Updates in vertical mixing in satmedmfvdifq.f
+* Revert z0 change in sfc_diff.f
+
+Due to above code changes, the regression test results were changed. New baseline develop-20200611 was created. Regression test passed on dell, cray, hera and orion.
+
+| Repository | ufs-weather-model |fv3atm | ccpp physics | ccpp framework| fv3 dycore |ww3 | fms | nems |prod util| stochastic physics|  
+| --- | --- | --- |--- |--- |--- |--- |--- |--- |--- |--- | 
+| revision number | 07f3e2b | 02ce4ad  | 571ff99 | d31bdb7 |3ff1ed2 | 19f3126| d34bb9f|cec5a08|ca171b9 |12a4dc6 |
+
 ### ufs-weather-model repository update 20200610
 Following code changes ([#58](https://github.com/ufs-community/ufs-weather-model/pull/58)) were committed to ufs-weather-model and its submodules.
 
