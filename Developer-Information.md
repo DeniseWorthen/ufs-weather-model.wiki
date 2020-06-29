@@ -1,5 +1,32 @@
 # Announcements
 
+### ufs-weather-model repository update 20200629
+Following code changes ([#155](https://github.com/ufs-community/ufs-weather-model/pull/155)) were committed to ufs-weather-model and its submodules.
+
+Bugfix for regional runs when dycore is compiled in double precision
+*  Fix the MPI data type in halo exchange routine exch_uv in model/fv_regional_bc.F90
+*  adds one additional line to the initial printout, which is useful to make sure that all constants and tracers are set up correctly.
+
+The changes have no impact on the regression test baseline. Regression test passed on dell, cray, hera and orion.
+
+| Repository | ufs-weather-model |fv3atm | ccpp physics | ccpp framework| fv3 dycore |ww3 | fms | nems |prod util| stochastic physics|  
+| --- | --- | --- |--- |--- |--- |--- |--- |--- |--- |--- | 
+| revision number | dba56e5  |  6c217fc  | 571ff99 | d31bdb7 |61a6c1d | 19f3126| d34bb9f|cec5a08|ca171b9 |12a4dc6 | 
+
+### ufs-weather-model repository update 20200622
+Following code changes ([#151](https://github.com/ufs-community/ufs-weather-model/pull/151)) were committed to ufs-weather-model and its submodules.
+
+Jet build config update, Hera GNU support, FV3 dycore GNU bugfix
+* Update modulefile for hera.gnu
+* build.sh: bring in update from public release branch
+* cmake/configure_jet.intel.cmake: bugfix for Jet to compile CCPP with multiple SIMD instructions
+
+The changes have no impact on the regression test baseline. Regression test passed on dell, cray, hera and orion.
+
+| Repository | ufs-weather-model |fv3atm | ccpp physics | ccpp framework| fv3 dycore |ww3 | fms | nems |prod util| stochastic physics|  
+| --- | --- | --- |--- |--- |--- |--- |--- |--- |--- |--- | 
+| revision number | 4edc6cf | ea71b79  | 571ff99 | d31bdb7 |205cc7 | 19f3126| d34bb9f|cec5a08|ca171b9 |12a4dc6 | 
+
 ### ufs-weather-model repository update 20200612
 Following code changes ([#144](https://github.com/ufs-community/ufs-weather-model/pull/144)) were committed to ufs-weather-model and its submodules.
 
