@@ -14,7 +14,7 @@
 **[[Developer Information]]**
 * [[Announcements|Developer Information#Announcements]]
 * [[Commit Queue]]
-* [[Issue templates for reporting bugs and adding new features]]
+* [[Templates for issues and pull requests available]]
 
 **[[Regression Test Policy for Weather Model Platforms and Compilers]]** 
 
