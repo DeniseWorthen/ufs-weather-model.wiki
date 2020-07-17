@@ -1,5 +1,1 @@
-Please using the following issue templates for reporting bugs or adding new features.
-
-### [Template for reporting bugs](https://github.com/ufs-community/ufs-weather-model/blob/develop/.github/ISSUE_TEMPLATE/bug_report.md)
-
-### [Template for adding new features](https://github.com/ufs-community/ufs-weather-model/blob/develop/.github/ISSUE_TEMPLATE/feature_request.md)
+To report a bug or start a new feature, please click on new issue and two issue templates will show up. Please follow the relevant tabs to fill up the details.
