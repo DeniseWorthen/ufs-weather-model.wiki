@@ -1,5 +1,128 @@
 # Announcements
 
+### ufs-weather-model repository update 20200723
+
+Following code changes ([#173](https://github.com/ufs-community/ufs-weather-model/pull/173)) were committed to ufs-weather-model and its submodules.
+
+Prepare for SRW App release:
+* new regression test configurations for fv3_ccpp_rrfs_v1beta and fv3_ccpp_rrfs_v1beta_debug (required for SRW App release)
+* added fv3_ccpp_rrfs_v1beta test to various rt*.conf files; note: not adding fv3_ccpp_rrfs_v1beta_debug because this test crashes on hera with both * * 
+* Intel and GNU (it runs on Cheyenne with Intel but not with GNU) - see issue #174
+* moved the flake regression test in rt_gnu.conf from the DEBUG to the PROD section (this was a mistake not caught in the previous PR when flake was merged)
+* remove all tests/Compile*.log log files
+
+Due to the change in rt_gnu.conf, new baseline was created. Regression test passed on dell, cray, hera and orion.
+
+| Repository | ufs-weather-model |fv3atm | ccpp physics | ccpp framework| fv3 dycore |ww3 | fms | nems |prod util| stochastic physics|  
+| --- | --- | --- |--- |--- |--- |--- |--- |--- |--- |--- | 
+| revision number | c6b3566  |  5f5735e  | 82a73dd | 209f1c9 | 8b59ebc | 19f3126| d34bb9f|cec5a08|ca171b9 |12a4dc6 | 
+
+### ufs-weather-model repository update 20200720
+Following code changes ([#164](https://github.com/ufs-community/ufs-weather-model/pull/164)) were committed to ufs-weather-model and its submodules.
+
+Add flake model to ufs-weather-model
+
+The changes have no impact on the regression test baseline, a flake test is added to regression test suit. Regression test passed on dell, cray, hera and orion.
+
+| Repository | ufs-weather-model |fv3atm | ccpp physics | ccpp framework| fv3 dycore |ww3 | fms | nems |prod util| stochastic physics|  
+| --- | --- | --- |--- |--- |--- |--- |--- |--- |--- |--- | 
+| revision number | 15124ee  | 9e5074e  | 82a73dd | 209f1c9 | b108ed2 | 19f3126| d34bb9f|cec5a08|ca171b9 |12a4dc6 | 
+
+### ufs-weather-model repository update 20200717
+Following code changes ([#167](https://github.com/ufs-community/ufs-weather-model/pull/167)) were committed to ufs-weather-model and its submodules.
+
+Add PR, Issues for bugfix and feature request templates.
+* Adds standard templates for reporting bugfix and requesting features.
+* Adds a pull request template.
+
+The changes is not in source code, there is no impact on the regression test baseline.
+
+| Repository | ufs-weather-model |fv3atm | ccpp physics | ccpp framework| fv3 dycore |ww3 | fms | nems |prod util| stochastic physics|  
+| --- | --- | --- |--- |--- |--- |--- |--- |--- |--- |--- | 
+| revision number | 2833858  | f053db2  | 168932b | 209f1c9 | b108ed2 | 19f3126| d34bb9f|cec5a08|ca171b9 |12a4dc6 |
+
+### ufs-weather-model repository update 20200715
+Following code changes ([#162](https://github.com/ufs-community/ufs-weather-model/pull/162)) were committed to ufs-weather-model and its submodules.
+
+Allow multiple regtest ecflow suites to run on the same server
+
+The changes is not in source code, there is no impact on the regression test baseline.
+
+| Repository | ufs-weather-model |fv3atm | ccpp physics | ccpp framework| fv3 dycore |ww3 | fms | nems |prod util| stochastic physics|  
+| --- | --- | --- |--- |--- |--- |--- |--- |--- |--- |--- | 
+| revision number | 4ba1b72f  | f053db2  | 168932b | 209f1c9 | b108ed2 | 19f3126| d34bb9f|cec5a08|ca171b9 |12a4dc6 |
+
+### ufs-weather-model repository update 20200714
+Following code changes ([#154](https://github.com/ufs-community/ufs-weather-model/pull/154)) were committed to ufs-weather-model and its submodules.
+
+add Toms dycore regional DA fix
+
+Due to the code updates, the regional control test results are changed, there is no impact on all other regression test baseline. New baseline develop-2020713 was created, baseline passed on dell, cray, hera and orion. 
+
+| Repository | ufs-weather-model |fv3atm | ccpp physics | ccpp framework| fv3 dycore |ww3 | fms | nems |prod util| stochastic physics|  
+| --- | --- | --- |--- |--- |--- |--- |--- |--- |--- |--- | 
+| revision number | 7dbecbe | da1230d  | 01c2257 | b14e3e0 | b108ed2 | 19f3126| d34bb9f|cec5a08|ca171b9 |12a4dc6 |
+
+### ufs-weather-model repository update 20200714
+Following code changes ([#154](https://github.com/ufs-community/ufs-weather-model/pull/154)) were committed to ufs-weather-model and its submodules.
+
+add Toms dycore regional DA fix
+
+Due to the code updates, the regional control test results are changed, there is no impact on all other regression test baseline. New baseline develop-2020713 was created, regression test passed on dell, cray, hera and orion. 
+
+| Repository | ufs-weather-model |fv3atm | ccpp physics | ccpp framework| fv3 dycore |ww3 | fms | nems |prod util| stochastic physics|  
+| --- | --- | --- |--- |--- |--- |--- |--- |--- |--- |--- | 
+| revision number | 7dbecbe | da1230d  | 01c2257 | b14e3e0 | b108ed2 | 19f3126| d34bb9f|cec5a08|ca171b9 |12a4dc6 |
+
+### ufs-weather-model repository update 20200707
+Following code changes ([#112](https://github.com/ufs-community/ufs-weather-model/pull/112)) were committed to ufs-weather-model and its submodules.
+
+Add regression tests with MULTI_GASES
+
+A multi-bases test is added, there is no impact on all other regression test baseline. Regression test passed on dell, cray, hera and orion. 
+
+| Repository | ufs-weather-model |fv3atm | ccpp physics | ccpp framework| fv3 dycore |ww3 | fms | nems |prod util| stochastic physics|  
+| --- | --- | --- |--- |--- |--- |--- |--- |--- |--- |--- | 
+| revision number | a7b9b6d | d94cec8  | 01c2257 | b14e3e0 | 2f116fd | 19f3126| d34bb9f|cec5a08|ca171b9 |12a4dc6 |
+
+### ufs-weather-model repository update 20200702
+Following code changes ([#156](https://github.com/ufs-community/ufs-weather-model/pull/156)) were committed to ufs-weather-model and its submodules.
+
+Update develop from gsd/develop 2020/06/30
+* updates to GSL regression tests, add three tests to rt.conf, remove unnecessary regression test configuration files for GSL physics
+* turn on AVX2 flags for wcoss_dell_p3
+
+in fv3:
+* output of auxiliary arrays (2d, 3d) from CCPP to assist developers debugging their physics
+* correctly output 3-dim tendencies for t, u, v, qv, ozone from CCPP physics
+* mandatory changes for the CCPP framework updates to handle blocked data structures correctly: fix inconsistent use of horizontal_dimension (ix) versus horizontal_loop_extent (im) and other metadata corrections
+* remove old pset logic from ccpp_prebuild_config.py (was required for CCPP dynamic build)
+* updates to all suite definition files: change the order of interstitial schemes get_phi_fv3+GFS_suite_interstitial_3 and GFS_DCNV_generic_pre to match the logical flow (does not change the answer)
+* move CCPP physics initialization calls in atmos_model.F90 so that the physics can see the data from the restart files at initialization time
+* add capability to read large-scale and small-scale orographic data when using GSL drag suite
+* add additional fields to restart files as required for GSL physics updates
+* new suite definition files for RAP and HRRR configurations
+* capability to call radiation for the first nhfrad physics time steps for cold starts, afterwards on the cycle defined by the radiation time step
+
+in ccpp-framework:
+* handle blocked data structures in physics _init and _finalize routines
+* correctly use horizontal_dimension versus horizontal_loop_extent
+* remove old pset logic (was required for dynamic CCPP)
+
+in ccpp-physics:
+* fix 3d tendencies for t, u, v (ldiag3d) and q (qdiag3d)
+* updates to all RAP/HRRR physics: MYNN PBL, MYNN SFC, GF CU, Thompson MP, physics-radiation interaction
+* addition of GSL drag suite
+* rearrange initialization of Thompson MP after the cleanup of the CCPP framework code (that can handle blocked data structures in the _init and _finalize routines)
+* fix inconsistent use of im and ix to match the requirements of the existing physics and the CCPP for the different stages (_init, _run, _finalize)
+
+Due to the code updates, new baseline develop-20200701 was created The A multi-bases test is added, there is no impact on all other regression test baseline. Regression test passed on dell, cray, hera and orion. 
+
+| Repository | ufs-weather-model |fv3atm | ccpp physics | ccpp framework| fv3 dycore |ww3 | fms | nems |prod util| stochastic physics|  
+| --- | --- | --- |--- |--- |--- |--- |--- |--- |--- |--- | 
+| revision number | b0ee9ff | 16e36152  | 8a901686 | b14e3e0 | 3c72ea75 | 19f3126| d34bb9f|cec5a08|ca171b9 |12a4dc6 |
+
+
 ### ufs-weather-model repository update 20200629
 Following code changes ([#155](https://github.com/ufs-community/ufs-weather-model/pull/155)) were committed to ufs-weather-model and its submodules.
 
