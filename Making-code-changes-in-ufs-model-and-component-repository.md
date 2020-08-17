@@ -93,6 +93,14 @@ origin  https://github.com/your_github_account/fv3atm (push)
 % git merge upstream/develop      (merge the code changes from develop branch in original repo to your develop branch in your own fork)  
 % git push origin develop         (push to the develop branch in your own fork)  
 
+## Branching
+* It is suggested that users create their own feature branch in their fork.
+* Code changes will be committed/pushed to users’ feature branch in their own fork for testing 
+* Users’ develop/feature branch in user’s fork should be synced with authoritative (or official) repository periodically.
+* When development work is done, users will sync their feature branch with the latest develop/master branch in authoritative repository, run regression test and make pull request to the authoritative (or official) repository.
+* It is suggested to delete the feature branch in users’ personal fork when the code changes are merged into authoritative repository.
+* For new development work, users will sync their development with authoritative repository and start from step 1.
+
 ## Create branch  
 
 * Clone the authoritative repository and configure remotes as on slide 10, then create a new branch from the head of the current develop branch of the authoritative repository:  
