@@ -178,15 +178,186 @@ change: url = https://github.com/NOAA-EMC/fv3atm to url = https://github.com/you
 % git remote add upstream https://github.com/ufs-community/ufs-weather-model  
 % git remote update  
 % git remote -v show  
-origin	https://github.com/climbfuji/ufs-weather-model (fetch)  
-origin	https://github.com/climbfuji/ufs-weather-model (push)  
+origin	https://github.com/users_githubaccount/ufs-weather-model (fetch)  
+origin	https://github.com/users_githubaccount/ufs-weather-model (push)  
 upstream	https://github.com/ufs-community/ufs-weather-model (fetch)  
 upstream	https://github.com/ufs-community/ufs-weather-model (push)  
-% # now need to do the same for FV3 and ccpp-physics, the submodule pointers will still be up to date,  
-% # since the hashes the respective parents are pointing to haven’t changed  
+% cd FV3  
+% git checkout your_fv3_feature_branch   
+% git submodule update --init --recursive  
+% # now add upstream remote for FV3   
+% git remote add upstream https://github.com/noaa-emc/fv3atm  
+% git remote update  
+% git remote -v show (you should see both your fork and the noaa-emc repo as remotes)  
+% cd ccpp/physics  
+% git checkout your_ccpp_feature_branch  
+% # now add upstream remote for ccpp  
+% git remote add upstream https://github.com/NCAR/ccpp-physics  
+% git remote update  
+% git remote -v show (you should see both your fork and the noaa-emc repo as remotes)  
+% # merge with official repository, note that the upstream branch is called “master” for ccpp-physics  
+% git fetch upstream  
+% git merge upstream/master  
+% # resolve conflict if any  
+% git commit -a -m”merge to the latest ccpp-physics master branch”  
+% git push origin your_feature_branch   
+% cd ../../ # now in FV3  
+% # merge with official repository, note that the upstream branch is called “develop” for fv3atm  
+% # and commit the submodule pointer update for ccpp-physics  
+% git fetch upstream  
+% git merge upstream/develop  
+% #resolve conflict, if any  
+% git add ccpp/physics && git commit -m “Update submodule pointer for ccpp-physics”  
+% git push origin your_feature_branch  
+% cd ../ # now in ufs-weather-model  
+% # merge with official repository, note that the upstream branch is called “develop” for   
+% # ufs-weather-model, also commit the submodule pointer update for fv3atm and push your   
+% # branch to your fork  
+% git fetch upstream  
+% git merge upstream/develop  
+% # resolve conflict if any  
+% git add FV3 && git commit -m “Update submodule pointer for FV3”  
+% git push origin your_feature_branch  
 
-More coming
+## Test/use your branch with a different model
 
+* Example: test the changes in fv3atm and ccpp-physics made for the ufs-weather-model with the ufs-s2s-model  
+* Create fork of ufs-s2s-model and clone the authoritative repository, then check out your fv3atm feature branch and update the s2s submodule pointer  
+% git clone --recursive https://github.com/ufs-community/ufs-s2s-model  
+% cd ufs-s2s-model/FV3  
+% git remote rename origin upstream  
+% git remote add origin https://github.com/your_github_account/fv3atm	  
+% git remote update  
+% git remote -v  
+	upstream        https://github.com/NOAA-EMC/fv3atm (fetch)  
+	upstream        https://github.com/NOAA-EMC/fv3atm (push)  
+	origin  https://github.com/your_github_account/fv3atm (fetch)  
+	origin  https://github.com/your_github_account/fv3atm (push)  
+% cd FV3/ccpp/physics  
+% # merge with official repository, note that the upstream branch is called “master” for ccpp-physics  
+% git push origin your_feature_branch  
+% cd ../../ # now in FV3  
+% # merge with official repository, note that the upstream branch is called “develop” for fv3atm  
+% # also commit the submodule pointer update for ccpp-physics  
+% git add ccpp/physics && git commit -m “Update submodule pointer for ccpp-physics”  
+% git push origin your_feature_branch  
+% cd ../ # now in ufs-weather-model  
+% # merge with official repository, note that the upstream branch is called “develop” for fv3atm  
+% # also commit the submodule pointer update for fv3atm and push your branch to your fork  
+% git checkout origin/your_feature_branch  
+% cd ../ # now in ufs-s2s-model  
+% # follow the steps on slides 16-17 to update .gitmodules and the fv3atm  
+% # submodule pointer, create your_feature_branch in ufs-s2s-model and push to your fork  
+
+## About commit messages
+
+* Write the summary line and description of what you have done in the imperative mood  
+* Summarize all the code changes  
+* Always leave the second line blank.  
+* Line break the commit message (to make the commit message readable without having to scroll  
+
+more on [Writing good commit messages](https://github.com/erlang/otp/wiki/writing-good-commit-messages)  
+
+## Making changes in CCPP physics 1/2
+
+Example: change the interface (argument list) of an existing CCPP physics scheme
+
+* Follow instructions above to checkout the code, create/update branches   
+* Make your changes to the Fortran code as usual  
+(example: FV3/ccpp/physics/physics/sfc_drv.f)  
+* Add variable to metadata file for scheme (...same_path/sfc_drv.meta)  
+
+Example: change the interface (argument list) of an existing CCPP physics scheme  
+
+* Scenario 1: new variable th1 exists in GFS_typedefs.F90 and has entry (i.e., standard_name and other properties in GFS_typedefs.meta)
+→ use standard_name and other properties in sfc_drv.meta, add intent and use optional = F (don’t use optional = T, complicated!)    
+
+* Scenario 2: consult with CCPP developers at EMC or DTC on new standard name, add to GFS_typedefs.meta and sfc_drv.meta as above.
+For more complicated scenarios see the CCPP technical documentation and consult with CCPP developers at EMC or DTC 
+
+## Testing
+
+* Developers need to fully test their branch, always sync the feature branch with the latest develop/master branch in official repository constantly  
+* When development work is done, users need to sync their feature branch with the latest develop/master branch in official repository, run regression test
+
+* For ufs-weather-model:    
+ 
+% cd ufs-weather-model/tests (under your feature branch)     
+Check the ACCNR in rt.sh, ACCNR should be a job account that developers can use to submit jobs on a platform, Please change the job account if developers can’t use the default ones.         
+% ./rt.sh -fe  
+
+To create new baseline: ./rt.sh -ce  
+To run GNU compiler RT on hera: setenv NEMS_COMPILER GNU; then run ./rt.sh -fe -l rt_gnu.conf for full regression test, and ./rt.sh -ce -l rt_gnu.conf to create baseline.  
+Please write down the new baseline location on the supported platforms in user’s pull request, so that the code managers can copy the baseline to the official location.  
+
+* For ufs-s2s-model:    
+
+% cd ufs-s2s-model  
+Check the ACCNR in rt.sh, ACCNR should be a job account that developers can use to submit jobs on a platform, Please change the job account if developers can’t use the default ones.   
+% ./rt.sh -fe  
+To create new baseline: ./rt.sh -ce  
+Please write down the new baseline location on the supported platforms in user’s pull request, so that the code managers can copy the baseline to the official location.  
+
+For ufs-hafs-model: same as for ufs-weather-model/ufs-s2s-model  
+
+* Please fully test your code changes! The commit queue is crowded, if  the RT fails on the supported platforms and can’t be fixed in time, the code managers have to move to next commit in order to meet the applications’ deadline.  
+
+
+## Pull request
+
+* Pull requests (PR) tells people that your code changes from your feature branch are ready to be merged into a repository (develop branch in official repository)
+* An issue needs to be created associated with the pull request. The issue should cover all the features in detail.
+* Before making a pull request, users’ feature branch should be merged with the corresponding branch in the authoritative repository. All the conflicts should be resolved. Regression test needs to be passed on at least one of the supported platforms.
+* Users submit a pull request (PR) for code commit. If PRs for several repositories are cross-referenced in the description of the PR, and a note needs to be placed in each PR.
+* Code manager(s) will run the regression test on the required platforms that users don’t have access to.
+* Code managers will add reviewers. 
+* At least one reviewer with write permission needs to give approval before the code can be committed.
+
+## Making a pull request
+
+* You need to make a pull request for each of the repository that you changed in the .gitmodule. You can start from the subcomponent repository, then make PR to each repository until the ufs application repository   
+* To make a PR, first go to the your_github_account repository, choose your branch, then click on “new pull request”.
+* In the next page, choose base repository and base branch. By default, pull requests are based on the parent repository default branch.
+* Write down a title and some in the “write comments” description for your pull request in the “write” box. If you know the PR number of other associated repository in your commit, add them in the “write” box.
+* click on “Create Pull Request” button.
+* Making PR for other repositories in your commit. Remember to write down all the associated PRs in each of the PR. To do this, go to your PR in the official repository. In the box with title “your_github_account commented on…”, on the right, there is a button with “...”, click on it, and choose “edit”, at the end of the description, add” “associated PRs”, then list all the PRs. 
+
+## Description in a pull request
+
+* Pull request size: should be small
+* Feature breaking: if possible, each PR is responsible for one. 
+* Make a self-explanatory title describing what the PR does.
+* Description: Details with what was changed, why it was changed, and how it was changed
+
+## Code review
+
+* Reviews allow collaborators to comment on the changes proposed in pull requests, approve the changes, or request further changes before the pull request is merged.
+* Anyone with read access can review and comment on the changes it proposes. 
+* Repository collaborators can assign a pull request review to any person that has been explicitly granted read access to a user-owned repository. * * 
+* Organization members can assign a pull request review to any person or team with read access to a repository. 
+* To assign reviewers: 
+    * Go to the PR from repository github webpage, click on “Reviewers” on the right sidebar, type in the github account of the reviewer. 
+* Review a PR
+    * Go to the PR from repository github webpage, click on “files changed”.
+    * To comment the line of code, and click the blue comment icon in front of the line. To add a comment on multiple lines, click and drag to select the range of lines, then click the blue comment icon.
+    * In the comment field, type your comment. 
+* Marking a file as viewed
+    * After you finish reviewing a file, click on “viewed” on the right of the header of the file. The file will collapse, and it will be unmarked as viewed  
+* Submit code review
+    * After reviewing the files in the PR, your can submit your review.
+    * On the pull request, click on “Files changed”
+    * Above the changed code, click Review changes
+    * Type a comment summarizing your feedback on the proposed changes.
+
+## Commit
+
+* After the code changes are reviewed and approved by at least one code reviewer, code code can be merged.
+* It’s required that at least one person with write permission needs to approve the code changes before the PR can be merged.
+* It’s recommended that code managers also review and approve the code changes before the code is merged to the develop branch
+
+## Questions/suggestions
+
+Please create an issue at: [https://github.com/ufs-community/ufs-weather-model/issues](https://github.com/ufs-community/ufs-weather-model/issues) if you have any questions/suggestions.
 
 
 
