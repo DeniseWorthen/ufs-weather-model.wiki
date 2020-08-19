@@ -1,8 +1,8 @@
 ## UFS model and components repository  
-* UFS forecast model umbrella repository has hierarchical code structure.
-* Each of the model and components repositories is pointing to an authoritative (official) repository. The ufs forecast model is using git submodules to manage its sub-components.
-* All the authoritative repositories are read-only for users
-* Branches under the authoritative repositories includes main develop(master) branch, production branches and public release branches.
+* The UFS weather model umbrella repository has a hierarchical code structure.
+* The model and its subcomponents are housed in authoritative (official) repositories. The UFS weather model uses git submodules to manage its subcomponents.
+* All the authoritative repositories are read-only for users.
+* Branches under the authoritative repositories include main develop (master) branch, production branches, and public release branches.
 * Branches under the authoritative repositories are protected.
 
 ## UFS weather model repository structure  
@@ -20,7 +20,7 @@
 |\|── WW3                        |       [https://github.com/NOAA-EMC/WW3](https://github.com/NOAA-EMC/WW3)|
 
 ## Before you start: 
-If you do not have a github account, please see Kate Friedman’s document: “EMC GitHub Transition”:
+If you do not have a GitHub account, please get one at github.org. EMC staff can also refer to Kate Friedman’s document: “EMC GitHub Transition”:
 * [Set up a Github account](https://docs.google.com/document/d/1FpoMOPZnVSzGq3E5yr1oYufbw9eCnhbJEaN6lPcnk2I/edit#heading=h.t3ggfsy5fsm5)
 * [Get added to the NOAA-EMC org people list](https://docs.google.com/document/d/1FpoMOPZnVSzGq3E5yr1oYufbw9eCnhbJEaN6lPcnk2I/edit#heading=h.8w6uqmrbvpyg)
 
