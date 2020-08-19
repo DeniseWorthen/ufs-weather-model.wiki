@@ -15,7 +15,7 @@
 * [[Announcements|Developer Information#Announcements]]
 * [[Commit Queue]]
 * [[Templates for issues and pull requests available]]
-* [[Making code changes in github ufs forecast model repository|https://github.com/ufs-community/ufs-weather-model/wiki/Making-code-changes-in-ufs-model-and-component-repository]]
+* [[Making code changes in the UFS weather model using the GitHub repository|https://github.com/ufs-community/ufs-weather-model/wiki/Making-code-changes-in-the-UFS-weather-model-and-its-subcomponents]]
 
 **[[Regression Test Policy for Weather Model Platforms and Compilers]]** 
 
