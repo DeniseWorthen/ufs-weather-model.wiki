@@ -25,6 +25,9 @@ If you do not have a GitHub account, please get one at github.org. EMC staff can
 * [Get added to the NOAA-EMC org people list](https://docs.google.com/document/d/1FpoMOPZnVSzGq3E5yr1oYufbw9eCnhbJEaN6lPcnk2I/edit#heading=h.8w6uqmrbvpyg)
 
 ## Forking git workflow  
+
+The main steps involved in the forking workflow are listed below and detailed in the following sections.
+
 * Fork a GitHub repository.
 * Clone the forked repository to your local system.
 * Add a Git remote for the original repository.
@@ -61,8 +64,8 @@ For more details, please see [Work with fork](https://docs.github.com/en/github/
 
 ## Create a fork:  
 
-*  Login to your personal github account  
-*  Go to the official cod repository website (E.g. https://github.com/NOAA-EMC/fv3atm), click on “fork” on the top right corner.  You will see the repository in your own github account.
+*  Login to your personal GitHub account  
+*  Go to the official cod repository website (E.g. https://github.com/NOAA-EMC/fv3atm), click on “fork” on the top right corner.  You will see the repository in your own GutHub account.
 
 ## Configure remotes in cloned repository
 
@@ -116,7 +119,7 @@ Locally:
 % git branch -d your_branch_name  
 Delete remote branch:    
 % git push origin --delete your_branch_name   
-Or: Go to your repository on github, click on “ $number branches” right to “$number commits” in the middle of panel, in the next page, select the branch and click on the trash can button on the right.
+Or: Go to your repository on GitHub, click on “ $number branches” right to “$number commits” in the middle of panel, in the next page, select the branch and click on the trash can button on the right.
 
 [Creating and deleting branches](https://docs.github.com/en/github/collaborating-with-issues-and-pull-requests/creating-and-deleting-branches-within-your-repository)
 
@@ -315,7 +318,7 @@ Please write down the new baseline location on the supported platforms in user�
 
 ## Making a pull request
 
-* You need to make a pull request for each of the repository that you changed in the .gitmodule. You can start from the subcomponent repository, then make PR to each repository until the ufs application repository   
+* You need to make a pull request for each of the repository that you changed in the .gitmodule. You can start from the subcomponent repository, then make PR to each repository until the UFS application repository   
 * To make a PR, first go to the your_github_account repository, choose your branch, then click on “new pull request”.
 * In the next page, choose base repository and base branch. By default, pull requests are based on the parent repository default branch.
 * Write down a title and some in the “write comments” description for your pull request in the “write” box. If you know the PR number of other associated repository in your commit, add them in the “write” box.
@@ -336,9 +339,9 @@ Please write down the new baseline location on the supported platforms in user�
 * Repository collaborators can assign a pull request review to any person that has been explicitly granted read access to a user-owned repository. * * 
 * Organization members can assign a pull request review to any person or team with read access to a repository. 
 * To assign reviewers: 
-    * Go to the PR from repository github webpage, click on “Reviewers” on the right sidebar, type in the github account of the reviewer. 
+    * Go to the PR from repository GitHub webpage, click on “Reviewers” on the right sidebar, type in the GitHub account of the reviewer. 
 * Review a PR
-    * Go to the PR from repository github webpage, click on “files changed”.
+    * Go to the PR from repository GitHub webpage, click on “files changed”.
     * To comment the line of code, and click the blue comment icon in front of the line. To add a comment on multiple lines, click and drag to select the range of lines, then click the blue comment icon.
     * In the comment field, type your comment. 
 * Marking a file as viewed
