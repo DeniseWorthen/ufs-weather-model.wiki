@@ -46,7 +46,7 @@ Note: In the following sections, some git commands are provided as examples to i
 
 ## Forking
 
-* A fork is a copy of a repository that you manage
+* A fork is a copy of a repository. You manage your own fork.
 * Forks let you make changes to a project without affecting the original repository
 * You can fetch updates from the original repository
 * You can submit changes to the original repository with pull requests
@@ -55,13 +55,12 @@ For more details, please see [Work with fork](https://docs.github.com/en/github/
 ## Create a fork:  
 
 *  Login to your personal GitHub account  
-*  Go to the official cod repository website (E.g. https://github.com/NOAA-EMC/fv3atm), click on “fork” on the top right corner.  You will see the repository in your own GutHub account.
+*  Go to the official cod repository website (e.g. https://github.com/NOAA-EMC/fv3atm), click on “fork” on the top right corner.  You will see the repository in your own GitHub account.
 
 ## Configure remotes in cloned repository
 
-* Configure remote in your fork of an original repository 
- 
-configure a remote that points to the upstream repository, using fv3atm as example:  
+The example below, using fv3atm, explains how to configure a remote in your fork of an original repository.
+   
 % git clone https://github.com/NOAA-EMC/fv3atm  
 % git remote -v  
 origin  https://github.com/NOAA-EMC/fv3atm (fetch)  
@@ -77,8 +76,7 @@ origin  https://github.com/your_github_account/fv3atm (push)
 
 ## Sync your fork
 
-* You can sync your fork with the original repository.
-    * You must configure a remote that points to the upstream repository (see previous slide)
+You can sync your fork with the original repository. Note: before doing this, you must configure a remote that points to the upstream repository (see previous section).
 
 % git remote -v		           (you should see upstream remote in the list)
 % git fetch upstream  
@@ -91,7 +89,7 @@ origin  https://github.com/your_github_account/fv3atm (push)
 * Code changes will be committed/pushed to users’ feature branch in their own fork for testing 
 * Users’ develop/feature branch in user’s fork should be synced with authoritative (or official) repository periodically.
 * When development work is done, users will sync their feature branch with the latest develop/master branch in authoritative repository, run regression test and make pull request to the authoritative (or official) repository.
-* It is suggested to delete the feature branch in users’ personal fork when the code changes are merged into authoritative repository.
+* It is suggested to delete the feature branch in users’ personal fork after the code changes are merged into authoritative repository.
 * For new development work, users will sync their development with authoritative repository and start from step 1.
 
 ## Create branch  
@@ -115,7 +113,7 @@ Or: Go to your repository on GitHub, click on “ $number branches” right to �
 
 ## Merge your branch with official repository
 
-* It is critical to merge your feature branch in your fork with the develop branch in official repository. To do that, please make sure upstream remote is added to your repo (see slide 8)  
+* It is critical to merge your feature branch in your fork with the develop branch in official repository. To do that, please make sure upstream remote is added to your repo (see Section _Sync your fork_ above).  
 % cd FV3   
 % git remote -v   (origin is your personal fork)  
 % git branch        (your_feature_branch will be shown, if not do: git checkout your_feature_branch)  
