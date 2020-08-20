@@ -53,21 +53,21 @@ Note: In the following slides, some git commands are provided as examples to ill
 
 ## Forking
 
-[Work with fork](https://docs.github.com/en/github/collaborating-with-issues-and-pull-requests/working-with-forks)
-A fork is a copy of a repository that you manage
-Forks let you make changes to a project without affecting the original repository
-You can fetch updates from the original repository
-You can submit changes to the original repository with pull requests
+* A fork is a copy of a repository that you manage
+* Forks let you make changes to a project without affecting the original repository
+* You can fetch updates from the original repository
+* You can submit changes to the original repository with pull requests
+For more details, please see [Work with fork](https://docs.github.com/en/github/collaborating-with-issues-and-pull-requests/working-with-forks)
 
-Create a fork:
-1). Login to your personal github account
-2). Go to the official cod repository website, click on “fork” on the top right corner.
-E.g. https://github.com/NOAA-EMC/fv3atm
-You will see the repository in your own github account.
+## Create a fork:  
+
+*  Login to your personal github account  
+*  Go to the official cod repository website (E.g. https://github.com/NOAA-EMC/fv3atm), click on “fork” on the top right corner.  You will see the repository in your own github account.
 
 ## Configure remotes in cloned repository
 
-* Configure remote in your fork with original repository  
+* Configure remote in your fork of an original repository 
+ 
 configure a remote that points to the upstream repository, using fv3atm as example:  
 % git clone https://github.com/NOAA-EMC/fv3atm  
 % git remote -v  
@@ -129,7 +129,7 @@ Or: Go to your repository on github, click on “ $number branches” right to �
 % git fetch upstream  
 % git merge upstream/develop  
 (resolve conflicts if any)  
-% git commit -a -m”sync with the official develop branch”  
+% git commit -m”sync with the official develop branch”  
 % git push origin your_feature_branch  
 
 ## Create branches for development work
@@ -199,7 +199,7 @@ upstream	https://github.com/ufs-community/ufs-weather-model (push)
 % git fetch upstream  
 % git merge upstream/master  
 % # resolve conflict if any  
-% git commit -a -m”merge to the latest ccpp-physics master branch”  
+% git commit -m”merge to the latest ccpp-physics master branch”  
 % git push origin your_feature_branch   
 % cd ../../ # now in FV3  
 % # merge with official repository, note that the upstream branch is called “develop” for fv3atm  
@@ -298,7 +298,7 @@ Check the ACCNR in rt.sh, ACCNR should be a job account that developers can use 
 To create new baseline: ./rt.sh -ce  
 Please write down the new baseline location on the supported platforms in user’s pull request, so that the code managers can copy the baseline to the official location.  
 
-For ufs-hafs-model: same as for ufs-weather-model/ufs-s2s-model  
+* For ufs-hafs-model: same as for ufs-weather-model/ufs-s2s-model  
 
 * Please fully test your code changes! The commit queue is crowded, if  the RT fails on the supported platforms and can’t be fixed in time, the code managers have to move to next commit in order to meet the applications’ deadline.  
 
