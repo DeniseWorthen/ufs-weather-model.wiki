@@ -24,35 +24,25 @@ If you do not have a GitHub account, please get one at github.org. EMC staff can
 * [Set up a Github account](https://docs.google.com/document/d/1FpoMOPZnVSzGq3E5yr1oYufbw9eCnhbJEaN6lPcnk2I/edit#heading=h.t3ggfsy5fsm5)
 * [Get added to the NOAA-EMC org people list](https://docs.google.com/document/d/1FpoMOPZnVSzGq3E5yr1oYufbw9eCnhbJEaN6lPcnk2I/edit#heading=h.8w6uqmrbvpyg)
 
-## Forking git workflow  
+## Forking git workflow for getting development into the authoritative repositories
 
 The main steps involved in the forking workflow are listed below and detailed in the following sections.
 
-* Fork a GitHub repository.
+* Fork the relevant GitHub repositories.
+    * You need to make a fork for the ufs model (weather, s2s, hafs etc.) and any other component(s) where you plan to do development work, or make any change.
 * Clone the forked repository to your local system.
 * Add a Git remote for the original repository.
-* Create a feature branch in which to place your changes.
+* Create a feature branch in your fork for placing your changes.
 * Make your changes to the new branch.
 * Commit the changes to the branch.
 * Push the branch to GitHub (to your fork).
-* Update the branch with official branch in remote repository
-* Open a pull request from the new branch to the original repo.
-* After the code is committed, clean up after your pull request is merged.
+* Update the branch with official branch in remote repository.
+    * During development, keep merging with develop branch in official repository
+    * You should "watch" the authoritative repository if you are actively working on a fork of that repo. 
+* Open a pull request from the new branch to the original repository to propose a commit to the original repository.
+* After the code is reviewed and committed, clean up after your pull request is merged.
 
-## Get development work into UFS repository using Forking workflow
-* Start development work: 
-    * Forking
-        * You need to make a fork for the ufs model (weather, s2s, hafs etc) and any component where you plan to do development work, or make any change
-    * Branching 
-        * Within your forks, you need to create feature branch for development work
-    * Developing/Testing
-        * During development, keep merging with develop branch in official repository
-        * You should "watch" the authoritative repository if you are actively working on a fork of that repo. 
-* Commit code changes back into repository
-    * Making pull request
-    * Commit
-
-Note: In the following slides, some git commands are provided as examples to illustrate how Forking workflow is working. Developers may use other git commands to follow the Forking workflow.
+Note: In the following sections, some git commands are provided as examples to illustrate a way to use the Forking workflow. Developers may use other git commands to follow the Forking workflow.
 
 ## Forking
 
