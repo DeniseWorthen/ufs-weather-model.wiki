@@ -12,7 +12,6 @@
 **[[Graduate Student Test: Weather Model CCN Experiment]]**
 
 **[[Developer Information]]**
-* [[Announcements|Developer Information#Announcements]]
 * [[Commit Queue]]
 * [[Templates for issues and pull requests available]]
 * [[Making code changes in the UFS weather model using the GitHub repository|https://github.com/ufs-community/ufs-weather-model/wiki/Making-code-changes-in-the-UFS-weather-model-and-its-subcomponents]]
