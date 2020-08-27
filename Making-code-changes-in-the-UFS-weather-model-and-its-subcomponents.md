@@ -50,7 +50,7 @@ The main steps involved in the forking workflow are listed below and detailed in
 * Forks let you make changes to a project without affecting the original repository
 * You can fetch updates from the original repository
 * You can submit changes to the original repository with pull requests
-For more details, please see [Work with fork](https://docs.github.com/en/github/collaborating-with-issues-and-pull-requests/working-with-forks)
+For more details, please see [Working with forks](https://docs.github.com/en/github/collaborating-with-issues-and-pull-requests/working-with-forks)
 
 ## Create a fork:  
 
@@ -115,7 +115,7 @@ git push origin develop       (push to the develop branch in your own fork)
 ```  
 git checkout upstream/develop
 ```   
-The main develop branch name can differ from repo to repo, please check:
+The main develop branch name can differ from repo to repo, please check.
 ```  
 git checkout -b your_branch_name
 ```  
@@ -134,7 +134,7 @@ Delete remote branch:
 ```    
 git push origin --delete your_branch_name 
 ```  
-Another option is to go to your repository on GitHub, click on “ $number branches” right to “$number commits” in the middle of panel, in the next page, select the branch and click on the trash can button on the right.
+Another option is to go to your repository on GitHub, click on “N branches” twoards the left of panel, in the next page, select the branch and click on the trash can button on the right.
 
 [Creating and deleting branches](https://docs.github.com/en/github/collaborating-with-issues-and-pull-requests/creating-and-deleting-branches-within-your-repository)
 
@@ -173,17 +173,28 @@ Configure remotes (slide 10): rename origin to upstream, add your fork as origin
 git push origin your_feature_branch  
 cd ../../ # this is the FV3 directory   
 git checkout -b your_feature_branch   
-vi .gitmodules  
-change: url = https://github.com/NCAR/ccpp-physics to url = https://github.com/your_github_account/ccpp-physics  
-change: branch=master to branch=your_feature_branch  
-git status  # should see .gitmodules and ccpp/physics updated  
+vi .gitmodules
+``` 
+ 
+Change ```url = https://github.com/NCAR/ccpp-physics``` to ```url = https://github.com/your_github_account/ccpp-physics```
+ 
+Change ```branch=master``` to ```branch=your_feature_branch```
+
+```  
+git status                               # should see .gitmodules and ccpp/physics updated  
 git add .gitmodules ccpp/physics    
 git commit -m “change ccpp-physics branch to your_feature_branch” 
 git push origin your_feature_branch  
-cd ../ # this is the ufs-weather-model directory  
+cd ../                                   # this is the ufs-weather-model directory  
 git checkout -b your_feature_branch  
 vi .gitmodules
-change: url = https://github.com/NOAA-EMC/fv3atm to url = https://github.com/your_github_account/fv3atm change: branch=develop to branch=your_feature_branch  
+```
+
+Change ```url = https://github.com/NOAA-EMC/fv3atm``` to ```url = https://github.com/your_github_account/fv3atm```
+
+Change ```branch=develop``` to ```branch=your_feature_branch```
+ 
+``` 
 git status  (should see .gitmodules and FV3 updated)  
 git commit -m ”change fv3atm branch to your_feature_branch” 
 git push origin your_feature_branch
@@ -192,103 +203,122 @@ git push origin your_feature_branch
 ## Merge your branch with official repository during development  
 
 ```
-   git clone  --recursive --branch your_feature_branch https//github.com/your_github_account/ufs-weather-model  
-   cd ufs-weather-model
+git clone  --recursive --branch your_feature_branch https//github.com/your_github_account/ufs-weather-model  
+cd ufs-weather-model
 ```  
 For each of the modified submodules (using your own fork and branch), origin is now correctly pointing to your personal fork; thus you need to add the “upstream” remote for the authoritative repos:
 
 ```  
-   git remote add upstream https://github.com/ufs-community/ufs-weather-model  
-   git remote update  
-   git remote -v show
+git remote add upstream https://github.com/ufs-community/ufs-weather-model  
+git remote update  
+git remote -v show
 ```
 Which shows:
 
 ```  
-   origin	https://github.com/users_githubaccount/ufs-weather-model (fetch)  
-   origin	https://github.com/users_githubaccount/ufs-weather-model (push)  
-   upstream	https://github.com/ufs-community/ufs-weather-model (fetch)  
-   upstream	https://github.com/ufs-community/ufs-weather-model (push) 
+origin	https://github.com/users_githubaccount/ufs-weather-model (fetch)  
+origin	https://github.com/users_githubaccount/ufs-weather-model (push)  
+upstream	https://github.com/ufs-community/ufs-weather-model (fetch)  
+upstream	https://github.com/ufs-community/ufs-weather-model (push) 
 ```
 ``` 
-   cd FV3  
-   git checkout your_fv3_feature_branch   
-   git submodule update --init --recursive 
+cd FV3  
+git checkout your_fv3_feature_branch   
+git submodule update --init --recursive 
 ``` 
 
 Now add upstream remote for FV3:
 
 ```   
-   git remote add upstream https://github.com/noaa-emc/fv3atm  
-   git remote update  
-   git remote -v show (you should see both your fork and the noaa-emc repo as remotes)  
-   cd ccpp/physics  
-   git checkout your_ccpp_feature_branch
+git remote add upstream https://github.com/noaa-emc/fv3atm  
+git remote update  
+git remote -v show (you should see both your fork and the noaa-emc repo as remotes)  
+cd ccpp/physics  
+git checkout your_ccpp_feature_branch
 ```
 
 Now add upstream remote for ccpp:
 
 ```  
-   git remote add upstream https://github.com/NCAR/ccpp-physics  
-   git remote update  
-   git remote -v show (you should see both your fork and the noaa-emc repo as remotes)
-```  
+git remote add upstream https://github.com/NCAR/ccpp-physics  
+git remote update  
+git remote -v show (you should see both your fork and the noaa-emc repo as remotes)
+``` 
+ 
 Merge with official repository, note that the upstream branch is called “master” for ccpp-physics:
+
 ```  
-   git fetch upstream  
-   git merge upstream/master  
-   (resolve conflict if any)  
-   git commit -m”merge to the latest ccpp-physics master branch”  
-   git push origin your_feature_branch   
-   cd ../../ # now in FV3
-```  
+git fetch upstream  
+git merge upstream/master  
+(resolve conflicts, if any)  
+git commit -m ”merge to the latest ccpp-physics master branch”  
+git push origin your_feature_branch   
+cd ../../                   # now in FV3
+``` 
+ 
 Merge with official repository, note that the upstream branch is called “develop” for fv3atm and commit the submodule pointer update for ccpp-physics:
+
 ```  
-   git fetch upstream  
-   git merge upstream/develop  
-   (resolve conflict, if any)  
-   git add ccpp/physics && git commit -m “Update submodule pointer for ccpp-physics”  
-   git push origin your_feature_branch  
-   cd ../ # now in ufs-weather-model
-```  
+git fetch upstream  
+git merge upstream/develop  
+(resolve conflicts, if any)  
+git add ccpp/physics && git commit -m “Update submodule pointer for ccpp-physics”  
+git push origin your_feature_branch  
+cd ../                     # now in ufs-weather-model
+```
+ 
 Merge with official repository, note that the upstream branch is called “develop” for ufs-weather-model, also commit the submodule pointer update for fv3atm and push your branch to your fork:
+
 ```  
-   git fetch upstream  
-   git merge upstream/develop  
-   (resolve conflict if any)  
-   git add FV3 && git commit -m “Update submodule pointer for FV3”  
-   git push origin your_feature_branch
+git fetch upstream  
+git merge upstream/develop  
+(resolve conflicts, if any)  
+git add FV3 && git commit -m “Update submodule pointer for FV3”  
+git push origin your_feature_branch
 ```  
 
 ## Test/use your branch with a different model
 
 * Example: test the changes in fv3atm and ccpp-physics made for the ufs-weather-model with the ufs-s2s-model  
-* Create fork of ufs-s2s-model and clone the authoritative repository, then check out your fv3atm feature branch and update the s2s submodule pointer  
-% git clone --recursive https://github.com/ufs-community/ufs-s2s-model  
-% cd ufs-s2s-model/FV3  
-% git remote rename origin upstream  
-% git remote add origin https://github.com/your_github_account/fv3atm	  
-% git remote update  
-% git remote -v  
-	upstream        https://github.com/NOAA-EMC/fv3atm (fetch)  
-	upstream        https://github.com/NOAA-EMC/fv3atm (push)  
-	origin  https://github.com/your_github_account/fv3atm (fetch)  
-	origin  https://github.com/your_github_account/fv3atm (push)  
-% cd FV3/ccpp/physics  
-% # merge with official repository, note that the upstream branch is called “master” for ccpp-physics  
-% git push origin your_feature_branch  
-% cd ../../ # now in FV3  
-% # merge with official repository, note that the upstream branch is called “develop” for fv3atm  
-% # also commit the submodule pointer update for ccpp-physics  
-% git add ccpp/physics && git commit -m “Update submodule pointer for ccpp-physics”  
-% git push origin your_feature_branch  
-% cd ../ # now in ufs-weather-model  
-% # merge with official repository, note that the upstream branch is called “develop” for fv3atm  
-% # also commit the submodule pointer update for fv3atm and push your branch to your fork  
-% git checkout origin/your_feature_branch  
-% cd ../ # now in ufs-s2s-model  
-% # follow the steps on slides 16-17 to update .gitmodules and the fv3atm  
-% # submodule pointer, create your_feature_branch in ufs-s2s-model and push to your fork  
+* Create fork of ufs-s2s-model and clone the authoritative repository, then check out your fv3atm feature branch and update the s2s submodule pointer
+
+```  
+git clone --recursive https://github.com/ufs-community/ufs-s2s-model  
+cd ufs-s2s-model/FV3  
+git remote rename origin upstream  
+git remote add origin https://github.com/your_github_account/fv3atm	  
+git remote update  
+git remote -v  
+        upstream        https://github.com/NOAA-EMC/fv3atm (fetch)  
+        upstream        https://github.com/NOAA-EMC/fv3atm (push)  
+        origin  https://github.com/your_github_account/fv3atm (fetch)  
+        origin  https://github.com/your_github_account/fv3atm (push)  
+cd FV3/ccpp/physics
+```
+  
+Merge with official repository, note that the upstream branch is called “master” for ccpp-physics
+
+```  
+git push origin your_feature_branch  
+cd ../../                   # now in FV3
+``` 
+ 
+Merge with official repository, note that the upstream branch is called “develop” for fv3atm also commit the submodule pointer update for ccpp-physics
+
+``` 
+git add ccpp/physics && git commit -m “Update submodule pointer for ccpp-physics”  
+git push origin your_feature_branch  
+cd ../ # now in ufs-weather-model
+```
+  
+Merge with official repository, note that the upstream branch is called “develop” for fv3atm also commit the submodule pointer update for fv3atm and push your branch to your fork.
+
+```  
+git checkout origin/your_feature_branch  
+cd ../ # now in ufs-s2s-model 
+```
+ 
+Follow the steps on slides 16-17 to update ``.gitmodules`` and the fv3atm submodule pointer, create your_feature_branch in ufs-s2s-model and push to your fork.  
 
 ## About commit messages
 
@@ -305,16 +335,16 @@ Example: change the interface (argument list) of an existing CCPP physics scheme
 
 * Follow instructions above to checkout the code, create/update branches   
 * Make your changes to the Fortran code as usual  
-(example: FV3/ccpp/physics/physics/sfc_drv.f)  
-* Add variable to metadata file for scheme (...same_path/sfc_drv.meta)  
+(example: ``FV3/ccpp/physics/physics/sfc_drv.f``)  
+* Add variable to metadata file for scheme (``...same_path/sfc_drv.meta``)  
 
 Example: change the interface (argument list) of an existing CCPP physics scheme  
 
-* Scenario 1: new variable th1 exists in GFS_typedefs.F90 and has entry (i.e., standard_name and other properties in GFS_typedefs.meta)
-→ use standard_name and other properties in sfc_drv.meta, add intent and use optional = F (don’t use optional = T, complicated!)    
+* Scenario 1: new variable th1 exists in ``GFS_typedefs.F90`` and has entry (i.e., standard_name and other properties in ``GFS_typedefs.meta``)
+→ use standard_name and other properties in ``sfc_drv.meta``, add intent and use ``optional = F`` (don’t use ``optional = T``, complicated!)    
 
-* Scenario 2: consult with CCPP developers at EMC or DTC on new standard name, add to GFS_typedefs.meta and sfc_drv.meta as above.
-For more complicated scenarios see the CCPP technical documentation and consult with CCPP developers at EMC or DTC 
+* Scenario 2: consult with CCPP developers at EMC or DTC on new standard name, add to ``GFS_typedefs.meta`` and ``sfc_drv.meta`` as above.
+For more complicated scenarios see the CCPP technical documentation and consult with CCPP developers at EMC or DTC. 
 
 ## Testing
 
@@ -323,20 +353,35 @@ For more complicated scenarios see the CCPP technical documentation and consult 
 
 * For ufs-weather-model:    
  
-% cd ufs-weather-model/tests (under your feature branch)     
-Check the ACCNR in rt.sh, ACCNR should be a job account that developers can use to submit jobs on a platform, Please change the job account if developers can’t use the default ones.         
-% ./rt.sh -fe  
+```cd ufs-weather-model/tests``` (under your feature branch)
+     
+Check the ACCNR in ``rt.sh``, ACCNR should be a job account that developers can use to submit jobs on a platform, Please change the job account if developers can’t use the default ones. 
+        
+Run the full regression test: ```./rt.sh -fe```  
 
-To create new baseline: ./rt.sh -ce  
-To run GNU compiler RT on hera: setenv NEMS_COMPILER GNU; then run ./rt.sh -fe -l rt_gnu.conf for full regression test, and ./rt.sh -ce -l rt_gnu.conf to create baseline.  
+To create new baseline: ```./rt.sh -ce``` 
+ 
+To run GNU compiler RT on hera: 
+
+```
+setenv NEMS_COMPILER GNU
+./rt.sh -fe -l rt_gnu.conf    # for full regression test
+./rt.sh -ce -l rt_gnu.conf    # to create baseline
+./rt.sh -h                    # display help
+```
+ 
 Please write down the new baseline location on the supported platforms in user’s pull request, so that the code managers can copy the baseline to the official location.  
 
 * For ufs-s2s-model:    
 
-% cd ufs-s2s-model  
-Check the ACCNR in rt.sh, ACCNR should be a job account that developers can use to submit jobs on a platform, Please change the job account if developers can’t use the default ones.   
-% ./rt.sh -fe  
-To create new baseline: ./rt.sh -ce  
+```cd ufs-s2s-model```
+  
+Check the ACCNR in rt.sh, ACCNR should be a job account that developers can use to submit jobs on a platform, Please change the job account if developers can’t use the default ones.
+   
+```./rt.sh -fe    # run the full regression test   
+./rt.sh -ce       # create a new baseline
+```
+
 Please write down the new baseline location on the supported platforms in user’s pull request, so that the code managers can copy the baseline to the official location.  
 
 * For ufs-hafs-model: same as for ufs-weather-model/ufs-s2s-model  
