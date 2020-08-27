@@ -60,15 +60,25 @@ For more details, please see [Work with fork](https://docs.github.com/en/github/
 ## Configure remotes in cloned repository
 
 The example below, using fv3atm, explains how to configure a remote in your fork of an original repository.
-   
-% git clone https://github.com/NOAA-EMC/fv3atm  
-% git remote -v  
+
+```   
+   git clone https://github.com/NOAA-EMC/fv3atm  
+   git remote -v 
+```
+You should see:
+
 origin  https://github.com/NOAA-EMC/fv3atm (fetch)  
-origin  https://github.com/NOAA-EMC/fv3atm (push)  
-% git remote rename origin upstream  
-% git remote add origin https://github.com/your_github_account/fv3atm  	
-% git remote update  
-% git remote -v  
+origin  https://github.com/NOAA-EMC/fv3atm (push) 
+
+``` 
+   git remote rename origin upstream  
+   git remote add origin https://github.com/your_github_account/fv3atm  	
+   git remote update  
+   git remote -v
+```
+
+Now you should see:
+
 upstream        https://github.com/NOAA-EMC/fv3atm (fetch)  
 upstream        https://github.com/NOAA-EMC/fv3atm (push)  
 origin  https://github.com/your_github_account/fv3atm (fetch)  
@@ -78,11 +88,13 @@ origin  https://github.com/your_github_account/fv3atm (push)
 
 You can sync your fork with the original repository. Note: before doing this, you must configure a remote that points to the upstream repository (see previous section).
 
-% git remote -v		           (you should see upstream remote in the list)
-% git fetch upstream  
-% git checkout develop	           (this is the develop branch in your own fork)    
-% git merge upstream/develop      (merge the code changes from develop branch in original repo to your develop branch in your own fork)  
-% git push origin develop         (push to the develop branch in your own fork)  
+```
+   git remote -v		   (you should see upstream remote in the list)
+   git fetch upstream  
+   git checkout develop	           (this is the develop branch in your own fork)    
+   git merge upstream/develop      (merge the code changes from develop branch in original repo to your develop branch in your own fork)  
+   git push origin develop         (push to the develop branch in your own fork)
+```
 
 ## Branching
 * It is suggested that users create their own feature branch in their fork.
@@ -94,34 +106,47 @@ You can sync your fork with the original repository. Note: before doing this, yo
 
 ## Create branch  
 
-* Clone the authoritative repository and configure remotes as on slide 10, then create a new branch from the head of the current develop branch of the authoritative repository:  
-% git checkout upstream/develop   
-% # the main develop branch name can differ from repo to repo, pease check  
-% git checkout -b your_branch_name  
-% # Not necessary at this point, but to push branch to your GitHub fork, use:  
-% git push origin your_branch_name  
+* Clone the authoritative repository and configure remotes as on slide 10, then create a new branch from the head of the current develop branch of the authoritative repository:
+
+```  
+   git checkout upstream/develop
+```   
+The main develop branch name can differ from repo to repo, pease check:
+```  
+   git checkout -b your_branch_name
+```  
+Although it is not necessary at this point, to push this branch to your GitHub fork, use:
+```  
+   git push origin your_branch_name
+``` 
 
 ## Delete branch
 
-Locally:   
-% git branch -d your_branch_name  
-Delete remote branch:    
-% git push origin --delete your_branch_name   
-Or: Go to your repository on GitHub, click on “ $number branches” right to “$number commits” in the middle of panel, in the next page, select the branch and click on the trash can button on the right.
+Locally:
+```   
+   git branch -d your_branch_name
+```  
+Delete remote branch:
+```    
+   git push origin --delete your_branch_name 
+```  
+Another option is to go to your repository on GitHub, click on “ $number branches” right to “$number commits” in the middle of panel, in the next page, select the branch and click on the trash can button on the right.
 
 [Creating and deleting branches](https://docs.github.com/en/github/collaborating-with-issues-and-pull-requests/creating-and-deleting-branches-within-your-repository)
 
 ## Merge your branch with official repository
 
-* It is critical to merge your feature branch in your fork with the develop branch in official repository. To do that, please make sure upstream remote is added to your repo (see Section _Sync your fork_ above).  
-% cd FV3   
-% git remote -v   (origin is your personal fork)  
-% git branch        (your_feature_branch will be shown, if not do: git checkout your_feature_branch)  
-% git fetch upstream  
-% git merge upstream/develop  
-(resolve conflicts if any)  
-% git commit -m”sync with the official develop branch”  
-% git push origin your_feature_branch  
+* It is critical to merge your feature branch in your fork with the develop branch in official repository. To do that, please make sure upstream remote is added to your repo (see Section _Sync your fork_ above).
+```  
+   cd FV3   
+   git remote -v   (origin is your personal fork)  
+   git branch        (your_feature_branch will be shown, if not do: git checkout your_feature_branch)  
+   git fetch upstream  
+   git merge upstream/develop  
+   (resolve conflicts if any)  
+   git commit -m”sync with the official develop branch”  
+   git push origin your_feature_branch
+``` 
 
 ## Create branches for development work
 
