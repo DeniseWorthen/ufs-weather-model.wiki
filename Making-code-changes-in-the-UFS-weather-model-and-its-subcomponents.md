@@ -139,7 +139,7 @@ Another option is to go to your repository on GitHub, click on “ $number branc
 * It is critical to merge your feature branch in your fork with the develop branch in official repository. To do that, please make sure upstream remote is added to your repo (see Section _Sync your fork_ above).
 ```  
    cd FV3   
-   git remote -v   (origin is your personal fork)  
+   git remote -v     (origin is your personal fork)  
    git branch        (your_feature_branch will be shown, if not do: git checkout your_feature_branch)  
    git fetch upstream  
    git merge upstream/develop  
@@ -157,83 +157,107 @@ UFS applications have hierarchical structure managed though git submodules. If y
 2. From the bottom up, create feature branches in your own forks in the code hierarchical path  
 3. Check out the ufs-weather-model recursively, create feature branches and update .gitmodules  
 
-% git clone --recursive https//github.com/ufs-community/ufs-weather-model  
-% cd ufs-weather-model/FV3/ccpp/physics  
-% git checkout -b your_feature_branch  
-% # configure remotes (slide 10): rename origin to upstream, add your fork as origin  
-% # make your code changes and commit those, then push to your GitHub fork  
-% git push origin your_feature_branch  
-% cd ../../ # this is the FV3 directory   
-% git checkout -b your_feature_branch   
-% vi .gitmodules  
-change: url = https://github.com/NCAR/ccpp-physics to url = https://github.com/your_github_account/ccpp-physics  
-change: branch=master to branch=your_feature_branch  
-% git status  # should see .gitmodules and ccpp/physics updated  
-% git add .gitmodules ccpp/physics  
-% # continues on next slide  
-% git commit -m “change ccpp-physics branch to your_feature_branch”  
-% # configure remotes (slide 10): rename origin to upstream, add your fork as origin  
-% # make your code changes and commit those, then push to your GitHub fork  
-% git push origin your_feature_branch  
-% cd ../ # this is the ufs-weather-model directory  
-% git checkout -b your_feature_branch  
-% vi .gitmodules
-change: url = https://github.com/NOAA-EMC/fv3atm to url = https://github.com/your_github_account/fv3atm change: branch=develop to branch=your_feature_branch  
-% git status  (should see .gitmodules and FV3 updated)  
-% git commit -m ”change fv3atm branch to your_feature_branch”  
-% # configure remotes (slide 10): rename origin to upstream, add your fork as origin  
-% # make your code changes and commit those, then push to your GitHub fork  
-% git push origin your_feature_branch  
+```
+   git clone --recursive https//github.com/ufs-community/ufs-weather-model  
+   cd ufs-weather-model/FV3/ccpp/physics  
+   git checkout -b your_feature_branch  
+   # configure remotes (slide 10): rename origin to upstream, add your fork as origin  
+   # make your code changes and commit those, then push to your GitHub fork  
+   git push origin your_feature_branch  
+   cd ../../ # this is the FV3 directory   
+   git checkout -b your_feature_branch   
+   vi .gitmodules  
+   change: url = https://github.com/NCAR/ccpp-physics to url = https://github.com/your_github_account/ccpp-physics  
+   change: branch=master to branch=your_feature_branch  
+   git status  # should see .gitmodules and ccpp/physics updated  
+   git add .gitmodules ccpp/physics  
+   # continues on next slide  
+   git commit -m “change ccpp-physics branch to your_feature_branch”  
+   # configure remotes (slide 10): rename origin to upstream, add your fork as origin  
+   # make your code changes and commit those, then push to your GitHub fork  
+   git push origin your_feature_branch  
+   cd ../ # this is the ufs-weather-model directory  
+   git checkout -b your_feature_branch  
+   vi .gitmodules
+   change: url = https://github.com/NOAA-EMC/fv3atm to url = https://github.com/your_github_account/fv3atm change: branch=develop to branch=your_feature_branch  
+   git status  (should see .gitmodules and FV3 updated)  
+   git commit -m ”change fv3atm branch to your_feature_branch”  
+   # configure remotes (slide 10): rename origin to upstream, add your fork as origin  
+   # make your code changes and commit those, then push to your GitHub fork  
+   git push origin your_feature_branch
+```  
 
 
 ## Merge your branch with official repository during development  
 
-% git clone  --recursive --branch your_feature_branch https//github.com/your_github_account/ufs-weather-model  
-% cd ufs-weather-model  
-% # for each of the submodules you made changes (used your own fork and branch), origin is now correctly pointing to your personal fork; thus you need to add the “upstream” remote for the authoritative repos  
-% git remote add upstream https://github.com/ufs-community/ufs-weather-model  
-% git remote update  
-% git remote -v show  
-origin	https://github.com/users_githubaccount/ufs-weather-model (fetch)  
-origin	https://github.com/users_githubaccount/ufs-weather-model (push)  
-upstream	https://github.com/ufs-community/ufs-weather-model (fetch)  
-upstream	https://github.com/ufs-community/ufs-weather-model (push)  
-% cd FV3  
-% git checkout your_fv3_feature_branch   
-% git submodule update --init --recursive  
-% # now add upstream remote for FV3   
-% git remote add upstream https://github.com/noaa-emc/fv3atm  
-% git remote update  
-% git remote -v show (you should see both your fork and the noaa-emc repo as remotes)  
-% cd ccpp/physics  
-% git checkout your_ccpp_feature_branch  
-% # now add upstream remote for ccpp  
-% git remote add upstream https://github.com/NCAR/ccpp-physics  
-% git remote update  
-% git remote -v show (you should see both your fork and the noaa-emc repo as remotes)  
-% # merge with official repository, note that the upstream branch is called “master” for ccpp-physics  
-% git fetch upstream  
-% git merge upstream/master  
-% # resolve conflict if any  
-% git commit -m”merge to the latest ccpp-physics master branch”  
-% git push origin your_feature_branch   
-% cd ../../ # now in FV3  
-% # merge with official repository, note that the upstream branch is called “develop” for fv3atm  
-% # and commit the submodule pointer update for ccpp-physics  
-% git fetch upstream  
-% git merge upstream/develop  
-% #resolve conflict, if any  
-% git add ccpp/physics && git commit -m “Update submodule pointer for ccpp-physics”  
-% git push origin your_feature_branch  
-% cd ../ # now in ufs-weather-model  
-% # merge with official repository, note that the upstream branch is called “develop” for   
-% # ufs-weather-model, also commit the submodule pointer update for fv3atm and push your   
-% # branch to your fork  
-% git fetch upstream  
-% git merge upstream/develop  
-% # resolve conflict if any  
-% git add FV3 && git commit -m “Update submodule pointer for FV3”  
-% git push origin your_feature_branch  
+```
+   git clone  --recursive --branch your_feature_branch https//github.com/your_github_account/ufs-weather-model  
+   cd ufs-weather-model
+```  
+For each of the modified submodules (using your own fork and branch), origin is now correctly pointing to your personal fork; thus you need to add the “upstream” remote for the authoritative repos:
+
+```  
+   git remote add upstream https://github.com/ufs-community/ufs-weather-model  
+   git remote update  
+   git remote -v show
+```
+Which shows:
+
+```  
+   origin	https://github.com/users_githubaccount/ufs-weather-model (fetch)  
+   origin	https://github.com/users_githubaccount/ufs-weather-model (push)  
+   upstream	https://github.com/ufs-community/ufs-weather-model (fetch)  
+   upstream	https://github.com/ufs-community/ufs-weather-model (push) 
+```
+``` 
+   cd FV3  
+   git checkout your_fv3_feature_branch   
+   git submodule update --init --recursive 
+``` 
+
+Now add upstream remote for FV3:
+
+```   
+   git remote add upstream https://github.com/noaa-emc/fv3atm  
+   git remote update  
+   git remote -v show (you should see both your fork and the noaa-emc repo as remotes)  
+   cd ccpp/physics  
+   git checkout your_ccpp_feature_branch
+```
+
+Now add upstream remote for ccpp:
+
+```  
+   git remote add upstream https://github.com/NCAR/ccpp-physics  
+   git remote update  
+   git remote -v show (you should see both your fork and the noaa-emc repo as remotes)
+```  
+Merge with official repository, note that the upstream branch is called “master” for ccpp-physics:
+```  
+   git fetch upstream  
+   git merge upstream/master  
+   (resolve conflict if any)  
+   git commit -m”merge to the latest ccpp-physics master branch”  
+   git push origin your_feature_branch   
+   cd ../../ # now in FV3
+```  
+Merge with official repository, note that the upstream branch is called “develop” for fv3atm and commit the submodule pointer update for ccpp-physics:
+```  
+   git fetch upstream  
+   git merge upstream/develop  
+   (resolve conflict, if any)  
+   git add ccpp/physics && git commit -m “Update submodule pointer for ccpp-physics”  
+   git push origin your_feature_branch  
+   cd ../ # now in ufs-weather-model
+```  
+Merge with official repository, note that the upstream branch is called “develop” for ufs-weather-model, also commit the submodule pointer update for fv3atm and push your branch to your fork:
+```  
+   git fetch upstream  
+   git merge upstream/develop  
+   (resolve conflict if any)  
+   git add FV3 && git commit -m “Update submodule pointer for FV3”  
+   git push origin your_feature_branch
+```  
 
 ## Test/use your branch with a different model
 
