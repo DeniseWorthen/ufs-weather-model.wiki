@@ -42,7 +42,7 @@ The main steps involved in the forking workflow are listed below and detailed in
 * Open a pull request from the new branch to the original repository to propose a commit to the original repository.
 * After the code is reviewed and committed, clean up after your pull request is merged.
 
-Note: In the following sections, some git commands are provided as examples to illustrate a way to use the Forking workflow. Developers may use other git commands to follow the Forking workflow.
+**Note:** In the following sections, some git commands are provided as examples to illustrate a way to use the Forking workflow. Developers may use other git commands to follow the Forking workflow.
 
 ## Forking
 
@@ -62,38 +62,42 @@ For more details, please see [Work with fork](https://docs.github.com/en/github/
 The example below, using fv3atm, explains how to configure a remote in your fork of an original repository.
 
 ```   
-   git clone https://github.com/NOAA-EMC/fv3atm  
-   git remote -v 
+git clone https://github.com/NOAA-EMC/fv3atm  
+git remote -v 
 ```
 You should see:
 
+```
 origin  https://github.com/NOAA-EMC/fv3atm (fetch)  
-origin  https://github.com/NOAA-EMC/fv3atm (push) 
+origin  https://github.com/NOAA-EMC/fv3atm (push)
+``` 
 
 ``` 
-   git remote rename origin upstream  
-   git remote add origin https://github.com/your_github_account/fv3atm  	
-   git remote update  
-   git remote -v
+git remote rename origin upstream  
+git remote add origin https://github.com/your_github_account/fv3atm  	
+git remote update  
+git remote -v
 ```
 
 Now you should see:
 
+```
 upstream        https://github.com/NOAA-EMC/fv3atm (fetch)  
 upstream        https://github.com/NOAA-EMC/fv3atm (push)  
 origin  https://github.com/your_github_account/fv3atm (fetch)  
-origin  https://github.com/your_github_account/fv3atm (push)  
+origin  https://github.com/your_github_account/fv3atm (push)
+```  
 
 ## Sync your fork
 
-You can sync your fork with the original repository. Note: before doing this, you must configure a remote that points to the upstream repository (see previous section).
+You can sync your fork with the original repository. **Note:** before doing this, you must configure a remote that points to the upstream repository (see previous section).
 
 ```
-   git remote -v		   (you should see upstream remote in the list)
-   git fetch upstream  
-   git checkout develop	           (this is the develop branch in your own fork)    
-   git merge upstream/develop      (merge the code changes from develop branch in original repo to your develop branch in your own fork)  
-   git push origin develop         (push to the develop branch in your own fork)
+git remote -v		      (you should see upstream remote in the list)
+git fetch upstream  
+git checkout develop	      (this is the develop branch in your own fork)    
+git merge upstream/develop    (merge the code changes from develop branch in original repo to your develop branch in your own fork)  
+git push origin develop       (push to the develop branch in your own fork)
 ```
 
 ## Branching
@@ -109,26 +113,26 @@ You can sync your fork with the original repository. Note: before doing this, yo
 * Clone the authoritative repository and configure remotes as on slide 10, then create a new branch from the head of the current develop branch of the authoritative repository:
 
 ```  
-   git checkout upstream/develop
+git checkout upstream/develop
 ```   
-The main develop branch name can differ from repo to repo, pease check:
+The main develop branch name can differ from repo to repo, please check:
 ```  
-   git checkout -b your_branch_name
+git checkout -b your_branch_name
 ```  
-Although it is not necessary at this point, to push this branch to your GitHub fork, use:
+Although it is not necessary at this point, you can push this branch to your GitHub fork:
 ```  
-   git push origin your_branch_name
+git push origin your_branch_name
 ``` 
 
 ## Delete branch
 
 Locally:
 ```   
-   git branch -d your_branch_name
+git branch -d your_branch_name
 ```  
 Delete remote branch:
 ```    
-   git push origin --delete your_branch_name 
+git push origin --delete your_branch_name 
 ```  
 Another option is to go to your repository on GitHub, click on “ $number branches” right to “$number commits” in the middle of panel, in the next page, select the branch and click on the trash can button on the right.
 
@@ -137,15 +141,16 @@ Another option is to go to your repository on GitHub, click on “ $number branc
 ## Merge your branch with official repository
 
 * It is critical to merge your feature branch in your fork with the develop branch in official repository. To do that, please make sure upstream remote is added to your repo (see Section _Sync your fork_ above).
+
 ```  
-   cd FV3   
-   git remote -v     (origin is your personal fork)  
-   git branch        (your_feature_branch will be shown, if not do: git checkout your_feature_branch)  
-   git fetch upstream  
-   git merge upstream/develop  
-   (resolve conflicts if any)  
-   git commit -m”sync with the official develop branch”  
-   git push origin your_feature_branch
+cd FV3   
+git remote -v     (origin is your personal fork)  
+git branch        (your_feature_branch will be shown, if not do: git checkout your_feature_branch)  
+git fetch upstream  
+git merge upstream/develop  
+(resolve conflicts if any)  
+git commit -m”sync with the official develop branch”  
+git push origin your_feature_branch
 ``` 
 
 ## Create branches for development work
@@ -155,38 +160,34 @@ UFS applications have hierarchical structure managed though git submodules. If y
 1. Check UFS application hierarchical structure, create your own forks from the repositories that you are going to make changes to. If you create forks in subcomponent, make sure you create forks for all the repositories in the path from the subcomponent up to ufs-weather-model. 
     * E.g. if you need to make changes in ccpp/physics, you need to create forks from NCAR’s ccpp/physics repository, EMC’s fv3atm repository and ufs-community’s ufs-weather-model repository
 2. From the bottom up, create feature branches in your own forks in the code hierarchical path  
-3. Check out the ufs-weather-model recursively, create feature branches and update .gitmodules  
+3. Check out the ufs-weather-model recursively, create feature branches and update ``.gitmodules``  
 
 ```
-   git clone --recursive https//github.com/ufs-community/ufs-weather-model  
-   cd ufs-weather-model/FV3/ccpp/physics  
-   git checkout -b your_feature_branch  
-   # configure remotes (slide 10): rename origin to upstream, add your fork as origin  
-   # make your code changes and commit those, then push to your GitHub fork  
-   git push origin your_feature_branch  
-   cd ../../ # this is the FV3 directory   
-   git checkout -b your_feature_branch   
-   vi .gitmodules  
-   change: url = https://github.com/NCAR/ccpp-physics to url = https://github.com/your_github_account/ccpp-physics  
-   change: branch=master to branch=your_feature_branch  
-   git status  # should see .gitmodules and ccpp/physics updated  
-   git add .gitmodules ccpp/physics  
-   # continues on next slide  
-   git commit -m “change ccpp-physics branch to your_feature_branch”  
-   # configure remotes (slide 10): rename origin to upstream, add your fork as origin  
-   # make your code changes and commit those, then push to your GitHub fork  
-   git push origin your_feature_branch  
-   cd ../ # this is the ufs-weather-model directory  
-   git checkout -b your_feature_branch  
-   vi .gitmodules
-   change: url = https://github.com/NOAA-EMC/fv3atm to url = https://github.com/your_github_account/fv3atm change: branch=develop to branch=your_feature_branch  
-   git status  (should see .gitmodules and FV3 updated)  
-   git commit -m ”change fv3atm branch to your_feature_branch”  
-   # configure remotes (slide 10): rename origin to upstream, add your fork as origin  
-   # make your code changes and commit those, then push to your GitHub fork  
-   git push origin your_feature_branch
+git clone --recursive https//github.com/ufs-community/ufs-weather-model  
+cd ufs-weather-model/FV3/ccpp/physics  
+git checkout -b your_feature_branch
 ```  
+Configure remotes (slide 10): rename origin to upstream, add your fork as origin make your code changes and commit those, then push to your GitHub fork:
 
+```  
+git push origin your_feature_branch  
+cd ../../ # this is the FV3 directory   
+git checkout -b your_feature_branch   
+vi .gitmodules  
+change: url = https://github.com/NCAR/ccpp-physics to url = https://github.com/your_github_account/ccpp-physics  
+change: branch=master to branch=your_feature_branch  
+git status  # should see .gitmodules and ccpp/physics updated  
+git add .gitmodules ccpp/physics    
+git commit -m “change ccpp-physics branch to your_feature_branch” 
+git push origin your_feature_branch  
+cd ../ # this is the ufs-weather-model directory  
+git checkout -b your_feature_branch  
+vi .gitmodules
+change: url = https://github.com/NOAA-EMC/fv3atm to url = https://github.com/your_github_account/fv3atm change: branch=develop to branch=your_feature_branch  
+git status  (should see .gitmodules and FV3 updated)  
+git commit -m ”change fv3atm branch to your_feature_branch” 
+git push origin your_feature_branch
+```  
 
 ## Merge your branch with official repository during development  
 
