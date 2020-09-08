@@ -70,6 +70,8 @@ begin
     ifile = dsets(i,1)+"/phyf"+timesteps(k)+".nc"
     print("Processing "+dsets(i,0)+" "+ifile)
 
+    setfileoption("nc","MissingToFillValue",False)
+
     ;--- read file ---
     nc = addfile(ifile(0), "r")
 
