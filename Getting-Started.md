@@ -1,8 +1,8 @@
 This page will help you to setup and run a basic test case using the ufs-weather-model, which is used in multiple UFS applications.
 
-If you would like to engage in development or run a full set of regression tests, you will need to refer to the [UFS Weather Model User's Guide](https://ufs-weather-model.readthedocs.io/en/ufs-v1.0.0/).
+If you would like to engage in development or run a full set of regression tests, you will need to refer to the [UFS Weather Model User's Guide](https://ufs-weather-model.readthedocs.io/en/ufs-v1.1.0/).
 
-This weather model repository does not include a workflow, pre-processing (preparation of inputs), or post-processing. Such workflows are available through the application-level repositories in this ufs-community organization, such as the [UFS Medium-Range Weather Application](https://github.com/ufs-community/ufs-mrweather-app/wiki). Inclusion of workflows makes the model configuration much easier to modify. If you would like to change the resolution, physics package, initial conditions, output frequency, or other aspects of the model, it is recommended that you use an application. The UFS Medium-Range Weather Application 1.0 was released in March 2020.
+This weather model repository does not include a workflow, pre-processing (preparation of inputs), or post-processing. Such workflows are available through the application-level repositories in this ufs-community organization, such as the [UFS Medium-Range Weather Application](https://github.com/ufs-community/ufs-mrweather-app/wiki). Inclusion of workflows makes the model configuration much easier to modify. If you would like to change the resolution, physics package, initial conditions, output frequency, or other aspects of the model, it is recommended that you use an application. The UFS Medium-Range Weather Application 1.1 was released in September 2020.
 
 If you encounter problems, please check the [ufs-weather-model issues](https://github.com/ufs-community/ufs-weather-model/issues) page. You can also submit a question to the UFS Weather Model Support Forum.
 
@@ -27,12 +27,12 @@ Note that working directories are often non-backed up file systems. If you are m
 ### Clone the ufs-weather-model repositories
 
 You can now clone the ufs-weather-model repository. 
-You will be using a tag called `ufs-v1.0.0` on a branch called `release/public-v1`:
+You will be using a tag called `ufs-v1.1.0` on a branch called `release/public-v1`:
 
 ```
 % git clone https://github.com/ufs-community/ufs-weather-model.git ufs-weather-model
 % cd ufs-weather-model
-% git checkout ufs-v1.0.0
+% git checkout ufs-v1.1.0
 % git submodule update --init --recursive
 ```
 This tag has been tested with the example used in this section. If you would like to work with the head of the development branch, which has the very latest code changes, you can replace the tag in the checkout command with `develop`. This code may not be fully tested or work with this example. To get the latest changes on the `release/public-v1` branch, replace the tag with this branch name. 
@@ -53,7 +53,7 @@ The starting point for downloading and building prerequisite libraries is the [N
 
 For some platforms, the instructions on the NCEPLIBS-external wiki page and README files extend through compilation of the Weather Model.
 
-If that's not the case for your platform, see the [UFS Weather Model User's Guide section called "Building and Running the UFS Weather Model"](https://ufs-weather-model.readthedocs.io/en/ufs-v1.0.0/BuildingAndRunning.html) for instructions on how to compile the model. You will need to first set paths to the prerequisite libraries so that the compiler can find them. Note that if you are on a pre-configured platform, you can use modulefiles to do this, but if you are not, you will need to set the paths manually. The User's Guide section has instructions for both.
+If that's not the case for your platform, see the [UFS Weather Model User's Guide section called "Building and Running the UFS Weather Model"](https://ufs-weather-model.readthedocs.io/en/ufs-v1.1.0/BuildingAndRunning.html) for instructions on how to compile the model. You will need to first set paths to the prerequisite libraries so that the compiler can find them. Note that if you are on a pre-configured platform, you can use modulefiles to do this, but if you are not, you will need to set the paths manually. The User's Guide section has instructions for both.
 
 ## 3 Download a Test Case
 
@@ -151,7 +151,7 @@ Execute the following commands to get and run the script.
 % ncl plot_ufs_phyf.ncl
 ```
 
-For reference and comparison, two example plots are below. They are consistent with the tag `ufs-v1.0.0`. Your results may look different if you are using a different branch or tag. 
+For reference and comparison, two example plots are below. They are consistent with the tag `ufs-v1.1.0`. Your results may look different if you are using a different branch or tag. 
 
 <table>
   <td><a href="images/ufs-weather-model_tmp2m_24h.png"><img src="images/ufs-weather-model_tmp2m_24h.png" alt="2M Air Temperature"></a></td>
