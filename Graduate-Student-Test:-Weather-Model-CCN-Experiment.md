@@ -1,8 +1,8 @@
 ## Test Description
 
-This test assesses how easy it is to access and run a UFS code, modify a configuration file to change a physics parameter, re-run the code and then compare results for the UFS Weather Model. It is an example of a code usability evaluation following the "[Graduate Student Test](https://ufscommunity.org/#/science/gst)" protocol developed for the [Unified Forecast System (UFS)](https://ufscommunity.org/index.html). After completing the technical exercise, participants submit feedback on their experience through a short questionnaire. You don't have to be a graduate student to take the test - all feedback is appreciated. If you would like to take the test and submit your feedback, [please register here](https://forms.gle/FUBkjGxEUn8mK2EeA).
+This test assesses how easy it is to access and run a UFS code, modify a configuration file to change a physics parameter, re-run the code and then compare results for the UFS Weather Model. It is an example of a code usability evaluation following the "[Graduate Student Test](https://ufscommunity.org/science/gst)" protocol developed for the [Unified Forecast System (UFS)](https://ufscommunity.org/index.html). For more information about the feedback we've received, please visit the "[Graduate Student Test](https://ufscommunity.org/science/gst)" page.
 
-There is a brief description of the model code in the [UFS Weather Model User's Guide](https://ufs-weather-model.readthedocs.io/en/ufs-v1.0.0/), and pointers to additional documentation. 
+There is a brief description of the model code in the [UFS Weather Model User's Guide](https://ufs-weather-model.readthedocs.io/en/ufs-v1.1.0/), and pointers to additional documentation. 
 
 In order to perform the test, you will run the model for 24 hours, make a change in the namelist to increase the concentration of cloud condensation nucleii (CCN), and perform another 24 hour run with this change. Then you will compare the total cloud cover field before and after the change.
 
