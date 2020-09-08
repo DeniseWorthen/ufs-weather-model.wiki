@@ -11,7 +11,7 @@ Depending on what you are doing, you may need different versions of the User's G
 
 | Version | Description |
 | :---    | :--- |
-| [Tag ufs-v1.0.0]( https://ufs-weather-model.readthedocs.io/en/ufs-v1.0.0) | Documentation for the most recent release and the version currently used in the [Getting Started](https://github.com/ufs-community/ufs-weather-model/wiki/Getting-Started) section and [Graduate Student Test](https://github.com/ufs-community/ufs-weather-model/wiki/Graduate-Student-Test%3A-Weather-Model-CCN-Experiment). |
+| [Tag ufs-v1.1.0]( https://ufs-weather-model.readthedocs.io/en/ufs-v1.1.0) | Documentation for the most recent release and the version currently used in the [Getting Started](https://github.com/ufs-community/ufs-weather-model/wiki/Getting-Started) section and [Graduate Student Test](https://github.com/ufs-community/ufs-weather-model/wiki/Graduate-Student-Test%3A-Weather-Model-CCN-Experiment). |
 | [Latest]( https://ufs-weather-model.readthedocs.io/en/latest/ ) | Documentation for the head of the development. This may have gaps and errors. | 
 
 You can also get expert help through a user support forum set up specifically for the UFS Weather Model.
@@ -45,5 +45,5 @@ In the table, the left column shows the component names and the right column sho
 % git checkout develop (or tags)
 % git submodule update --init --recursive
 ```
-Developers who are making code changes will need to refer to the [Weather Model User's Guide](https://ufs-weather-model.readthedocs.io/en/ufs-v1.0.0/). They will need to [create a GitHub account](https://github.com/ufs-community/ufs/wiki/Creating-a-GitHub-Account-for-Development-Work) if they do not already have one.
+Developers who are making code changes will need to refer to the [Weather Model User's Guide](https://ufs-weather-model.readthedocs.io/en/ufs-v1.1.0/). They will need to [create a GitHub account](https://github.com/ufs-community/ufs/wiki/Creating-a-GitHub-Account-for-Development-Work) if they do not already have one.
 
