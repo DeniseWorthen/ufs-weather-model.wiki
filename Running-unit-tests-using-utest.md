@@ -19,4 +19,22 @@ NOTE: THIS PAGE IS UNDER CONSTRUCTION
 
 ## Procedure to Run Unit Test
 - Developers finish code changes and do their own tests
+- Pick a test case under `ufs-weather-model/tests/tests` that is relevant to his/her code changes
+- Modify or add a test case if no test exists that can test the developer's code changes
+- `$ cd ufs-weather-model/tests`
+- `$ ./utest -n <test-name>`
+- Check and commit the unit test report/logfile to the developer's branch
+- Make a pull request
 
+## Examples (using fv3_ccpp_control as <test-name>)
+- To run all tests: `$ ./utest -n fv3_ccpp_control`
+- To run THR test only: `$ ./utest -n fv3_ccpp_control -c thr`
+- To run MPI and DCP tests only: `$ ./utest -n fv3_ccpp_control -c mpi,dcp`
+- To run DBG and RST tests only: `$ ./utest -n fv3_ccpp_control -c dbg,rst`
+
+## Command Line Interface
+- `$ ./utest -h`: displays usage of shell script
+- `$ ./utest -n <test-name>`: runs all unit tests for test-name
+- `$ ./utest -n <test-name> -c <test-case>`: runs a specific unit test case (`thr`, `mpi`, `dcp`, `rst`, `bit`, `dbg`)
+- Other option flags are:
+  - `-k`: keep run directory
