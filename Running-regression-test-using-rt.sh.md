@@ -2,20 +2,18 @@ NOTE: THIS PAGE IS IN CONSTURCTION
 
 ## Shell script-based Regression Test: rt.sh
 - Set of simple shell script files and input files
-- Also used by ufs-weather-model
 - Build + Run
 - Run only (workaround)
 - Supports Rocoto and ecFlow workflow managers
-- Currently supports Hera and Orion
-- ./rt.sh -f to run full regression test
-- ./rt.sh -c to create new baseline
-- Regression test root directory: ufs-s2s-model/tests
+- ./rt.sh -f to run full regression tests
+- ./rt.sh -c to create new baselines
+- Regression test root directory: UFS/tests
 
 ## rt.sh related Files
 rt.sh calls: 
 * detect_machine.sh
-* compile.sh, compile.sh calls GNUmakefile
-* run_test.sh, run_test.sh calls rt_fv3.sh, rt_fv3.sh calls rt_utils.sh
+* compile.sh, compile.sh calls CMake
+* run_test.sh, run_test.sh calls rt_utils.sh
 * run_tests.sh uses following input files: 
      * rt.conf
      * default_vars.sh
@@ -24,10 +22,8 @@ rt.sh calls:
 
 ## rt.sh related Files
 * detect_machine.sh: detect and assign machine name, set account (nems is default)
-* compile.sh: build a model using GNUmakefile (make app=*)
 * Run regression test
-     * run_test.sh: sets environment variables, run directory, etc., and calls rt_fv3.sh
-     * rt_fv3.sh: prepares a canned case in the run directory, and calls rt_utils functions
+     * run_test.sh: sets env variables, run directory, etc., prepares a canned case in the run directory, and calls rt_utils functions
      * rt_utils.sh: contains utility functions, e.g.,
          * submit_and_wait
          * check_results
