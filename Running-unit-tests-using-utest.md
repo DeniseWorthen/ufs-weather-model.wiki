@@ -60,3 +60,17 @@ NOTE: THIS PAGE IS UNDER CONSTRUCTION
 - `utest.bld`: `ufs-weather-model/tests`
 - `<test-name>`: `ufs-weather-model/tests/tests`
 - `UnitTests_<machine>.<compiler>.log`: `ufs-weather-model/tests`
+- `Compile_ut_<machine>.<compiler>.log`: `ufs-weather-model/tests`
+- `log_ut_<machine>.<compiler>` directory: `ufs-weather-model/tests`
+- Run directory
+  - On Hera: `/scratch1/NCEPDEV/stmp2/$USER/FV3_UT/ut_*`
+  - On Orion: `/work/noaa/stmp/$USER/stmp/$USER/FV3_UT/ut_*`
+  - On Dell P3: `/gpfs/dell2/ptmp/$USER/FV3_UT/ut_*`
+
+## Details on Unit Test Configuration
+- THR: Number of threads = 2, Tasks per node /= 2
+- MPI: JNPES /= 2, WRITE_GROUP = 2, WRTTASK_PER_GROUP = 12
+- DCP: Swap INPES and JNPES
+- RST: use restart files at middle of the run (SHOUR+FHMAX/2) and compare results at end of the run (SHOUR+FHMAX)
+- BIT: able to compile and run to completion with different precision
+- DBG: able to compile and run to completion in debug mode
