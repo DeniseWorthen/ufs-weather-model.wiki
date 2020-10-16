@@ -38,3 +38,25 @@ NOTE: THIS PAGE IS UNDER CONSTRUCTION
 - `$ ./utest -n <test-name> -c <test-case>`: runs a specific unit test case (`thr`, `mpi`, `dcp`, `rst`, `bit`, `dbg`)
 - Other option flags are:
   - `-k`: keep run directory
+  - `-e`: use ecFlow
+  - `-b`: test bit reproducibility
+  - `-d`: test debug reproducibility
+  - `-x`: skip compilation
+  - `-z`: skip running (i.e., only compiles)
+
+## Input Files
+- `utest.bld`
+  - Specify required build options
+  - e.g. `WW3=Y`, `CCPP=Y`, etc.
+  - 
+
+## Output Files
+- `UnitTests_<machine>.<compiler>.log`: unit test logfile (commit)
+- `Compile_ut_<machine>.<compiler>.log`: compile logfile (do not commit)
+- `ufs-weather-model/log_ut_<machine>.<compiler>` directory (do not commit)
+
+## File Locations Summary
+- `utest`: `ufs-weather-model/tests`
+- `utest.bld`: `ufs-weather-model/tests`
+- `<test-name>`: `ufs-weather-model/tests/tests`
+- `UnitTests_<machine>.<compiler>.log`: `ufs-weather-model/tests`
