@@ -1,5 +1,3 @@
-NOTE: THIS PAGE IS UNDER CONSTRUCTION
-
 ## What is Unit Test
 - A suite of tests
 - Each test addresses a single aspect of the requirement a new implementation should satisfy:
@@ -46,9 +44,9 @@ NOTE: THIS PAGE IS UNDER CONSTRUCTION
 
 ## Input Files
 - `utest.bld`
-  - Specify required build options
-  - e.g. `WW3=Y`, `CCPP=Y`, etc.
-  - 
+  - Specify required build options in this format: `<test-name> | <build_opt>`
+  - `<build_opt>` can be `WW3=Y`, `CCPP=Y`, etc.
+- `<test-name>`, `<INPUT_NML>`, `<FV3_RUN>`: all similar to those in regression tests
 
 ## Output Files
 - `UnitTests_<machine>.<compiler>.log`: unit test logfile (commit)
