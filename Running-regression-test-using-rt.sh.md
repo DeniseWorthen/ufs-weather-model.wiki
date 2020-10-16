@@ -1,4 +1,4 @@
-NOTE: THIS PAGE IS IN CONSTURCTION
+NOTE: THIS PAGE IS UNDER CONSTURCTION
 
 ## Shell script-based Regression Test: rt.sh
 - Set of simple shell script files and input files
