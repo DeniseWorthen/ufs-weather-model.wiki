@@ -24,7 +24,7 @@
 - Check and commit the unit test report/logfile to the developer's branch
 - Make a pull request
 
-## Examples (using fv3_ccpp_control as <test-name>)
+## Examples (using fv3_ccpp_control as \<test-name\>)
 - To run all tests: `$ ./utest -n fv3_ccpp_control`
 - To run THR test only: `$ ./utest -n fv3_ccpp_control -c thr`
 - To run MPI and DCP tests only: `$ ./utest -n fv3_ccpp_control -c mpi,dcp`
