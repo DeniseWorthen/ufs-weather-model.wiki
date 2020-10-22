@@ -33,8 +33,13 @@ The ufs-weather-model repository supports several UFS applications. It contains 
 |      └── GFDL_atmos_cubed_sphere |     [https://github.com/NOAA-EMC/GFDL_atmos_cubed_sphere](https://github.com/NOAA-EMC/GFDL_atmos_cubed_sphere)|
 |      └──  ccpp-framework         |      [https://github.com/NCAR/ccpp-framework](https://github.com/NCAR/ccpp-framework)|
 |      └── ccpp-physics           |        [https://github.com/NCAR/ccpp-physics](https://github.com/NCAR/ccpp-physics)|
-|\|── stochastic_physics          |      [https://github.com/noaa-psd/stochastic_physics](https://github.com/noaa-psd/stochastic_physics)|
 |\|── WW3                        |       [https://github.com/NOAA-EMC/WW3](https://github.com/NOAA-EMC/WW3)|
+|\|── MOM6-interface/MOM6        |              [https://github.com/NOAA-EMC/MOM6](https://github.com/NOAA-EMC/MOM6)|
+|\|── MOM6-interface/mkmf | [https://github.com/NOAA-EMC/mkmf](https://github.com/NOAA-EMC/mkmf)|
+|\|── CICE-interface/CICE       |              [https://github.com/NOAA-EMC/CICE](https://github.com/NOAA-EMC/CICE)|
+|\|── CMEPS | [https://github.com/NOAA-EMC/CMEPS](https://github.com/NOAA-EMC/CMEPS) |
+|\|── stochastic_physics          |      [https://github.com/noaa-psd/stochastic_physics](https://github.com/noaa-psd/stochastic_physics)|
+
 
 In the table, the left column shows the component names and the right column shows the component authoritative repositories. The ufs-weather-model currently uses git submodule to manage the sub-components. Developers may need to work with several components at the same time and need to get their changes committed to the components' authoritative repositories. To do that, developers need to follow the code management practices of the authoritative repositories. Once the component authoritative repositories have been updated, the changes will be brought into the ufs-weather-model repository by its code managers.
 
