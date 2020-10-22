@@ -41,7 +41,7 @@ The PET layout for each component then needs to be adjusted consistent with the 
 Changing the number of PEs for CICE
 ######################################
 
-In CICE6, model run-time resources can be set at run time. Dave Bailey at NCAR has provided the following useful information. 
+In CICE6, the PE tasks can be set at run time. Dave Bailey at NCAR has provided the following useful information. 
 
 
   The main settings in the ``domain_nml`` used to set the run-time resources are:
