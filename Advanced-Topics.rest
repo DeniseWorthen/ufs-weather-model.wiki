@@ -38,6 +38,48 @@ The number of FV3 tasks is then given by:
 The PET layout for each component then needs to be adjusted consistent with the *TASKS*. For the coupled model, the mediator is given the number of FV3 tasks, but without including the the write tasks. For example, if INPES x JNPES x ntiles = 3x8x6 = 144 then the mediator is given 144 tasks and FV3 will be given 144 plus the number of write tasks.
 
 
+Changing the number of PEs for CICE
+######################################
+
+In CICE6, model run-time resources can be set at run time. Dave Bailey at NCAR has provided the following useful information. 
+
+
+  The main settings in the ``domain_nml`` used to set the run-time resources are:
+
+  .. code-block::
+
+     block_size_x (number of grid cells per block in the x-direction)
+     block_size_y (number of grid cells per block in the y-direction)
+     max_blocks (number of blocks per processor maximum)
+     distribution_type (how the blocks are laid out on the processors)
+     processor_shape (what the approximate shape of each block looks like)
+
+    While CICE does not necessarily need to have the same number of blocks as processors, this is usually a good rule of thumb. When you get up 
+    into higher processor counts, the 'spacecurve' or 'sectrobin' distribution_type with smaller square shaped blocks can be used. Also, as you 
+    go up in processors it might also be useful to have OpenMP threading. In this case you would have more than one block per processor and 
+    max_blocks would need to be increased.
+
+More information about decomposition choices and performance can be found in the `CICE documentation <https://cice-consortium-cice.readthedocs.io/en/master/user_guide/ug_implementation.html?highlight=domain_nml#performance>`_.
+
+For the regresson tests, the following settings in ``domain_nml`` are used::
+
+    processor_shape   = 'slenderX2'
+    nprocs            = NPROC_ICE
+    nx_global         = NX_GLB
+    ny_global         = NY_GLB
+    block_size_x      = BLCKX
+    block_size_y      = BLCKY
+    max_blocks        = -1
+
+
+Where for ``NPROC_ICE`` (the number of TASKS assinged to ice), :: 
+ 
+  BLCKX=NX_GLB/(NPROC_ICE/2)
+  BLCKY=NY_GLB/2
+
+and NX_GLB and NY_GLB are the domain size in the x and y directions. 
+
+
 Profiling Timing Across Components 
 ##################################
 
