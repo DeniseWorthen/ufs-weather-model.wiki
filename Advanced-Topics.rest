@@ -79,6 +79,18 @@ Where for ``NPROC_ICE`` (the number of TASKS assinged to ice), ::
 
 and NX_GLB and NY_GLB are the domain size in the x and y directions. 
 
+Using the CMEPS mediator to understand the coupling fields (*under construction*)
+#################################################################################
+
+The CMEPS mediator has the ability to write out all the coupling fields between various components at any given point in the run sequence. There are two required changes to the standard coupled model run sequence required to use this feature. First, the ``MED med_phases_history_write`` should be added at the desired point in the run sequence. Secondly, the ``MED_attributes`` need to have the history writes enabled with the settings::
+
+   history_n = 1
+   history_option = nsteps
+
+When the model is executed, a series of coupler history files will be written to the RESTART directory (the ability to write to the run directory will be implemented in a future update). Within this history file, each coupled field which the mediator has at that exact point in the run sequence is written. For example, the field ``atmImp_field_name`` is the mediator field imported from the ATM while ``atmExp_field_name`` is the field that the mediator will export to the ATM. 
+
+While CMEPS uses a mesh internally, in the history files the fields to and from the OCN and ICE components are written on their native model grids (this is the purpose of the cpl_scalars). However, since for UFSAtm the tiled fields cannot be represented in a single array, they are written in the history files on the mesh (1-D) grid.
+
 
 Profiling Timing Across Components 
 ##################################
