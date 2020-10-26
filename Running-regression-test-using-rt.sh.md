@@ -7,14 +7,14 @@ NOTE: THIS PAGE IS UNDER CONSTURCTION
 - Supports Rocoto and ecFlow workflow managers
 - ./rt.sh -f to run full regression tests
 - ./rt.sh -c to create new baselines
-- Regression test root directory: UFS/tests
+- Regression test root directory: ufs-weather-model/tests
 
 ## rt.sh related Files
 rt.sh calls: 
 * detect_machine.sh
-* compile.sh, compile.sh calls CMake
-* run_test.sh, run_test.sh calls rt_utils.sh
-* run_tests.sh uses following input files: 
+* compile.sh
+* run_test.sh which calls rt_utils.sh
+* rt.sh uses following input files: 
      * rt.conf
      * default_vars.sh
      * \<test-name\>
@@ -22,27 +22,27 @@ rt.sh calls:
 
 ## rt.sh related Files
 * detect_machine.sh: detect and assign machine name, set account (nems is default)
-* Run regression test
-     * run_test.sh: sets env variables, run directory, etc., prepares a canned case in the run directory, and calls rt_utils functions
-     * rt_utils.sh: contains utility functions, e.g.,
-         * submit_and_wait
-         * check_results
-         * rocoto_create_compile_task, rocoto_create_run_task, rocoto_run, rocoto_kill
-         * ecflow_create_compile_task, ecflow_create_run_task, ecflow_run, ecflow_kill
+* compile.sh: calls build.sh which in turn invokes CMake build
+* run_test.sh: sets env variables, run directory, etc., prepares a canned case in the run directory, and calls rt_utils functions
+* rt_utils.sh: contains utility functions, e.g.,
+     * submit_and_wait
+     * check_results
+     * rocoto_create_compile_task, rocoto_create_run_task, rocoto_run, rocoto_kill
+     * ecflow_create_compile_task, ecflow_create_run_task, ecflow_run, ecflow_kill
 
 ## Input Files: 1) rt.conf
-* rt.conf: specify compile and run cases corresponding to ../compsets/all.input
-* COMPILE: specify \<appBuilder-name\> located in ../
+* rt.conf: specify compile and run cases
+* COMPILE: specify build options
 * RUN: specify \<test-name\> located in tests/
 * Each row is processed sequentially
-* Workflow managers: RUN depends on preceding COMPILE. Currently, only one COMPILE at a time (cf. ufs-weather-model)
+* Workflow managers: RUN depends on preceding COMPILE
 
 ## Input Files: 2) tests\/\<test-name\>
 * Two levels to set simulation parameters
-     * default_vars.sh sets default values, similar to cpl_defaults in ../compsets/fv3mom6cice5.input
+     * default_vars.sh sets default values
      * \<test-name\> overrides default values, adds test-specific parameters, e.g., 
          * SYEAR=2013, FHMAX=24, FDIAG=6, WLCLK=30
-* Set environment variables that are passed onto various template files in ../parm/
+* Set environment variables that are passed onto various template files in parm/
      * input.*.nml.IN
      * nems.configure.*.IN
      * model_configure.IN
@@ -61,7 +61,7 @@ rt.sh calls:
 ## Default Directories specified in rt.sh
 * Baseline directory (RTPWD)
      * Hera: /scratch1/NCEPDEV/nems/emc.nemspara/RT/FV3-MOM6-CICE5/develop-YYYYMMDD
-     * Orion: /work/noaa/stmp/jminsuk/RT/FV3-MOM6-CICE5/develop-20200504 (temporary)
+     * Orion: /work/noaa/nems/emc.nemspara/RT/FV3-MOM6-CICE5/develop-YYYYMMDD
 * Run directory root (RUNDIR_ROOT)
      * Hera: /scratch1/NCEPDEV/stmp2/${USER}/S2S_RT/rt_$$
      * Orion: /work/noaa/stmp/${USER}/stmp/${USER}/S2S_RT/rt_$$
@@ -72,11 +72,9 @@ rt.sh calls:
 
 ## Build
 * Triggered by COMPILE row in rt.conf with specified \<MAKE_OPT\>
-* Build is done using GNUmakefile in ../NEMS/
-* compile.sh is a simple wrapper around GNUmakefile to interface with rt.sh
-    * See [here](https://github.com/ufs-community/ufs-s2s-model/wiki/Building-UFS-S2S-model-using-compile.sh-script) for details
-* If you prefer to build exe file separately (i.e., w/o rt.sh), place a copy in ufs-s2s-model/tests
-    * $ cp ../NEMS/exe/NEMS.x fcst_0.exe
+* Build is done using CMakeLists.txt in ..
+* compile.sh is a simple wrapper to interface with rt.sh
+* If you build exe file separately (i.e., w/o rt.sh), make a copy as ufs-s2s-model/tests/fv3_0.exe. Also,
     * $ cp ../NEMS/src/conf/modules.nems modules.fcst_0
 * If you want to reuse your exe, keep a copy with a different name
 
