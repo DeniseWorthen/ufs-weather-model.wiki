@@ -8,6 +8,7 @@ Here is the information on the model history file output fields.
 WW3 output fields can be found at: https://github.com/NOAA-EMC/WW3/blob/develop/model/inp/ww3_shel.inp#L84-L228
 
 ### MOM6
+The available output history will also be generated in your run directory inside the subdirectory "MOM6_OUTPUT"  with the name "available_diags.000000" after you run the system. Note the content in the file may differ slightly depending on the model configuration, see [MOM6 doc](https://noaa-gfdl.github.io/MOM6/APIs/Diagnostics.html#native_diagnostics). The current
 MOM6 output fields can be found at [here](https://docs.google.com/document/d/16FAMQUjmex9pOa-ilb2YNmGavNJrZ_FDGY8iIRdWMdY/edit?ts=5f977d4b)
 
 ### CICE6
