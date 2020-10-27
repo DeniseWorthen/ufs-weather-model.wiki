@@ -8,6 +8,7 @@ Here is the information on the model history file output fields.
 WW3 output fields can be found at: https://github.com/NOAA-EMC/WW3/blob/develop/model/inp/ww3_shel.inp#L84-L228
 
 ### MOM6
+MOM6 output fields can be found at [here](https://docs.google.com/document/d/16FAMQUjmex9pOa-ilb2YNmGavNJrZ_FDGY8iIRdWMdY/edit?ts=5f977d4b)
 
 ### CICE6
 * History output is controlled by the multiple ``icefields`` lists in ``ice_in``. Details for controlling the history output (variable selection and time frequency) are found in the CICE documentation section [3.1.5.1](https://cice-consortium-cice.readthedocs.io/en/master/user_guide/ug_implementation.html#history-files)
