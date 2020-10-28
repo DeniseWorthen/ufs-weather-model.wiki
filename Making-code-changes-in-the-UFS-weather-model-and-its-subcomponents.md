@@ -217,4 +217,4 @@ Please create an [Issue] if you have any questions/suggestions.
 <!--- URL SHORTCUTS/LINKS HERE --->
 [UFS-Weather-Model]: https://github.com/ufs-community/ufs-weather-model
 [PR]: ../pulls
-[Issue]: ./issues
+[Issue]: ../issues
