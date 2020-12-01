@@ -106,7 +106,7 @@ b) Edit the script ``cice5_mx025.to.lowres.ncl`` to customize the locations, dat
 c) To create a set of new ICs for multiple dates, batch processing can be done either inside of NCL, or you can call NCL from a script. 
 
    You can see an explanation of how to call NCL from a script `here <https://www.ncl.ucar.edu/Document/Manuals/Ref_Manual/NclCLO.shtml>`_. 
-   To loop over the dates and directories inside of NCL itself, the script ``batch_sis2_cice5.ncl`` can be used as an example.
+   To loop over the dates and directories inside of NCL itself, the script ``batch_sis2_cice5.ncl`` can be used as an example. 
 
 d) Examining the IC files created (placeholder)
 
