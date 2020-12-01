@@ -37,7 +37,7 @@ a) Clone the `GridGen <https://github.com/DeniseWorthen/GridGen.git>`_ repo. Thi
 2. Creating the regridding weights files
 -------------------------------------------
 
-a) Clone the `WeightGen <https://github.com/DeniseWorthen/WeightGen.git>`_ repo. This repo contains NCL routines to create both the mesh file 
+a) Clone the `WeightGen <https://github.com/DeniseWorthen/WeightGen/tree/feature/removegengrid>`_ repo. This repo contains NCL routines to create both the mesh file 
    and the regridding weights required for regridding ICs from one resolution to another. 
 
    To generate a new ice mesh file (used by CMEPS to represent the CICE6 component grid), edit ``generate_icemesh.ncl`` to use the *mxnew* 
