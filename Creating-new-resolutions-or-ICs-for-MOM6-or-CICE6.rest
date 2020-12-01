@@ -65,7 +65,7 @@ a) Clone the `WeightGen <https://github.com/DeniseWorthen/WeightGen/tree/feature
     generate_dstgrid_SCRIP_files = True
     generate_unstagger_weights = False
     generate_restagger_weights = False
-    generate_tripole_rect_weights = True
+    generate_tripole_rect_weights = False
     ; this should only be true for cres=050 or 100
     generate_tripole_tripole_weights = True
 
@@ -78,8 +78,10 @@ a) Clone the `WeightGen <https://github.com/DeniseWorthen/WeightGen/tree/feature
        dstres      = (/  "0.5deg", "1deg"/)
     ....
 
-    The *tripole-to-tripole* regridding assumes that the starting grid resolution (i.e, the grid resolution for which you have existing ICs) 
-    is 1/4 deg as explained in the introduction 
-    Edit the script to use the location where the ``tripole.mxnew.nc`` file resides. Run the script. A set of files will be created in the 
-    same location with the name
+   The *tripole-to-tripole* regridding assumes that the starting grid resolution (i.e, the grid resolution for which you have existing ICs) 
+   is 1/4 deg as explained in the introduction. Edit the script to use the location where the ``tripole.mxnew.nc`` file resides. Run the 
+   script. A file containing the regrid weights ``tripole.mx025.Ct.to.mxnew.Ct.nearestod.nc`` will be created in the specified location. 
 
+   Note that additional files will also be created. These are intermediate SCRIP files that the ESMF regridding functions use to generate the 
+   weights. Once these SCIP files are created, they do not need to be regenerated unless the underlying grid also changes. If they exist, then 
+   the appropriate ``generate`` logicals can be set ``False`` in the future. 
