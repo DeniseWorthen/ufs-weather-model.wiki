@@ -1,5 +1,4 @@
 ===========================================
-Creating new resolutions and ICs for MOM6 and CICE6
 ===========================================
 
 In UFS, MOM6 and CICE6 always have the same grid, so implementing a new resolution requires the generation of both CICE6 and MOM6 files. In general, three steps are required to create ICs for a new resolution. 
