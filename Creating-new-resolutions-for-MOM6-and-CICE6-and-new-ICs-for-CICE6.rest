@@ -12,12 +12,12 @@ In UFS, MOM6 and CICE6 always have the same grid, so implementing a new resoluti
    * Note only the 1/4 degree resolution has MOM6 ICs which are generated from an actual MOM6 run. All other MOM6 resolutions 
      use T and S initial conditions (ocean at rest). 
    * CICE6 ICs at lower resolutions are generated using the existing CICE6 ICs at 1/4 deg. This is because the source of the CICE6 ICs 
-     is either SIS or SIS2 non-coupled runs from either CFSRv2 or CPC reanalysis. The conversion of SIS/SIS2 restart file to a CICE6 IC file 
-     involves many approximations. Once we have the CICE ICs at 1/4 deg, it is more direct to simply use that resolution to create lower 
+     is either SIS or SIS2 non-coupled runs from either CFSRv2 or CPC reanalysis. The conversion of the SIS/SIS2 restart file to a CICE6 IC 
+     file involves many approximations. Once we have the CICE ICs at 1/4 deg, it is more direct to simply use that resolution to create lower 
      resolution ICs for CICE.
 
 -------------------------------------------
-1. Creating the grid files
+Creating the grid files
 -------------------------------------------
 
 a) Clone the `GridGen <https://github.com/DeniseWorthen/GridGen.git>`_ repo. This repo contains fortran code which reads the required MOM6 
@@ -27,7 +27,7 @@ a) Clone the `GridGen <https://github.com/DeniseWorthen/GridGen.git>`_ repo. Thi
    The two files required from MOM6 are ``ocean_hgrid.nc`` and ``ocean_mask.nc``. The file ``ocean_hgrid.nc`` will be at twice the resolution 
    of the desired grid. For example, if the desired grid is 1440x1080, the supergrid file will be 2880x2160.
 
-   Edit the source code as required:
+b) Edit the source code as required:
 
    * Edit ``charstrings.F90`` to describe the new resolution you are creating and the source and output directories you will be reading and 
      writing to.
@@ -40,14 +40,16 @@ a) Clone the `GridGen <https://github.com/DeniseWorthen/GridGen.git>`_ repo. Thi
    * ``grid_cice_NEMS_mxnew.nc``, containing the CICE6 grid file used at runtime
    * ``kmtu_cice_NEMS_mxnew.nc``, containing the CICE6 land mask file used at runtime
 
+c) Checking the grid file (placeholder)
+
 -------------------------------------------
-2. Creating the regridding weights files
+Creating the regridding weights files
 -------------------------------------------
 
-a) Clone the `WeightGen <https://github.com/DeniseWorthen/WeightGen/tree/feature/removegengrid>`_ repo. This repo contains NCL routines to create both the mesh file 
-   and the regridding weights required for regridding ICs from one resolution to another. 
+a) Clone the `WeightGen <https://github.com/DeniseWorthen/WeightGen/tree/feature/removegengrid>`_ repo. This repo contains NCL routines to 
+   create both the mesh file and the regridding weights required for regridding ICs from one resolution to another. 
 
-   To generate a new ice mesh file (used by CMEPS to represent the CICE6 component grid), edit ``generate_icemesh.ncl`` to use the *mxnew* 
+b) To generate a new ice mesh file (used by CMEPS to represent the CICE6 component grid), edit ``generate_icemesh.ncl`` to use the *mxnew* 
    character string and ``tripole.mxnew.nc`` file. Specify the file's location. Run the script. A new mesh file ``mesh.mxnew.nc`` will be 
    generated in the same location as ``tripole.mxnew.nc``. Currently the script is set to loop over several resolutions. The variable 
    ``cice6res`` can be edited to create only the new resolution::
@@ -55,7 +57,7 @@ a) Clone the `WeightGen <https://github.com/DeniseWorthen/WeightGen/tree/feature
        ;cice6res = (/"mx100", "mx050", "mx025"/)
        cice6res = (/"mxnew"/)
    
-   To generate the required weights file, the NCL script ``generate_iceocn_weights.ncl`` will need to be edited. This script 
+c) To generate the required weights file, the NCL script ``generate_iceocn_weights.ncl`` will need to be edited. This script 
    performs multiple functions. It generates the weights for *tripole-to-tripole* regridding as well as the weights needed for *tripole-to- 
    rectilinear* regridding (this is used in post-processing). 
 
@@ -69,9 +71,9 @@ a) Clone the `WeightGen <https://github.com/DeniseWorthen/WeightGen/tree/feature
     ; this should only be true for cres=050 or 100
     generate_tripole_tripole_weights = True
 
-   This will turn off the generation of various *tripole-to-rectilinear* weights generation that are specific to post-processing. However, as 
-   currently written the script still requires valid values for a rectilinear destination grid. To re-use one of the existing destination 
-   grids, simply add ``mxnew`` to the appropriate line, for example ::
+   This will turn off the generation of various *tripole-to-rectilinear* weights generation steps that are specific to post-processing. 
+   However, as currently written the script still requires valid values for a rectilinear destination grid. To re-use one of the existing 
+   destination grids, simply add ``mxnew`` to an appropriate line, for example ::
 
     if(cres .eq. "mx050" .or. cres .eq. "mxnew")then
        dstgrds     = (/     "0p5",  "1p0"/)
@@ -83,5 +85,29 @@ a) Clone the `WeightGen <https://github.com/DeniseWorthen/WeightGen/tree/feature
    script. A file containing the regrid weights ``tripole.mx025.Ct.to.mxnew.Ct.nearestod.nc`` will be created in the specified location. 
 
    Note that additional files will also be created. These are intermediate SCRIP files that the ESMF regridding functions use to generate the 
-   weights. Once these SCIP files are created, they do not need to be regenerated unless the underlying grid also changes. If they exist, then 
-   the appropriate ``generate`` logicals can be set ``False`` in the future. 
+   weights. Once these SCRIP files are created, they do not need to be regenerated unless the underlying grid also changes. If they exist, 
+   then the appropriate ``generate`` logicals can be set ``False`` in the future. 
+
+-------------------------------------------
+Creating the new CICE6 ICs 
+-------------------------------------------
+
+a) Clone the `CICE5_ICgen <https://github.com/DeniseWorthen/CICE5_ICgen>`_ repo. This repo contains NCL scripts to regrid from 1/4 deg to a 
+   lower resolution using the weights file generated above. 
+
+   Note that while the repo and files are referred to here as CICE5, they also apply to CICE6.
+
+b) Edit the script ``cice5_mx025.to.lowres.ncl`` to customize the locations, date and output resolution required. The script will operate on a 
+   single IC file at 1/4 deg resolution and create an IC file for the same date at the prescribed resolution. It requires the 1/4 degree IC 
+   file, the 1/4 deg grid file, the grid file at the new resolution ``mxnew``, and the weights file 
+   ``tripole.mx025.Ct.to.mxnew.Ct.nearestod.nc``. Run the script. The new IC file will be created in the location specified by ``outdir``. 
+
+c) To create a set of new ICs for multiple dates, batch processing can be done either inside of NCL, or you can call NCL from a script. 
+
+   You can see an explanation of how to call NCL from a script `here <https://www.ncl.ucar.edu/Document/Manuals/Ref_Manual/NclCLO.shtml>`_. 
+   To loop over the dates and directories inside of NCL itself, the script ``batch_sis2_cice5.ncl`` can be used as an example.
+
+
+
+
+
