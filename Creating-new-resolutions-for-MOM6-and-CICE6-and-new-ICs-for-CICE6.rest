@@ -99,7 +99,7 @@ a) Clone the `CICE5_ICgen <https://github.com/DeniseWorthen/CICE5_ICgen>`_ repo.
    Note that while the repo and files are referred to here as CICE5, they also apply to CICE6.
 
 b) Edit the script ``cice5_mx025.to.lowres.ncl`` to customize the locations, date and output resolution required. The script will operate on a 
-   single IC file at 1/4 deg resolution and create an IC file for the same date at the prescribed resolution. It requires the 1/4 degree IC 
+   single IC file at 1/4 deg resolution and create a new IC file for the same date at the prescribed resolution. It requires the 1/4 degree IC 
    file, the 1/4 deg grid file, the grid file at the new resolution ``mxnew``, and the weights file 
    ``tripole.mx025.Ct.to.mxnew.Ct.nearestod.nc``. Run the script. The new IC file will be created in the location specified by ``outdir``. 
 
