@@ -5,7 +5,7 @@ In UFS, MOM6 and CICE6 always have the same grid, so implementing a new resoluti
 
 1. Using the MOM6 supergrid file for the desired grid, create the CICE6 grid files and a file containing a complete description of the MOM6 tripole grid at the desired resolution.
 
-2. Using the tripole grid file created in Step 1, generate the regridding weights from source to destination grid.
+2. Using the tripole grid file created in Step 1, generate the regridding weights from source to destination grid and the mesh file for the CICE6 grid.
 
 3. Using the regridding weights generated in Step 2, generate the new ICs at the desired resolution.
 
@@ -37,6 +37,10 @@ Compile and run the code. This should result in three files, where *mxnew* is th
 2. Creating the regrid weight files
 -------------------------------------------
 
+a) Clone the `WeightGen <https://github.com/DeniseWorthen/WeightGen.git>`_ repo. This repo contains NCL routines to create both the mesh file 
+   and the regridding weights required for regridding ICs from one resolution to another. 
 
+To generate a new ice mesh file (used by CMEPS to represent the CICE6 component grid), edit ``generate_icemesh.ncl`` to use the *mxnew* 
+character string and ``tripole.mxnew.nc`` file. Specify the file's location. Run the script. The new mesh file ``mesh.mxnew.nc`` will be generated in the same location as the ``tripole.mxnew.nc`` file.
 
 
