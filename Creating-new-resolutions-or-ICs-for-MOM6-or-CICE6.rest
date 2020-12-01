@@ -11,8 +11,10 @@ In UFS, MOM6 and CICE6 always have the same grid, so implementing a new resoluti
 
    * Note only the 1/4 degree resolution has MOM6 ICs which are generated from an actual MOM6 run. All other MOM6 resolutions 
      use T and S initial conditions (ocean at rest). 
-   * CICE6 ICs at lower resolutions are generated using the existing CICE6 ICs at 1/4 deg. This is because the initial source of the CICE6 ICs 
-     is either SIS or SIS2 non-coupled runs from either CFSRv2 or CPC reanalysis. 
+   * CICE6 ICs at lower resolutions are generated using the existing CICE6 ICs at 1/4 deg. This is because the source of the CICE6 ICs 
+     is either SIS or SIS2 non-coupled runs from either CFSRv2 or CPC reanalysis. The conversion of SIS/SIS2 restart file to a CICE6 IC file 
+     involves many approximations. Once we have the CICE ICs at 1/4 deg, it is more direct to simply use that resolution to create lower 
+     resolution ICs for CICE.
 
 -------------------------------------------
 1. Creating the grid files
@@ -77,7 +79,7 @@ a) Clone the `WeightGen <https://github.com/DeniseWorthen/WeightGen/tree/feature
     ....
 
     The *tripole-to-tripole* regridding assumes that the starting grid resolution (i.e, the grid resolution for which you have existing ICs) 
-    is 1/4 deg. Currently in UFS, our 
+    is 1/4 deg as explained in the introduction 
     Edit the script to use the location where the ``tripole.mxnew.nc`` file resides. Run the script. A set of files will be created in the 
     same location with the name
 
