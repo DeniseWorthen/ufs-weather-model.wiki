@@ -1,0 +1,41 @@
+===========================================
+Creating new resolutions and ICs for MOM6 and CICE6
+===========================================
+
+In UFS, MOM6 and CICE6 always have the same grid, so implementing a new resolution requires the generation of both CICE6 and MOM6 files. In general, three steps are required to create ICs for a new resolution. 
+
+1. Using the MOM6 supergrid file for the desired grid, create the CICE6 grid file and a file containing a complete description of the MOM6 tripole grid at the desired resolution.
+
+2. Using the tripole grid file created in Step 1, generate the regridding weights from source to destination grid.
+
+3. Using the regridding weights generated in Step 2, generate the new ICs at the desired resolution.
+
+-------------------------------------------
+1. Creating the grid files
+-------------------------------------------
+
+a) Clone the `GridGen <https://github.com/DeniseWorthen/GridGen.git>`_ repo. This repo contains fortran code which reads the required MOM6 
+   supergrid file and produces both the CICE6 grid file as well as a tripole grid file containing information needed to generate the 
+   regridding weights. 
+
+   The two files required from MOM6 are ``ocean_hgrid.nc`` and ``ocean_mask.nc``. The file ``ocean_hgrid.nc`` will be at twice the resolution 
+   of the desired grid. For example, if the desired grid is 1440x1080, the supergrid file will be 2880x2160.
+
+Edit the source code as required:
+
+* Edit ``charstrings.F90`` to describe the new resolution you are creating and the source and output directories you will be reading and 
+  writing to.
+* Edit ``param.F90`` to set the desired grid size.
+* Edit the ``Makefile`` to create an ifdef for your new resolution.
+
+Compile and run the code. This should result in three files, where *mxnew* is the name given to the new grid in ``charstrings.F90``::
+
+  tripole.mxnew.nc: locations and vertices for each grid stagger in the MOM6 tripole grid
+  grid_cice_NEMS_mxnew.nc: the CICE6 grid file used at runtime
+  kmtu_cice_NEMS_mxnew.nc: the CICE6 land mask file used at runtime
+
+
+
+
+
+
