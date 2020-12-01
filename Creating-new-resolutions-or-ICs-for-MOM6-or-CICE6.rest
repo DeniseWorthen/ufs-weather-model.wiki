@@ -7,7 +7,12 @@ In UFS, MOM6 and CICE6 always have the same grid, so implementing a new resoluti
 
 2. Using the tripole grid file created in Step 1, generate the regridding weights from source to destination grid and the mesh file for the CICE6 grid.
 
-3. Using the regridding weights generated in Step 2, generate the new ICs at the desired resolution.
+3. Using the regridding weights generated in Step 2, generate the new CICE6 ICs at the desired resolution. 
+
+   * Note only the 1/4 degree resolution has MOM6 ICs which are generated from an actual MOM6 run. All other MOM6 resolutions 
+     use T and S initial conditions (ocean at rest). 
+   * CICE6 ICs at lower resolutions are generated using the existing CICE6 ICs at 1/4 deg. This is because the initial source of the CICE6 ICs 
+     is either SIS or SIS2 non-coupled runs from either CFSRv2 or CPC reanalysis. 
 
 -------------------------------------------
 1. Creating the grid files
@@ -47,10 +52,32 @@ a) Clone the `WeightGen <https://github.com/DeniseWorthen/WeightGen/tree/feature
   
        ;cice6res = (/"mx100", "mx050", "mx025"/)
        cice6res = (/"mxnew"/)
-
    
-
-   To generate the weights file for the regridding, the NCL script ``generate_iceocn_weights.ncl`` will need to be edited. This script 
+   To generate the required weights file, the NCL script ``generate_iceocn_weights.ncl`` will need to be edited. This script 
    performs multiple functions. It generates the weights for *tripole-to-tripole* regridding as well as the weights needed for *tripole-to- 
    rectilinear* regridding (this is used in post-processing). 
+
+   For *tripole-to-tripole* regridding, the weights can be generated using the settings::
+
+    generate_srcgrid_SCRIP_files = True
+    generate_dstgrid_SCRIP_files = True
+    generate_unstagger_weights = False
+    generate_restagger_weights = False
+    generate_tripole_rect_weights = True
+    ; this should only be true for cres=050 or 100
+    generate_tripole_tripole_weights = True
+
+   This will turn off the generation of various *tripole-to-rectilinear* weights generation that are specific to post-processing. However, as 
+   currently written the script still requires valid values for a rectilinear destination grid. To re-use one of the existing destination 
+   grids, simply add ``mxnew`` to the appropriate line, for example ::
+
+    if(cres .eq. "mx050" .or. cres .eq. "mxnew")then
+       dstgrds     = (/     "0p5",  "1p0"/)
+       dstres      = (/  "0.5deg", "1deg"/)
+    ....
+
+    The *tripole-to-tripole* regridding assumes that the starting grid resolution (i.e, the grid resolution for which you have existing ICs) 
+    is 1/4 deg. Currently in UFS, our 
+    Edit the script to use the location where the ``tripole.mxnew.nc`` file resides. Run the script. A set of files will be created in the 
+    same location with the name
 
