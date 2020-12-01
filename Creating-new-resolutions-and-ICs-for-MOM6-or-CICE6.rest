@@ -20,27 +20,37 @@ a) Clone the `GridGen <https://github.com/DeniseWorthen/GridGen.git>`_ repo. Thi
    The two files required from MOM6 are ``ocean_hgrid.nc`` and ``ocean_mask.nc``. The file ``ocean_hgrid.nc`` will be at twice the resolution 
    of the desired grid. For example, if the desired grid is 1440x1080, the supergrid file will be 2880x2160.
 
-Edit the source code as required:
+   Edit the source code as required:
 
-* Edit ``charstrings.F90`` to describe the new resolution you are creating and the source and output directories you will be reading and 
-  writing to.
-* Edit ``param.F90`` to set the desired grid size.
-* Edit the ``Makefile`` to create an ifdef for your new resolution.
+   * Edit ``charstrings.F90`` to describe the new resolution you are creating and the source and output directories you will be reading and 
+     writing to.
+   * Edit ``param.F90`` to set the desired grid size.
+   * Edit the ``Makefile`` to create an ifdef for your new resolution.
 
-Compile and run the code. This should result in three files, where *mxnew* is the name given to the new grid in ``charstrings.F90``:
+   Compile and run the code. This should result in three files, where *mxnew* is the name given to the new grid in ``charstrings.F90``:
 
-* ``tripole.mxnew.nc``, containing locations and vertices for each grid stagger in the MOM6 tripole grid
-* ``grid_cice_NEMS_mxnew.nc``, containing the CICE6 grid file used at runtime
-* ``kmtu_cice_NEMS_mxnew.nc``, containing the CICE6 land mask file used at runtime
+   * ``tripole.mxnew.nc``, containing locations and vertices for each grid stagger in the MOM6 tripole grid
+   * ``grid_cice_NEMS_mxnew.nc``, containing the CICE6 grid file used at runtime
+   * ``kmtu_cice_NEMS_mxnew.nc``, containing the CICE6 land mask file used at runtime
 
 -------------------------------------------
-2. Creating the regrid weight files
+2. Creating the regridding weights files
 -------------------------------------------
 
 a) Clone the `WeightGen <https://github.com/DeniseWorthen/WeightGen.git>`_ repo. This repo contains NCL routines to create both the mesh file 
    and the regridding weights required for regridding ICs from one resolution to another. 
 
-To generate a new ice mesh file (used by CMEPS to represent the CICE6 component grid), edit ``generate_icemesh.ncl`` to use the *mxnew* 
-character string and ``tripole.mxnew.nc`` file. Specify the file's location. Run the script. The new mesh file ``mesh.mxnew.nc`` will be generated in the same location as the ``tripole.mxnew.nc`` file.
+   To generate a new ice mesh file (used by CMEPS to represent the CICE6 component grid), edit ``generate_icemesh.ncl`` to use the *mxnew* 
+   character string and ``tripole.mxnew.nc`` file. Specify the file's location. Run the script. A new mesh file ``mesh.mxnew.nc`` will be 
+   generated in the same location as ``tripole.mxnew.nc``. Currently the script is set to loop over several resolutions. The variable 
+   ``cice6res`` can be edited to create only the new resolution::
+  
+       ;cice6res = (/"mx100", "mx050", "mx025"/)
+       cice6res = (/"mxnew"/)
 
+   
+
+   To generate the weights file for the regridding, the NCL script ``generate_iceocn_weights.ncl`` will need to be edited. This script 
+   performs multiple functions. It generates the weights for *tripole-to-tripole* regridding as well as the weights needed for *tripole-to- 
+   rectilinear* regridding (this is used in post-processing). 
 
