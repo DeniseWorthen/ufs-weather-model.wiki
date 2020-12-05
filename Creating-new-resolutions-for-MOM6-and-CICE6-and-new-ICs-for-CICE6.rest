@@ -69,7 +69,7 @@ c) To generate the required weights file, the NCL script ``generate_iceocn_weigh
     generate_unstagger_weights = False
     generate_restagger_weights = False
     generate_tripole_rect_weights = False
-    ; this should only be true for cres=050 or 100
+    ; if set True, requires that the mx025 SCRIP file has been generated
     generate_tripole_tripole_weights = True
 
    This will turn off the generation of various *tripole-to-rectilinear* weights generation steps that are specific to post-processing. 
