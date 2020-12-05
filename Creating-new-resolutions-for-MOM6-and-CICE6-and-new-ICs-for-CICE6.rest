@@ -51,9 +51,9 @@ a) Clone the `WeightGen <https://github.com/DeniseWorthen/WeightGen.git>`_ repo.
    create both the mesh file and the regridding weights required for regridding ICs from one resolution to another. 
 
 b) To generate a new ice mesh file (used by CMEPS to represent the CICE6 component grid), edit ``generate_icemesh.ncl`` to use the *mxnew* 
-   character string and ``tripole.mxnew.nc`` file. Specify the file's location. Run the script. A new mesh file ``mesh.mxnew.nc`` will be 
-   generated in the same location as ``tripole.mxnew.nc``. Currently the script is set to loop over several resolutions. The variable 
-   ``cice6res`` can be edited to create only the new resolution::
+   character string and the location (``dirsrc``) of the ``tripole.mxnew.nc`` file. Run the script. A new mesh file ``mesh.mxnew.nc`` will be 
+   generated in ``dirout``. Currently the script is set to loop over several resolutions. The variable ``cice6res`` can be edited to create 
+   only the new resolution::
   
        ;cice6res = (/"mx100", "mx050", "mx025"/)
        cice6res = (/"mxnew"/)
@@ -80,8 +80,8 @@ c) To generate the required weights file, the NCL script ``generate_iceocn_weigh
    to-tripole* regridding.
 
    To generate the needed file at 1/4 deg, first run the script at resolution ``mx025`` by setting ``cres=mx025``. Edit the script to use the 
-   location where ``tripole.mx025.nc`` file resides. Run the script. Four files will be generated in the output location. These are the SCRIP 
-   files for the ``mx025`` resolution at each stagger location. 
+   location where ``tripole.mx025.nc`` file resides. Run the script. Four files will be generated in the output location ``dirout``. These are 
+   the SCRIP files for the ``mx025`` resolution at each stagger location. 
 
    The file required for *tripole-to-tripole* regridding is ``Ct.mx025_SCRIP.nc``. Once this file exists, edit the script and set 
    ``cres=mxnew``. Rerun the script. The 4 SCRIP files for the ``mxnew`` resolution will be created and a file containing the regrid weights 
