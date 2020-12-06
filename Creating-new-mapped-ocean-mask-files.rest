@@ -1,0 +1,5 @@
+========================================
+Creating new mapped ocean mask files
+========================================
+
+When implementing a new MOM6/CICE6 resolution, the ocean mask on the new MOM6 grid will need to be mapped to the FV3 grid.
