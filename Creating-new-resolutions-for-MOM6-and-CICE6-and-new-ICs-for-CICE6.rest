@@ -3,6 +3,8 @@
 
 In UFS, MOM6 and CICE6 always have the same grid, so implementing a new resolution requires the generation of both CICE6 and MOM6 files. In general, three steps are required implement a new resolution for the MOM6 and CICE components of ufs-weather-model. 
 
+Note: While the repo and files are referred to here as CICE5, they also apply to CICE6.
+
 1. Using the MOM6 supergrid file for the desired grid, create the CICE6 grid files and a file containing a complete description of the MOM6 tripole grid at the desired resolution.
 
 2. Using the tripole grid file created in Step 1, generate the regridding weights from source to destination grid and the mesh file for the CICE6 grid.
@@ -94,7 +96,7 @@ Creating the new CICE6 ICs
 a) Clone the `CICE5_ICgen <https://github.com/DeniseWorthen/CICE5_ICgen>`_ repo. This repo contains NCL scripts to regrid from 1/4 deg to a 
    lower resolution using the weights file generated above. 
 
-   Note that while the repo and files are referred to here as CICE5, they also apply to CICE6.
+   
 
 b) Edit the script ``cice5_mx025.to.lowres.ncl`` to customize the locations, date and output resolution required. The script will operate on a 
    single IC file at 1/4 deg resolution and create a new IC file for the same date at the prescribed resolution. It requires the 1/4 degree IC 
