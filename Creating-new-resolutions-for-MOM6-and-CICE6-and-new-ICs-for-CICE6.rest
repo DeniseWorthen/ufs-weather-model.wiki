@@ -96,11 +96,20 @@ Step 3. Creating the new CICE6 ICs
 1. Clone the `CICE5_ICgen <https://github.com/DeniseWorthen/CICE5_ICgen>`_ repo. This repo contains NCL scripts to regrid from 1/4 deg to a 
    lower resolution using the weights file generated above. 
 
-
 2. Edit the script ``cice5_mx025.to.lowres.ncl`` to customize the locations, date and output resolution required. The script will operate on a 
    single IC file at 1/4 deg resolution and create a new IC file for the same date at the prescribed resolution. It requires the 1/4 degree IC 
    file, the 1/4 deg grid file, the grid file at the new resolution ``mxnew``, and the weights file 
-   ``tripole.mx025.Ct.to.mxnew.Ct.nearestod.nc``. Run the script. The new IC file will be created in the location specified by ``outdir``. 
+   ``tripole.mx025.Ct.to.mxnew.Ct.nearestod.nc``.  
+
+   To create a new resolution IC for use in the ufs-weather-model regression testing, edit the script to use the ``RT IC`` location as the 
+   source of the initial condition. Specify the date used in regression testing (2016-10-03). Specify the two character strings needed to 
+   describe the new resolution (``output``) and grid dimensions (``outsiz``). Edit the path to the IC file (``f025``).
+
+   To create new ICs for multiple dates (using the Prototype initial conditions), edit the script to use ``CPC reanalysis`` location. Specify 
+   the date desired and set the the two character strings needed to describe the new resolution (``output``) and grid dimensions (``outsiz``). 
+   Edit the path to the IC file (``f025``).
+
+   Run the script. The new IC file will be created in the location specified by ``outdir``.
 
 3. To create a set of new ICs for multiple dates, batch processing can be done either inside of NCL, or you can call NCL from a script. 
 
