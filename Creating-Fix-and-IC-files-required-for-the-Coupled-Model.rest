@@ -1,0 +1,65 @@
+For the UFS coupled model application S2S or S2SW, the following fix files are required:
+
+* The CICE6 grid and mask file
+
+* The mesh file for the desired OCN/ICE resolution, which is identical for MOM6 and CICE6.
+
+* The mapped ocean mask on the FV3 tiles to create the ATM ICs
+
+* The ESMF regridding weights required to create the CICE6 IC from CPC (SIS2) reanalysis.
+
+* The ESMF regridding weights required to remap the CICE6 or MOM6 output from tripole grid to a rectilinear grid (optional).
+
+As of Sept 1, 2021, the previous multi-step procedure explained `here <https://github.com/ufs-community/ufs-weather-model/wiki/Creating-new-mapped-ocean-mask-files-for-FV3>`_ and `here <https://github.com/ufs-community/ufs-weather-model/wiki/Creating-new-resolutions-for-MOM6-and-CICE6-and-new-ICs-for-CICE6>`_ has been replaced with the process described below. 
+
+---------------------------------------------------------------------------------------------------------------------------------
+Step 1. Create the required grid files
+---------------------------------------------------------------------------------------------------------------------------------
+
+Clone the `GridGen <https://github.com/DeniseWorthen/GridGen.git>`_ repo. The GridGen repository contains a fortran code which
+
+a) reads the MOM6 supergrid and ocean mask file
+b) creates a master grid file containing all stagger locations of the grid fully defined
+c) creates the CICE6 grid variables and writes the required CICE6 grid file
+d) creates a SCRIP file for the center stagger (tracer) grid points and a second SCRIP file also containing the land mask
+e) creates the ESMF conservative regridding weights to map the ocean mask to the FV3 tiles and write the mapped mask to 6 tile files
+f) creates the ESMF regridding weights to map the 1/4 CICE6 restart file to a lower resolution using nearest-to-destination mapping
+g) optionally calls a routine to generate conservative and bilinear weights to map the tripole grid to a set of rectilinear grids
+h) calls the command line tool ``ESMF_Scrip2Unstruct`` to generate the ocean mesh from the SCRIP file containing the land mask
+i) calls NCO to generate the CICE6 land mask file from the CICE6 grid file
+
+The code requires both ESMF and NCO. To provide the required modules, you can use the same hpc-stack that the coupled model uses. 
+
+The script to run the code is ``run_gridgen.sh``. Edit this file to describe the desired MOM6/CICE6 resolution, the path to the MOM6 super-grid and mask file, the location of the FV3 mosaic files for the desired resolution and an output location.
+
+Executing the script will result in the following files being produced in the output location:
+
+ * TODO: After Hera maintenance
+
+---------------------------------------------------------------------------------------------------------------------------------
+Step 2. Create the CICE6 IC 
+---------------------------------------------------------------------------------------------------------------------------------
+
+* Note only the 1/4 degree resolution has MOM6 ICs which are generated from an actual MOM6 run. All other MOM6 resolutions 
+  use T and S initial conditions (ocean at rest) so no new IC files are required.
+
+* CICE6 ICs at lower resolutions are generated using CICE6 ICs at 1/4 deg. This is because the source of the CICE6 ICs 
+  is either SIS or SIS2 non-coupled runs from either CFSRv2 or CPC reanalysis. The conversion of the SIS/SIS2 restart file to a CICE6 IC 
+  file involves many approximations. Once the CICE ICs is created at 1/4 deg, it is more direct to simply use that resolution to create lower 
+  resolution ICs for CICE. 
+
+
+1. Clone the `CICE5_ICgen <https://github.com/DeniseWorthen/CICE5_ICgen>`_ repo. This repo contains NCL scripts to either create the CICE6 
+   IC at 1/4 degree from a CPC SIS2 restart file or, if that CICE6 IC has been created already, to regrid from 1/4 deg to a 
+   lower resolution. 
+
+2. To create a CICE6 restart at 1/4 degree from a CPC SIS2 restart, use the NCL script ``cpc_ugcs_convert_cice5_025.ncl``. Edit the ``srcdir`` 
+   and ``dates`` items to refer to the desired file.
+
+
+3. Edit the script ``cice5_mx025.to.lowres.ncl`` to customize the locations, date and output resolution required. The script will operate on a 
+   single IC file at 1/4 deg resolution and create a new IC file for the same date at the prescribed resolution. It requires the 1/4 degree IC 
+   file, the 1/4 deg grid file, the grid file at the new resolution ``mxnew``, and the weights file 
+   ``tripole.mx025.Ct.to.mxnew.Ct.nearestod.nc``. 
+
+   
