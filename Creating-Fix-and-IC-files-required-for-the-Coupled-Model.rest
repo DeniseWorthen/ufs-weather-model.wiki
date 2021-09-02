@@ -4,7 +4,7 @@ For the UFS coupled model application S2S or S2SW, the following fix files are r
 
 * The mesh file for the desired OCN/ICE resolution, which is identical for MOM6 and CICE6.
 
-* The mapped ocean mask on the FV3 tiles used to create the ATM ICs
+* The mapped ocean mask on the FV3 tiles
 
 * The ESMF regridding weights required to create the CICE6 IC from CPC (SIS2) reanalysis.
 
@@ -23,21 +23,20 @@ Clone the `GridGen <https://github.com/DeniseWorthen/GridGen.git>`_ repo. The Gr
 #. creates the CICE6 grid variables and writes the required CICE6 grid file
 #. creates a SCRIP file for the center stagger (tracer) grid points and a second SCRIP file also containing the land mask
 #. creates the ESMF conservative regridding weights to map the ocean mask to the FV3 tiles and write the mapped mask to 6 tile files
-#. optionally creates the ESMF regridding weights to map the 1/4 CICE6 restart file to a lower resolution tripole grid using nearest-source- 
-   to-destination mapping
-#. optionally calls a routine to generate conservative and bilinear weights to map the tripole grid to a set of rectilinear grids
+#. creates the ESMF regridding weights to map the 1/4 CICE6 restart file to a lower resolution tripole grid 
+#. optionally calls a routine to generate ESMF regridding weights to map the tripole grid to a set of rectilinear grids
 #. uses the command line tool *ESMF_Scrip2Unstruct* to generate the ocean mesh from the SCRIP file containing the land mask (item 4)
 #. uses the NCO command line tool to generate the CICE6 land mask file from the CICE6 grid file
 
 The code requires both ESMF and NCO. To provide the required modules, you can use the same hpc-stack that the coupled model uses. 
 
-The script to run the code is *run_gridgen.sh*. Edit this file to set the path to the MOM6 super-grid and mask file (*FIXDIR_PATH*), the location of the FV3 mosaic files for the desired resolution (*MOSAICDIR_PATH*) and an output location (*OUTDIR_PATH*). To execute the script to create 1/2 deg files, use *run_gridgen.sh 050*.
+The script to run the code is *run_gridgen.sh*. Edit this file to set the path to the MOM6 super-grid and mask file (*FIXDIR_PATH*), the location of the FV3 mosaic files for the desired resolution (*MOSAICDIR_PATH*) and an output location (*OUTDIR_PATH*). To execute the script to create 1/2 deg files, use *run_gridgen.sh 050*. 
 
 ---------------------------------------------------------------------------------------------------------------------------------
 The generated files
 ---------------------------------------------------------------------------------------------------------------------------------
 
-The exact list of files produced by the *run_gridgen.sh* script will vary depending on several factors. For example, if the *DO_POSTWGHTS* is true, then a SCRIP format file will be produced for each rectilinear destination grid desired and a file containing the regridding weights to map from the center (Ct, tracer) stagger point to the rectilinear grid will also be written. If an OCN/ICE grid resolution less than 1/4 degree is chosen, then a file containing regridding weights from the 1/4 degree grid to a lower resolution grid will also be written. Note also that multiple intermediate SCRIP format files will be produced depending on the options chosen.
+The exact list of files produced by the *run_gridgen.sh* script will vary depending on several factors. For example, if the *DO_POSTWGHTS* is true, then a SCRIP format file will be produced for each rectilinear destination grid desired and a file containing the regridding weights to map from the center (Ct, tracer) stagger point to the rectilinear grid will also be written. If an OCN/ICE grid resolution less than 1/4 degree is chosen, then a file containing regridding weights from the 1/4 degree grid to a lower resolution grid will also be written. Note also that multiple intermediate SCRIP format files may be produced depending on the options chosen.
 
  
 Executing the script for the 1/4 deg OCN/ICE resolution will result in the following files being produced in the output location: 
