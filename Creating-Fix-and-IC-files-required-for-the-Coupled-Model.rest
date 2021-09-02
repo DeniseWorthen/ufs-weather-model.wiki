@@ -25,25 +25,25 @@ d) creates a SCRIP file for the center stagger (tracer) grid points and a second
 e) creates the ESMF conservative regridding weights to map the ocean mask to the FV3 tiles and write the mapped mask to 6 tile files
 f) optionally creates the ESMF regridding weights to map the 1/4 CICE6 restart file to a lower resolution tripole grid using nearest-source-to-destination mapping
 g) optionally calls a routine to generate conservative and bilinear weights to map the tripole grid to a set of rectilinear grids
-h) uses the command line tool ``ESMF_Scrip2Unstruct`` to generate the ocean mesh from the SCRIP file containing the land mask (item 4)
+h) uses the command line tool *ESMF_Scrip2Unstruct* to generate the ocean mesh from the SCRIP file containing the land mask (item 4)
 i) uses the NCO command line tool to generate the CICE6 land mask file from the CICE6 grid file
 
 The code requires both ESMF and NCO. To provide the required modules, you can use the same hpc-stack that the coupled model uses. 
 
-The script to run the code is ``run_gridgen.sh``. Edit this file to describe the desired MOM6/CICE6 resolution, the path to the MOM6 super-grid and mask file, the location of the FV3 mosaic files for the desired resolution and an output location.
+The script to run the code is *run_gridgen.sh*. Edit this file to describe the desired MOM6/CICE6 resolution, the path to the MOM6 super-grid and mask file, the location of the FV3 mosaic files for the desired resolution and an output location.
 
 ---------------------------------------------------------------------------------------------------------------------------------
 The generated files
 ---------------------------------------------------------------------------------------------------------------------------------
 
-The exact list of files produced by the ``run_gridgen.sh`` script will vary depending on several factors. For example, if the ``DO_POSTWGHTS`` is true, then a SCRIP format file will be produced for each rectilinear destination grid desired and a file containing the regridding weights to map from the center (Ct, tracer) stagger point to the rectilinear grid will also be written. If an OCN/ICE grid resolution less than 1/4 degree is chosen, then a file containing regridding weights from the 1/4 degree grid to a lower resolution grid will also be written. Note also that multiple intermediate SCRIP format files will be produced depending on the options chosen.
+The exact list of files produced by the *run_gridgen.sh* script will vary depending on several factors. For example, if the *DO_POSTWGHTS* is true, then a SCRIP format file will be produced for each rectilinear destination grid desired and a file containing the regridding weights to map from the center (Ct, tracer) stagger point to the rectilinear grid will also be written. If an OCN/ICE grid resolution less than 1/4 degree is chosen, then a file containing regridding weights from the 1/4 degree grid to a lower resolution grid will also be written. Note also that multiple intermediate SCRIP format files will be produced depending on the options chosen.
 
  
 Executing the script for the 1/4 deg OCN/ICE resolution will result in the following files being produced in the output location: 
 
 .. csv-table:: Output files for 1/4 deg
    :header: "File name", "Description", "Function"
-   :widths: 20, 20, 20
+   :widths: 10, 15, 20
 
    tripole.mx025.nc, master grid file, Creating all subsequent grid or mapping files 
    grid_cice_NEMS_mx025.nc, the CICE grid file, used at runtime by CICE6
@@ -58,18 +58,18 @@ If the optional post-weights are generated, the following files will be produced
    :widths: 50, 60
 
    tripole.mx025.[Cu][Cv][Bu].to.Ct.bilinear.nc, the ESMF weights for mapping OCN or ICE output fields from the various stagger locations on the tripole grid to the center (Ct) stagger location on the tripole grid using bilinear mapping
-   tripole.mx025.Ct.to.rect.[destination resolution].[bilinear][conserve].nc, the ESMF weights for mapping variables on the center (Ct) stagger location on the tripole grid to a rectilinear grid with ``destination resolution`` with either bilinear or conservative mapping
+   tripole.mx025.Ct.to.rect.[destination resolution].[bilinear][conserve].nc, the ESMF weights for mapping variables on the center (Ct) stagger location on the tripole grid to a rectilinear grid with *destination resolution* with either bilinear or conservative mapping
 
-If a resolution other than 1/4 degree is set in ``run_gridgen.sh``, the following file will be produced in the output location: 
+If a resolution other than 1/4 degree is set in *run_gridgen.sh*, the following file will be produced in the output location: 
 
-.. csv-table:: Output files for CICE6 IC creation at tripole ``destination resolution``
+.. csv-table:: Output files for CICE6 IC creation at tripole *destination resolution*
    :header: "File name", "Function"
    :widths: 60, 60
 
-   tripole.mx025.Ct.to.mx[destination resolution].Ct.neareststod.nc, the ESMF weights for mapping the 1/4 CICE ICs to a tripole ``destination resolution`` using nearest source-to-destination mapping
+   tripole.mx025.Ct.to.mx[destination resolution].Ct.neareststod.nc, the ESMF weights for mapping the 1/4 CICE ICs to a tripole *destination resolution* using nearest source-to-destination mapping
 
 ---------------------------------------------------------------------------------------------------------------------------------
-Step 2. Create the CICE6 IC 
+Creating the CICE6 IC 
 ---------------------------------------------------------------------------------------------------------------------------------
 
 * Note only the 1/4 degree resolution has MOM6 ICs which are generated from an actual MOM6 run. All other MOM6 resolutions 
@@ -92,6 +92,6 @@ Step 2. Create the CICE6 IC
 3. Edit the script ``cice5_mx025.to.lowres.ncl`` to customize the locations, date and output resolution required. The script will operate on a 
    single IC file at 1/4 deg resolution and create a new IC file for the same date at the prescribed resolution. It requires the 1/4 degree IC 
    file, the 1/4 deg grid file, the grid file at the new resolution ``mxnew``, and the weights file 
-   ``tripole.mx025.Ct.to.mxnew.Ct.nearestod.nc``. 
+   ``tripole.mx025.Ct.to.mxnew.Ct.nearestod.nc``. All of these files will be available from the *run_gridgen.sh* script.
 
    
