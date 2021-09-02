@@ -23,9 +23,9 @@ b) creates a master grid file containing all stagger locations of the grid fully
 c) creates the CICE6 grid variables and writes the required CICE6 grid file
 d) creates a SCRIP file for the center stagger (tracer) grid points and a second SCRIP file also containing the land mask
 e) creates the ESMF conservative regridding weights to map the ocean mask to the FV3 tiles and write the mapped mask to 6 tile files
-f) creates the ESMF regridding weights to map the 1/4 CICE6 restart file to a lower resolution using nearest-source-to-destination mapping
+f) optionally creates the ESMF regridding weights to map the 1/4 CICE6 restart file to a lower resolution tripole grid using nearest-source-to-destination mapping
 g) optionally calls a routine to generate conservative and bilinear weights to map the tripole grid to a set of rectilinear grids
-h) uses the command line tool ``ESMF_Scrip2Unstruct`` to generate the ocean mesh from the SCRIP file containing the land mask
+h) uses the command line tool ``ESMF_Scrip2Unstruct`` to generate the ocean mesh from the SCRIP file containing the land mask (item 4)
 i) uses the NCO command line tool to generate the CICE6 land mask file from the CICE6 grid file
 
 The code requires both ESMF and NCO. To provide the required modules, you can use the same hpc-stack that the coupled model uses. 
