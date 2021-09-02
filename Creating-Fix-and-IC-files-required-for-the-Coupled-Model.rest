@@ -32,9 +32,23 @@ The code requires both ESMF and NCO. To provide the required modules, you can us
 
 The script to run the code is ``run_gridgen.sh``. Edit this file to describe the desired MOM6/CICE6 resolution, the path to the MOM6 super-grid and mask file, the location of the FV3 mosaic files for the desired resolution and an output location.
 
-Executing the script will result in the following files being produced in the output location:
+Executing the script for the 1/4 deg OCN/ICE resolution will result in the following files being produced in the output location: 
+::
 
- * TODO: After Hera maintenance
+   tripole.mx025.nc: the master grid file
+   grid_cice_NEMS_mx025.nc: the CICE grid file
+   kmtu_cice_NEMS_mx025.nc: the CICE mask file
+   mesh.mx025.nc: the ocean and ice mesh file
+   C384.mx025.tile[1-6].nc: the mapped ocean mask on the ATM tiles
+
+If the optional post-weights are generated, the following files will be produced in the output location: 
+::
+
+   tripole.mx025.[Cu,Cv,Bu].to.Ct.bilinear.nc: the ESMF weights for mapping output fields from the various stagger locations to the center (Ct) stagger location using bilinear mapping
+   tripole.mx025.Ct.to.rect.[destination resolution].[bilinear,conserve].nc: the ESMF weights for mapping variables on the center (Ct) stagger location on the tripole grid to a rectilinear grid with destination resolution with either bilinear or conservative mapping
+
+::
+   tripole.mx025.Ct.to.[destination resolution].Ct.neareststod.nc: the ESMF weights for mapping the 1/4 CICE ICs to a destination resolution
 
 ---------------------------------------------------------------------------------------------------------------------------------
 Step 2. Create the CICE6 IC 
