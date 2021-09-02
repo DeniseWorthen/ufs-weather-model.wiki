@@ -58,7 +58,7 @@ If the optional post-weights are generated, the following files will be produced
    :widths: 50, 60
 
    tripole.mx025.[Cu][Cv][Bu].to.Ct.bilinear.nc, the ESMF weights for mapping OCN or ICE output fields from the various stagger locations on the tripole grid to the center (Ct) stagger location on the tripole grid using bilinear mapping
-   tripole.mx025.Ct.to.rect.[destination resolution].[bilinear][conserve].nc, the ESMF weights for mapping variables on the center (Ct) stagger location on the tripole grid to a rectilinear grid with *destination resolution* with either bilinear or conservative mapping
+   tripole.mx025.Ct.to.rect.[destination resolution].[bilinear][conserve].nc, the ESMF weights for mapping variables on the center (Ct) stagger location on the tripole grid to a rectilinear grid with *destination resolution* using either bilinear or conservative mapping
 
 If a resolution other than 1/4 degree is set in *run_gridgen.sh*, the following file will be produced in the output location: 
 
