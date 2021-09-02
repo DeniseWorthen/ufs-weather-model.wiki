@@ -18,19 +18,20 @@ Generating the grid files
 
 Clone the `GridGen <https://github.com/DeniseWorthen/GridGen.git>`_ repo. The GridGen repository contains a fortran code which
 
-a) reads the MOM6 supergrid and ocean mask file
-b) creates a master grid file containing all stagger locations of the grid fully defined
-c) creates the CICE6 grid variables and writes the required CICE6 grid file
-d) creates a SCRIP file for the center stagger (tracer) grid points and a second SCRIP file also containing the land mask
-e) creates the ESMF conservative regridding weights to map the ocean mask to the FV3 tiles and write the mapped mask to 6 tile files
-f) optionally creates the ESMF regridding weights to map the 1/4 CICE6 restart file to a lower resolution tripole grid using nearest-source-to-destination mapping
-g) optionally calls a routine to generate conservative and bilinear weights to map the tripole grid to a set of rectilinear grids
-h) uses the command line tool *ESMF_Scrip2Unstruct* to generate the ocean mesh from the SCRIP file containing the land mask (item 4)
-i) uses the NCO command line tool to generate the CICE6 land mask file from the CICE6 grid file
+#. reads the MOM6 supergrid and ocean mask file
+#. creates a master grid file containing all stagger locations of the grid fully defined
+#. creates the CICE6 grid variables and writes the required CICE6 grid file
+#. creates a SCRIP file for the center stagger (tracer) grid points and a second SCRIP file also containing the land mask
+#. creates the ESMF conservative regridding weights to map the ocean mask to the FV3 tiles and write the mapped mask to 6 tile files
+#. optionally creates the ESMF regridding weights to map the 1/4 CICE6 restart file to a lower resolution tripole grid using nearest-source- 
+   to-destination mapping
+#. optionally calls a routine to generate conservative and bilinear weights to map the tripole grid to a set of rectilinear grids
+#. uses the command line tool *ESMF_Scrip2Unstruct* to generate the ocean mesh from the SCRIP file containing the land mask (item 4)
+#. uses the NCO command line tool to generate the CICE6 land mask file from the CICE6 grid file
 
 The code requires both ESMF and NCO. To provide the required modules, you can use the same hpc-stack that the coupled model uses. 
 
-The script to run the code is *run_gridgen.sh*. Edit this file to describe the desired MOM6/CICE6 resolution, the path to the MOM6 super-grid and mask file, the location of the FV3 mosaic files for the desired resolution and an output location.
+The script to run the code is *run_gridgen.sh*. Edit this file to set the path to the MOM6 super-grid and mask file (*FIXDIR_PATH*), the location of the FV3 mosaic files for the desired resolution (*MOSAICDIR_PATH*) and an output location (*OUTDIR_PATH*). To execute the script to create 1/2 deg files, use *run_gridgen.sh 050*.
 
 ---------------------------------------------------------------------------------------------------------------------------------
 The generated files
@@ -60,7 +61,7 @@ If the optional post-weights are generated, the following files will be produced
    tripole.mx025.[Cu][Cv][Bu].to.Ct.bilinear.nc, the ESMF weights for mapping OCN or ICE output fields from the various stagger locations on the tripole grid to the center (Ct) stagger location on the tripole grid using bilinear mapping
    tripole.mx025.Ct.to.rect.[destination resolution].[bilinear][conserve].nc, the ESMF weights for mapping variables on the center (Ct) stagger location on the tripole grid to a rectilinear grid with *destination resolution* using either bilinear or conservative mapping
 
-If a resolution other than 1/4 degree is set in *run_gridgen.sh*, the following file will be produced in the output location: 
+If a resolution other than 1/4 degree is used in *run_gridgen.sh*, the following file will be produced in the output location: 
 
 .. csv-table:: Output files for CICE6 IC creation at tripole *destination resolution*
    :header: "File name", "Function"
